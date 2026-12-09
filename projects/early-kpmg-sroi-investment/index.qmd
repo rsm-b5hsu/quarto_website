@@ -11,6 +11,7 @@ skills: ["SROI", "Cost-benefit analysis", "Financial modeling", "Scenario analys
 view: "Method Demo"
 cta: "See the method"
 card_summary: "Clients needed to judge sustainability programs as business investments. I ran SROI and cost-benefit analyses for three listed companies and recommended program changes that raised an education program's average SROI by about 10%. I also forecast a streetlight project's P&L, finding room for rural expansion. Demo uses synthetic data."
+outcome: "Pricing and program recommendations raised average SROI by about 10%"
 ---
 
 ## Experience at a glance

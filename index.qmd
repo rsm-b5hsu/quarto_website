@@ -2,6 +2,7 @@
 pagetitle: "Ben Hsu · Product Strategy & Analytics"
 description: "Product strategy and analytics portfolio: pricing, customer analytics, data engineering and machine learning."
 toc: false
+page-layout: full
 title-block-style: none
 resources:
   - files/IMG_3749.JPG
@@ -30,7 +31,7 @@ listing:
       - projects/ucsd-fashion-fit/index.qmd
       - projects/line-kpi-reporting-automation/index.qmd
   - id: lab-listing
-    template: _lab-card.ejs
+    template: _project-card.ejs
     sort: false
     contents:
       - projects/interactive-network-quest/index.qmd
@@ -38,6 +39,7 @@ listing:
       - projects/codex-nba-fantasy-analytics/index.qmd
 ---
 
+::: {.home-wrap .column-screen-inset}
 ```{=html}
 <section class="hero">
   <img class="hero-photo" src="files/IMG_3749.JPG" alt="Portrait of Ben Hsu">
@@ -89,4 +91,6 @@ listing:
 [Things I built that you can use right here. Click a preview to load it on this page; nothing loads until you ask.]{.domain-intro}
 
 ::: {#lab-listing}
+:::
+
 :::

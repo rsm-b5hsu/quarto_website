@@ -14,6 +14,7 @@ view: "Live Demo"
 cta: "Play the live demo"
 card_summary: "Knowing networking matters isn't the same as doing it. I designed and built a browser career-strategy RPG where only real-world networking actions unlock the next chapter. Its three levels are built on decision-making concepts, with weekly Reality Gates, and a demo mode lets visitors explore every stage."
 embed: "games/network-quest/index.html"
+outcome: "Real-world networking, not game choices, unlocks each chapter"
 ---
 
 Knowing networking matters is not the same as doing it. Network Quest is a career strategy RPG where real-world networking unlocks the story. **The one rule:** game choices never count. Only real-world actions open the next chapter.

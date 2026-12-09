@@ -1,28 +1,73 @@
 ```{=html}
+<div class="pcard-block">
 <div class="pcard-grid">
 <% for (const item of items) {
   const kindClass = (item.kind || "").toLowerCase().replace(/[^a-z]+/g, "-");
   const skills = Array.isArray(item.skills) ? item.skills : [];
+  const summary = item.card_summary || item.description;
 %>
-  <a class="pcard" href="<%- item.path %>" <%= metadataAttrs(item) %>>
+  <article class="pcard" <%= metadataAttrs(item) %>>
     <div class="pcard-exp">
       <% if (item.kind) { %><span class="pcard-badge kind-<%= kindClass %>"><%= item.kind %></span><% } %>
       <% if (item.org_period) { %><span class="pcard-org"><%= item.org_period %></span><% } %>
     </div>
-    <h3 class="pcard-title"><%= item.title %></h3>
-    <% if (item.image) { %>
-    <div class="pcard-preview"><img src="<%- item.image %>" alt="" loading="lazy"></div>
+    <h3 class="pcard-title"><a href="<%- item.path %>"><%= item.title %></a></h3>
+    <% if (item.embed) { %>
+    <button type="button" class="pcard-preview pcard-play" data-embed="<%- item.embed %>" data-title="<%= item.title %>" aria-label="Load <%= item.title %> on this page">
+      <% if (item.image) { %><img src="<%- item.image %>" alt="" loading="lazy"><% } %>
+      <span>▶ Play here</span>
+    </button>
+    <% } else if (item.image) { %>
+    <a class="pcard-preview" href="<%- item.path %>" tabindex="-1" aria-hidden="true"><img src="<%- item.image %>" alt="" loading="lazy"></a>
     <% } %>
     <% if (item.outcome) { %><p class="pcard-outcome"><%= item.outcome %></p><% } %>
-    <% const summary = item.card_summary || item.description; if (summary) { %><p class="pcard-desc"><%= summary %></p><% } %>
     <% if (skills.length) { %>
     <div class="pcard-skills"><% for (const s of skills) { %><span><%= s %></span><% } %></div>
     <% } %>
+    <% if (summary) { %>
+    <details class="pcard-more">
+      <summary><span class="more-label">More</span><span class="less-label">Less</span></summary>
+      <p class="pcard-desc"><%= summary %></p>
+    </details>
+    <% } %>
     <div class="pcard-foot">
       <% if (item.view) { %><span class="pcard-format"><%= item.view %></span><% } %>
-      <span class="pcard-cta"><%= item.cta || "View project" %> →</span>
+      <span class="pcard-links">
+        <% if (item.embed) { %>
+        <a class="pcard-cta" href="<%- item.embed %>" target="_blank" rel="noopener">Full screen ↗</a>
+        <a class="pcard-cta" href="<%- item.path %>">How it works →</a>
+        <% } else { %>
+        <a class="pcard-cta" href="<%- item.path %>"><%= item.cta || "View project" %> →</a>
+        <% if (item.alt_link) { %><a class="pcard-cta" href="<%- item.alt_link %>"><%= item.alt_link_text || "More" %> →</a><% } %>
+        <% } %>
+      </span>
     </div>
-  </a>
+  </article>
 <% } %>
 </div>
+<div class="pcard-stage" hidden></div>
+</div>
+<script>
+if (!window.__pcardPlay) {
+  window.__pcardPlay = true;
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".pcard-play");
+    if (!btn) return;
+    var stage = btn.closest(".pcard-block").querySelector(".pcard-stage");
+    var f = document.createElement("iframe");
+    f.src = btn.dataset.embed;
+    f.title = btn.dataset.title;
+    f.setAttribute("allow", "fullscreen");
+    f.addEventListener("load", function () { try { f.focus(); } catch (err) {} });
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "pcard-close";
+    close.textContent = "✕ Close";
+    close.addEventListener("click", function () { stage.replaceChildren(); stage.hidden = true; });
+    stage.replaceChildren(close, f);
+    stage.hidden = false;
+    stage.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+</script>
 ```

@@ -12,6 +12,7 @@ skills: [JavaScript, HTML Canvas, Path planning, Vehicle kinematics]
 view: "Live Demo"
 cta: "Try the live demo"
 embed: "games/reverse-parking-trainer/index.html"
+outcome: "A hybrid A* planner coaches every move in a dead-end bay"
 ---
 
 <div class="play-actions">
