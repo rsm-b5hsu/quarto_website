@@ -8,6 +8,11 @@ categories: [python, fantasy-sports, data-pipeline, automation]
 format:
   html:
     toc: true
+kind: "Independent Project"
+org_period: "2026"
+skills: ["Python", "Data pipelines", "Automation", "Simulation"]
+view: "Code Project"
+cta: "View project"
 ---
 
 ![](fantasy_simulation_plots.png)

@@ -3,7 +3,13 @@ title: "Diagnosing a Promotional Ad Package with Segment & Timing Analysis"
 description: "A self-initiated performance diagnostic that compared results across customer segments and promotional periods, then turned the findings into product and go-to-market recommendations."
 author: "Ben Hsu"
 order: 2
-categories: [pricing, diagnostics, segmentation, KPI-analysis, LINE]
+categories: [pricing, diagnostics, segmentation, KPI-analysis]
+kind: "Professional Experience"
+org_period: "LINE Plus · 2021–2025"
+outcome: "A self-initiated diagnostic turned into product and go-to-market recommendations"
+skills: ["KPI diagnostics", "Segmentation", "Go-to-market"]
+view: "Case Study"
+cta: "View case study"
 ---
 
 ::: {.impact-grid}

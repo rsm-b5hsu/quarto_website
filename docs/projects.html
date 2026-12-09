@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>My Projects – Ben’s Website</title>
+<title>Selected Projects – Ben’s Website</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -75,20 +75,20 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-interactive-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-pricing-listing .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
     }
 
     const options = {
-      valueNames: ['listing-image','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-project','listing-website','listing-format','listing-engines','listing-language','listing-title','listing-description','listing-author','listing-order','listing-categories','listing-kind','listing-org_period','listing-outcome','listing-skills','listing-view','listing-cta','listing-path','listing-outputHref','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-image',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description"],
+      searchColumns: ["listing-project","listing-website","listing-format","listing-engines","listing-language","listing-title","listing-description","listing-author","listing-order","listing-categories","listing-kind","listing-org_period","listing-outcome","listing-skills","listing-view","listing-cta","listing-path","listing-outputHref","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-image"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-interactive-listing'] = new List('listing-interactive-listing', options);
+    window['quarto-listings']['listing-pricing-listing'] = new List('listing-pricing-listing', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -103,20 +103,20 @@ ul.task-list li input[type="checkbox"] {
   
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-line-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-customer-listing .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
     }
 
     const options = {
-      valueNames: ['listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-project','listing-website','listing-format','listing-engines','listing-language','listing-title','listing-description','listing-author','listing-order','listing-categories','listing-kind','listing-org_period','listing-outcome','listing-skills','listing-view','listing-cta','listing-path','listing-outputHref','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-date','listing-date-modified',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] }],
       
-      searchColumns: ["listing-title","listing-author","listing-image","listing-description"],
+      searchColumns: ["listing-project","listing-website","listing-format","listing-engines","listing-language","listing-title","listing-description","listing-author","listing-order","listing-categories","listing-kind","listing-org_period","listing-outcome","listing-skills","listing-view","listing-cta","listing-path","listing-outputHref","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-date","listing-date-modified"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-line-listing'] = new List('listing-line-listing', options);
+    window['quarto-listings']['listing-customer-listing'] = new List('listing-customer-listing', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -131,48 +131,20 @@ ul.task-list li input[type="checkbox"] {
   
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-early-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-data-ml-listing .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
     }
 
     const options = {
-      valueNames: ['listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-project','listing-website','listing-format','listing-engines','listing-language','listing-title','listing-description','listing-author','listing-date','listing-image','listing-categories','listing-kind','listing-org_period','listing-outcome','listing-skills','listing-view','listing-cta','listing-path','listing-outputHref','listing-date-modified','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-order',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-title","listing-author","listing-image","listing-description"],
+      searchColumns: ["listing-project","listing-website","listing-format","listing-engines","listing-language","listing-title","listing-description","listing-author","listing-date","listing-image","listing-categories","listing-kind","listing-org_period","listing-outcome","listing-skills","listing-view","listing-cta","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-order"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-early-listing'] = new List('listing-early-listing', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
-  
-
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-ucsd-listing .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-image','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
-      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-ucsd-listing'] = new List('listing-ucsd-listing', options);
+    window['quarto-listings']['listing-data-ml-listing'] = new List('listing-data-ml-listing', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -194,9 +166,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-image','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-project','listing-website','listing-format','listing-engines','listing-language','listing-title','listing-description','listing-author','listing-date','listing-image','listing-image-alt','listing-categories','listing-toc','listing-kind','listing-org_period','listing-skills','listing-view','listing-cta','listing-path','listing-outputHref','listing-date-modified','listing-filename','listing-file-modified','listing-reading-time','listing-word-count',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description"],
+      searchColumns: ["listing-project","listing-website","listing-format","listing-engines","listing-language","listing-title","listing-description","listing-author","listing-date","listing-image","listing-image-alt","listing-categories","listing-toc","listing-kind","listing-org_period","listing-skills","listing-view","listing-cta","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -300,10 +272,9 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#interactive-projects" id="toc-interactive-projects" class="nav-link active" data-scroll-target="#interactive-projects">Interactive Projects</a></li>
-  <li><a href="#professional-case-studies-line-plus-20212025" id="toc-professional-case-studies-line-plus-20212025" class="nav-link" data-scroll-target="#professional-case-studies-line-plus-20212025">Professional Case Studies · LINE Plus (2021–2025)</a></li>
-  <li><a href="#earlier-experience-ipsos-kpmg-20162021" id="toc-earlier-experience-ipsos-kpmg-20162021" class="nav-link" data-scroll-target="#earlier-experience-ipsos-kpmg-20162021">Earlier Experience · Ipsos &amp; KPMG (2016–2021)</a></li>
-  <li><a href="#technical-projects-ucsd-msba-20252026" id="toc-technical-projects-ucsd-msba-20252026" class="nav-link" data-scroll-target="#technical-projects-ucsd-msba-20252026">Technical Projects · UCSD MSBA (2025–2026)</a></li>
+  <li><a href="#pricing-revenue-strategy" id="toc-pricing-revenue-strategy" class="nav-link active" data-scroll-target="#pricing-revenue-strategy">Pricing &amp; Revenue Strategy</a></li>
+  <li><a href="#customer-analytics-experimentation" id="toc-customer-analytics-experimentation" class="nav-link" data-scroll-target="#customer-analytics-experimentation">Customer Analytics &amp; Experimentation</a></li>
+  <li><a href="#data-engineering-machine-learning" id="toc-data-engineering-machine-learning" class="nav-link" data-scroll-target="#data-engineering-machine-learning">Data Engineering &amp; Machine Learning</a></li>
   <li><a href="#side-projects" id="toc-side-projects" class="nav-link" data-scroll-target="#side-projects">Side Projects</a></li>
   </ul>
 </nav>
@@ -313,7 +284,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">My Projects</h1>
+<h1 class="title">Selected Projects</h1>
 </div>
 
 
@@ -330,375 +301,289 @@ window.Quarto = {
 </header>
 
 
-<p>Selected work across my career, from business cases and pricing research to product strategy and machine learning. Each project starts from a business question and ends with a decision or recommendation.</p>
-<section id="interactive-projects" class="level2">
-<h2 class="anchored" data-anchor-id="interactive-projects">Interactive Projects</h2>
-<p><span class="section-intro">Playable in your browser. Nothing to install.</span></p>
-<div id="listing-interactive-listing" class="quarto-listing quarto-listing-container-grid">
-<div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="aW50ZXJhY3RpdmUlMkNnYW1lLWRlc2lnbiUyQ2RlY2lzaW9uLW1ha2luZyUyQ2phdmFzY3JpcHQlMkNVQ1NEJTIwTVNCQQ==" data-listing-date-sort="1795593600000" data-listing-file-modified-sort="1795641210807" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1087">
-<a href="./projects/interactive-network-quest/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/interactive-network-quest/images/play.jpg" class="thumbnail-image card-img" style="height: 150px;" alt="Network Quest game screen showing this week&amp;#039;s real-world missions beside a story dialogue">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Network Quest: A Career Strategy RPG
-</h5>
-<div class="listing-categories">
+<p><span class="page-lead"><strong>Turning business questions into data-driven decisions.</strong></span></p>
+<p>Selected projects spanning revenue strategy, customer and product analytics, data engineering, and applied machine learning — combining professional experience with hands-on technical implementation.</p>
+<section id="pricing-revenue-strategy" class="level2">
+<h2 class="anchored" data-anchor-id="pricing-revenue-strategy">Pricing &amp; Revenue Strategy</h2>
+<div id="listing-pricing-listing" class="quarto-listing quarto-listing-container-custom">
+<div class="pcard-grid">
 
-<div class="listing-category" onclick="window.quartoListingCategory('aW50ZXJhY3RpdmU='); return false;">interactive</div>
+  <a class="pcard" href="./projects/line-oa-lifecycle-pricing/index.html" data-index="0" data-categories="cHJpY2luZyUyQ2xpZmVjeWNsZS1hbmFseXRpY3MlMkNzZWdtZW50YXRpb24lMkNzY2VuYXJpby1tb2RlbGluZw==" data-listing-file-modified-sort="1796852581788" data-listing-reading-time-sort="3" data-listing-word-count-sort="482">
+    <div class="pcard-exp">
+      <span class="pcard-badge kind-professional-experience">Professional Experience</span>
+      <span class="pcard-org">LINE Plus · 2021–2025</span>
+    </div>
+    
+    <h3 class="pcard-title anchored">LINE Official Account: Lifecycle-Driven Pricing Strategy</h3>
+    <p class="pcard-outcome">Pricing options judged across the whole customer lifecycle, taken to product and commercial leadership</p>
+    <p class="pcard-desc">Applied lifecycle analytics, merchant segmentation, and scenario evaluation to a major subscription pricing initiative, and brought recommendations to product and commercial leadership.</p>
+    
+    <div class="pcard-skills"><span>Pricing strategy</span><span>Lifecycle analytics</span><span>Segmentation</span><span>Scenario modeling</span></div>
+    
+    <div class="pcard-foot">
+      <span class="pcard-format">Case Study</span>
+      <span class="pcard-cta">View case study →</span>
+    </div>
+  </a>
 
-<div class="listing-category" onclick="window.quartoListingCategory('Z2FtZS1kZXNpZ24='); return false;">game-design</div>
+  <a class="pcard" href="./projects/line-custom-ad-pricing/index.html" data-index="1" data-categories="cHJpY2luZyUyQ3Byb2Nlc3MtZGVzaWduJTJDc3Rha2Vob2xkZXItbWFuYWdlbWVudA==" data-listing-file-modified-sort="1796852581788" data-listing-reading-time-sort="2" data-listing-word-count-sort="390">
+    <div class="pcard-exp">
+      <span class="pcard-badge kind-professional-experience">Professional Experience</span>
+      <span class="pcard-org">LINE Plus · 2021–2025</span>
+    </div>
+    
+    <h3 class="pcard-title anchored">Structured Pricing Framework for Customized Ad Packages</h3>
+    <p class="pcard-outcome">Quote turnaround cut from weeks to minutes</p>
+    <p class="pcard-desc">Built a structured framework for pricing discussions on customized ad packages, balancing customer value, competitiveness, and revenue objectives, and cut quote turnaround from weeks to minutes.</p>
+    
+    <div class="pcard-skills"><span>Pricing</span><span>Process design</span><span>Stakeholder management</span></div>
+    
+    <div class="pcard-foot">
+      <span class="pcard-format">Case Study</span>
+      <span class="pcard-cta">View case study →</span>
+    </div>
+  </a>
 
-<div class="listing-category" onclick="window.quartoListingCategory('ZGVjaXNpb24tbWFraW5n'); return false;">decision-making</div>
+  <a class="pcard" href="./projects/early-ipsos-pricing-research/index.html" data-index="2" data-categories="cHJpY2luZy1yZXNlYXJjaCUyQ2NvbmpvaW50JTJDVmFuLVdlc3RlbmRvcnAlMkNleHBlcmltZW50YXRpb24=" data-listing-file-modified-sort="1796852581786" data-listing-reading-time-sort="4" data-listing-word-count-sort="697">
+    <div class="pcard-exp">
+      <span class="pcard-badge kind-professional-experience">Professional Experience</span>
+      <span class="pcard-org">Ipsos · 2019–2021</span>
+    </div>
+    
+    <div class="pcard-preview"><img src="./projects/early-ipsos-pricing-research/van_westendorp.svg" alt="" loading="lazy"></div>
+    
+    <h3 class="pcard-title anchored">Ipsos: Pricing &amp; Brand Research Methods</h3>
+    
+    <p class="pcard-desc">Before LINE I designed pricing and brand research for enterprise clients at Ipsos. This demo uses a fictional product to show how price sensitivity, conjoint trade-offs, and experiments combine into one commercial recommendation.</p>
+    
+    <div class="pcard-skills"><span>Van Westendorp</span><span>Conjoint analysis</span><span>Experimentation</span></div>
+    
+    <div class="pcard-foot">
+      <span class="pcard-format">Method Demo</span>
+      <span class="pcard-cta">See the method →</span>
+    </div>
+  </a>
 
-<div class="listing-category" onclick="window.quartoListingCategory('amF2YXNjcmlwdA=='); return false;">javascript</div>
+  <a class="pcard" href="./projects/early-kpmg-sroi-investment/index.html" data-index="3" data-categories="U1JPSSUyQ2Nvc3QtYmVuZWZpdCUyQ2ZpbmFuY2lhbC1tb2RlbGluZyUyQ3NjZW5hcmlvLWFuYWx5c2lz" data-listing-file-modified-sort="1796852581787" data-listing-reading-time-sort="3" data-listing-word-count-sort="565">
+    <div class="pcard-exp">
+      <span class="pcard-badge kind-professional-experience">Professional Experience</span>
+      <span class="pcard-org">KPMG · 2016–2018</span>
+    </div>
+    
+    <div class="pcard-preview"><img src="./projects/early-kpmg-sroi-investment/sroi_components.svg" alt="" loading="lazy"></div>
+    
+    <h3 class="pcard-title anchored">KPMG: SROI &amp; Investment Decision Modeling</h3>
+    
+    <p class="pcard-desc">Early-career work at KPMG using Social Return on Investment and P&amp;L forecasting to link sustainability projects to business decisions. This demo uses fictional projects to show the method.</p>
+    
+    <div class="pcard-skills"><span>SROI</span><span>Cost-benefit analysis</span><span>Financial modeling</span><span>Scenario analysis</span></div>
+    
+    <div class="pcard-foot">
+      <span class="pcard-format">Method Demo</span>
+      <span class="pcard-cta">See the method →</span>
+    </div>
+  </a>
 
-<div class="listing-category" onclick="window.quartoListingCategory('VUNTRCUyME1TQkE='); return false;">UCSD MSBA</div>
+  <a class="pcard" href="./projects/line-promo-package-redesign/index.html" data-index="4" data-categories="cHJpY2luZyUyQ2RpYWdub3N0aWNzJTJDc2VnbWVudGF0aW9uJTJDS1BJLWFuYWx5c2lz" data-listing-file-modified-sort="1796852581789" data-listing-reading-time-sort="3" data-listing-word-count-sort="422">
+    <div class="pcard-exp">
+      <span class="pcard-badge kind-professional-experience">Professional Experience</span>
+      <span class="pcard-org">LINE Plus · 2021–2025</span>
+    </div>
+    
+    <h3 class="pcard-title anchored">Diagnosing a Promotional Ad Package with Segment &amp; Timing Analysis</h3>
+    <p class="pcard-outcome">A self-initiated diagnostic turned into product and go-to-market recommendations</p>
+    <p class="pcard-desc">A self-initiated performance diagnostic that compared results across customer segments and promotional periods, then turned the findings into product and go-to-market recommendations.</p>
+    
+    <div class="pcard-skills"><span>KPI diagnostics</span><span>Segmentation</span><span>Go-to-market</span></div>
+    
+    <div class="pcard-foot">
+      <span class="pcard-format">Case Study</span>
+      <span class="pcard-cta">View case study →</span>
+    </div>
+  </a>
 
 </div>
-<div class="card-text listing-description delink">
-<p>A playable browser game where real-world networking unlocks the story. Three levels, from landing an offer to leading a team, built on decision-making concepts.</p>
+<div class="listing-no-matching d-none">No matching items</div>
 </div>
-</div>
-</div></a>
-</div>
+<p><span class="note-muted">LINE case studies describe illustrative frameworks, not LINE’s actual pricing rules, workflows, or results; confidential assumptions and metrics are excluded. Ipsos and KPMG pages pair an experience summary with a method demo built on synthetic data.</span></p>
+</section>
+<section id="customer-analytics-experimentation" class="level2">
+<h2 class="anchored" data-anchor-id="customer-analytics-experimentation">Customer Analytics &amp; Experimentation</h2>
+<div id="listing-customer-listing" class="quarto-listing quarto-listing-container-custom">
+<div class="pcard-grid">
+
+  <a class="pcard" href="./projects/line-ad-targeting-experiment/index.html" data-index="0" data-categories="ZXhwZXJpbWVudGF0aW9uJTJDQSUyRkItdGVzdGluZyUyQ21hY2hpbmUtbGVhcm5pbmclMkNhZC10ZWNo" data-listing-file-modified-sort="1796852581788" data-listing-reading-time-sort="3" data-listing-word-count-sort="448">
+    <div class="pcard-exp">
+      <span class="pcard-badge kind-professional-experience">Professional Experience</span>
+      <span class="pcard-org">LINE Plus · 2021–2025</span>
+    </div>
+    
+    <h3 class="pcard-title anchored">ML Ad Targeting: Business Ownership &amp; A/B Validation</h3>
+    <p class="pcard-outcome">A/B validated against a control group in pilot campaigns</p>
+    <p class="pcard-desc">Business-side owner for a purchase-prediction ad-targeting model. I framed the problem, set requirements, designed the experiment, and judged commercial value against a control group.</p>
+    
+    <div class="pcard-skills"><span>A/B testing</span><span>ML product ownership</span><span>Ad tech</span></div>
+    
+    <div class="pcard-foot">
+      <span class="pcard-format">Case Study</span>
+      <span class="pcard-cta">View case study →</span>
+    </div>
+  </a>
+
+  <a class="pcard" href="./projects/ucsd-fan-crm-analytics/index.html" data-index="1" data-categories="Y29uc3VsdGluZyUyQ3Byb3BlbnNpdHktbW9kZWxpbmclMkNYR0Jvb3N0JTJDU0hBUCUyQ3B5dGhvbg==" data-listing-date-sort="1781506800000" data-listing-file-modified-sort="1796852581789" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="371">
+    <div class="pcard-exp">
+      <span class="pcard-badge kind-ucsd-capstone">UCSD Capstone</span>
+      <span class="pcard-org">UCSD MSBA · 2026</span>
+    </div>
+    
+    <h3 class="pcard-title anchored">Fan CRM Analytics: Predictive Models for Audience Prioritization</h3>
+    <p class="pcard-outcome">Model scores translated into a CRM prioritization framework</p>
+    <p class="pcard-desc">MSBA consulting capstone for a professional sports organization: a predictive analytics workflow with time-aware validation and SHAP explanations that translates model scores into CRM prioritization.</p>
+    
+    <div class="pcard-skills"><span>XGBoost</span><span>SHAP</span><span>Propensity modeling</span><span>Python</span></div>
+    
+    <div class="pcard-foot">
+      <span class="pcard-format">Case Study</span>
+      <span class="pcard-cta">View case study →</span>
+    </div>
+  </a>
+
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
 </div>
 </section>
-<section id="professional-case-studies-line-plus-20212025" class="level2">
-<h2 class="anchored" data-anchor-id="professional-case-studies-line-plus-20212025">Professional Case Studies · LINE Plus (2021–2025)</h2>
-<p><span class="section-intro">Product strategy, monetization, pricing, and experimentation.</span></p>
-<div id="listing-line-listing" class="quarto-listing quarto-listing-container-grid">
-<div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="cHJpY2luZyUyQ2xpZmVjeWNsZS1hbmFseXRpY3MlMkNzZWdtZW50YXRpb24lMkNzY2VuYXJpby1tb2RlbGluZyUyQ0xJTkU=" data-listing-file-modified-sort="1793858861838" data-listing-reading-time-sort="3" data-listing-word-count-sort="482">
-<a href="./projects/line-oa-lifecycle-pricing/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-LINE Official Account: Lifecycle-Driven Pricing Strategy
-</h5>
-<div class="listing-categories">
+<section id="data-engineering-machine-learning" class="level2">
+<h2 class="anchored" data-anchor-id="data-engineering-machine-learning">Data Engineering &amp; Machine Learning</h2>
+<div id="listing-data-ml-listing" class="quarto-listing quarto-listing-container-custom">
+<div class="pcard-grid">
 
-<div class="listing-category" onclick="window.quartoListingCategory('cHJpY2luZw=='); return false;">pricing</div>
+  <a class="pcard" href="./projects/ucsd-retail-bi-databricks/index.html" data-index="0" data-categories="YnVzaW5lc3MtaW50ZWxsaWdlbmNlJTJDRGF0YWJyaWNrcyUyQ1NRTCUyQ2RhdGEtZW5naW5lZXJpbmclMkNkYXNoYm9hcmQ=" data-listing-date-sort="1796803200000" data-listing-file-modified-sort="1796852581790" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1870">
+    <div class="pcard-exp">
+      <span class="pcard-badge kind-ucsd-msba-project">UCSD MSBA Project</span>
+      <span class="pcard-org">2026</span>
+    </div>
+    
+    <div class="pcard-preview"><img src="./projects/ucsd-retail-bi-databricks/weekly_revenue.svg" alt="" loading="lazy"></div>
+    
+    <h3 class="pcard-title anchored">Retail BI on Databricks: Growth &amp; Retention Dashboard</h3>
+    <p class="pcard-outcome">Flagged households 1.9× more likely to decline, about 10 weeks ahead</p>
+    <p class="pcard-desc">An end-to-end Databricks lakehouse on 2.6M grocery purchase lines: a medallion pipeline, rule-based cleaning with quarantine, version-aware incremental MERGE, EDA-driven Gold design, and a 3-page AI/BI dashboard on where growth comes from and which households to win back.</p>
+    
+    <div class="pcard-skills"><span>Databricks</span><span>SQL</span><span>Data pipelines</span><span>AI/BI dashboards</span></div>
+    
+    <div class="pcard-foot">
+      <span class="pcard-format">Case Study</span>
+      <span class="pcard-cta">View case study →</span>
+    </div>
+  </a>
 
-<div class="listing-category" onclick="window.quartoListingCategory('bGlmZWN5Y2xlLWFuYWx5dGljcw=='); return false;">lifecycle-analytics</div>
+  <a class="pcard" href="./projects/ucsd-sagemaker-ml-pipeline/index.html" data-index="1" data-categories="bWFjaGluZS1sZWFybmluZyUyQ0FXUyUyQ1NhZ2VNYWtlciUyQ1hHQm9vc3QlMkNjbG91ZCUyQ3B5dGhvbg==" data-listing-date-sort="1773558000000" data-listing-file-modified-sort="1796852581790" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="550">
+    <div class="pcard-exp">
+      <span class="pcard-badge kind-ucsd-msba-project">UCSD MSBA Project</span>
+      <span class="pcard-org">2026</span>
+    </div>
+    
+    <div class="pcard-preview"><img src="./projects/ucsd-sagemaker-ml-pipeline/f1_by_class.svg" alt="" loading="lazy"></div>
+    
+    <h3 class="pcard-title anchored">Cloud ML on AWS SageMaker: Training, Tuning &amp; Deployment</h3>
+    <p class="pcard-outcome">Accuracy 0.64 → 0.73 after hyperparameter tuning</p>
+    <p class="pcard-desc">An end-to-end cloud ML workflow on 1.25M census records: data staged in S3, a managed XGBoost training job, automatic hyperparameter tuning, and real-time inference endpoints.</p>
+    
+    <div class="pcard-skills"><span>AWS SageMaker</span><span>XGBoost</span><span>Hyperparameter tuning</span><span>S3</span></div>
+    
+    <div class="pcard-foot">
+      <span class="pcard-format">Case Study</span>
+      <span class="pcard-cta">View case study →</span>
+    </div>
+  </a>
 
-<div class="listing-category" onclick="window.quartoListingCategory('c2VnbWVudGF0aW9u'); return false;">segmentation</div>
+  <a class="pcard" href="./projects/ucsd-fashion-fit/index.html" data-index="2" data-categories="bWFjaGluZS1sZWFybmluZyUyQ05MUCUyQ3JlY29tbWVuZGF0aW9uJTJDcHl0aG9u" data-listing-date-sort="1765785600000" data-listing-file-modified-sort="1796852581789" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="469">
+    <div class="pcard-exp">
+      <span class="pcard-badge kind-ucsd-msba-project">UCSD MSBA Project</span>
+      <span class="pcard-org">2025</span>
+    </div>
+    
+    <div class="pcard-preview"><img src="./projects/ucsd-fashion-fit/fit_label_distribution.png" alt="" loading="lazy"></div>
+    
+    <h3 class="pcard-title anchored">Reducing Rental Returns with Fit Prediction</h3>
+    <p class="pcard-outcome">Test AUC 0.855 · Precision@1 0.979</p>
+    <p class="pcard-desc">A hybrid fit-prediction model on 192K Rent the Runway reviews that ranks garments by how likely they are to fit each renter — test AUC 0.855 and Precision@1 of 0.979.</p>
+    
+    <div class="pcard-skills"><span>Machine learning</span><span>NLP</span><span>Recommendation</span><span>Python</span></div>
+    
+    <div class="pcard-foot">
+      <span class="pcard-format">Case Study</span>
+      <span class="pcard-cta">View case study →</span>
+    </div>
+  </a>
 
-<div class="listing-category" onclick="window.quartoListingCategory('c2NlbmFyaW8tbW9kZWxpbmc='); return false;">scenario-modeling</div>
+  <a class="pcard" href="./projects/line-kpi-reporting-automation/index.html" data-index="3" data-categories="QkklMkNkYXNoYm9hcmRzJTJDU1FMJTJDVGFibGVhdSUyQ3Byb2Nlc3MtYXV0b21hdGlvbg==" data-listing-file-modified-sort="1796852581788" data-listing-reading-time-sort="3" data-listing-word-count-sort="472">
+    <div class="pcard-exp">
+      <span class="pcard-badge kind-professional-experience">Professional Experience</span>
+      <span class="pcard-org">LINE Plus · 2021–2025</span>
+    </div>
+    
+    <h3 class="pcard-title anchored">Automating KPI Reporting with SQL Pipelines &amp; Tableau</h3>
+    <p class="pcard-outcome">~20 team-hours saved a month; 20+ stakeholders on one live view</p>
+    <p class="pcard-desc">Found that teams were rebuilding the same reports by hand every week, and scoped an automated SQL + Tableau reporting layer with the engineering and BI teams. It saves ~20 team-hours a month and gives 20+ stakeholders a live view of KPIs.</p>
+    
+    <div class="pcard-skills"><span>SQL</span><span>Tableau</span><span>Reporting automation</span></div>
+    
+    <div class="pcard-foot">
+      <span class="pcard-format">Case Study</span>
+      <span class="pcard-cta">View case study →</span>
+    </div>
+  </a>
 
-<div class="listing-category" onclick="window.quartoListingCategory('TElORQ=='); return false;">LINE</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Applied lifecycle analytics, merchant segmentation, and scenario evaluation to a major subscription pricing initiative, and brought recommendations to product and commercial…</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="1" data-categories="cHJpY2luZyUyQ2RpYWdub3N0aWNzJTJDc2VnbWVudGF0aW9uJTJDS1BJLWFuYWx5c2lzJTJDTElORQ==" data-listing-file-modified-sort="1793858861839" data-listing-reading-time-sort="3" data-listing-word-count-sort="422">
-<a href="./projects/line-promo-package-redesign/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Diagnosing a Promotional Ad Package with Segment &amp; Timing Analysis
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('cHJpY2luZw=='); return false;">pricing</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('ZGlhZ25vc3RpY3M='); return false;">diagnostics</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('c2VnbWVudGF0aW9u'); return false;">segmentation</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('S1BJLWFuYWx5c2lz'); return false;">KPI-analysis</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TElORQ=='); return false;">LINE</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>A self-initiated performance diagnostic that compared results across customer segments and promotional periods, then turned the findings into product and go-to-market…</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="2" data-categories="cHJpY2luZyUyQ3Byb2Nlc3MtZGVzaWduJTJDc3Rha2Vob2xkZXItbWFuYWdlbWVudCUyQ0xJTkU=" data-listing-file-modified-sort="1793858861838" data-listing-reading-time-sort="2" data-listing-word-count-sort="390">
-<a href="./projects/line-custom-ad-pricing/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Structured Pricing Framework for Customized Ad Packages
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('cHJpY2luZw=='); return false;">pricing</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cHJvY2Vzcy1kZXNpZ24='); return false;">process-design</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('c3Rha2Vob2xkZXItbWFuYWdlbWVudA=='); return false;">stakeholder-management</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TElORQ=='); return false;">LINE</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Built a structured framework for pricing discussions on customized ad packages, balancing customer value, competitiveness, and revenue objectives, and cut quote turnaround…</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="3" data-categories="ZXhwZXJpbWVudGF0aW9uJTJDQSUyRkItdGVzdGluZyUyQ21hY2hpbmUtbGVhcm5pbmclMkNhZC10ZWNoJTJDTElORQ==" data-listing-file-modified-sort="1793858861838" data-listing-reading-time-sort="3" data-listing-word-count-sort="448">
-<a href="./projects/line-ad-targeting-experiment/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-ML Ad Targeting: Business Ownership &amp; A/B Validation
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('ZXhwZXJpbWVudGF0aW9u'); return false;">experimentation</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('QSUyRkItdGVzdGluZw=='); return false;">A/B-testing</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('bWFjaGluZS1sZWFybmluZw=='); return false;">machine-learning</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('YWQtdGVjaA=='); return false;">ad-tech</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TElORQ=='); return false;">LINE</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Business-side owner for a purchase-prediction ad-targeting model. I framed the problem, set requirements, designed the experiment, and judged commercial value against a…</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="4" data-categories="QkklMkNkYXNoYm9hcmRzJTJDU1FMJTJDVGFibGVhdSUyQ3Byb2Nlc3MtYXV0b21hdGlvbiUyQ0xJTkU=" data-listing-file-modified-sort="1793858861838" data-listing-reading-time-sort="3" data-listing-word-count-sort="472">
-<a href="./projects/line-kpi-reporting-automation/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Automating KPI Reporting with SQL Pipelines &amp; Tableau
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Qkk='); return false;">BI</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('ZGFzaGJvYXJkcw=='); return false;">dashboards</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('U1FM'); return false;">SQL</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('VGFibGVhdQ=='); return false;">Tableau</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cHJvY2Vzcy1hdXRvbWF0aW9u'); return false;">process-automation</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TElORQ=='); return false;">LINE</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Found that teams were rebuilding the same reports by hand every week, and scoped an automated SQL + Tableau reporting layer with the engineering and BI teams. It saves ~20…</p>
-</div>
-</div>
-</div></a>
-</div>
-</div>
-<div class="listing-no-matching d-none">No matching items</div>
-</div>
-<p><span class="note-muted">Frameworks on LINE case studies are illustrative and do not describe LINE’s actual pricing rules, workflows, or results. Confidential assumptions, customer metrics, and decision rules are excluded.</span></p>
-</section>
-<section id="earlier-experience-ipsos-kpmg-20162021" class="level2">
-<h2 class="anchored" data-anchor-id="earlier-experience-ipsos-kpmg-20162021">Earlier Experience · Ipsos &amp; KPMG (2016–2021)</h2>
-<p><span class="section-intro">Customer and pricing research, and financial and investment-case analysis. Each page pairs a short experience summary with a method demo built on synthetic data.</span></p>
-<div id="listing-early-listing" class="quarto-listing quarto-listing-container-grid">
-<div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="cHJpY2luZy1yZXNlYXJjaCUyQ2NvbmpvaW50JTJDVmFuLVdlc3RlbmRvcnAlMkNleHBlcmltZW50YXRpb24lMkNJcHNvcw==" data-listing-file-modified-sort="1790789998904" data-listing-reading-time-sort="4" data-listing-word-count-sort="697">
-<a href="./projects/early-ipsos-pricing-research/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Ipsos: Pricing &amp; Brand Research Methods
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('cHJpY2luZy1yZXNlYXJjaA=='); return false;">pricing-research</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Y29uam9pbnQ='); return false;">conjoint</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('VmFuLVdlc3RlbmRvcnA='); return false;">Van-Westendorp</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('ZXhwZXJpbWVudGF0aW9u'); return false;">experimentation</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('SXBzb3M='); return false;">Ipsos</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Before LINE I designed pricing and brand research for enterprise clients at Ipsos. This demo uses a fictional product to show how price sensitivity, conjoint trade-offs, and…</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="1" data-categories="U1JPSSUyQ2Nvc3QtYmVuZWZpdCUyQ2ZpbmFuY2lhbC1tb2RlbGluZyUyQ3NjZW5hcmlvLWFuYWx5c2lzJTJDS1BNRw==" data-listing-file-modified-sort="1790789998933" data-listing-reading-time-sort="3" data-listing-word-count-sort="565">
-<a href="./projects/early-kpmg-sroi-investment/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-KPMG: SROI &amp; Investment Decision Modeling
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('U1JPSQ=='); return false;">SROI</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Y29zdC1iZW5lZml0'); return false;">cost-benefit</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('ZmluYW5jaWFsLW1vZGVsaW5n'); return false;">financial-modeling</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('c2NlbmFyaW8tYW5hbHlzaXM='); return false;">scenario-analysis</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('S1BNRw=='); return false;">KPMG</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>Early-career work at KPMG using Social Return on Investment and P&amp;L forecasting to link sustainability projects to business decisions. This demo uses fictional projects to…</p>
-</div>
-</div>
-</div></a>
-</div>
-</div>
-<div class="listing-no-matching d-none">No matching items</div>
-</div>
-</section>
-<section id="technical-projects-ucsd-msba-20252026" class="level2">
-<h2 class="anchored" data-anchor-id="technical-projects-ucsd-msba-20252026">Technical Projects · UCSD MSBA (2025–2026)</h2>
-<p><span class="section-intro">Predictive modeling, machine learning, and customer analytics.</span></p>
-<div id="listing-ucsd-listing" class="quarto-listing quarto-listing-container-grid">
-<div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="YnVzaW5lc3MtaW50ZWxsaWdlbmNlJTJDRGF0YWJyaWNrcyUyQ1NRTCUyQ2RhdGEtZW5naW5lZXJpbmclMkNkYXNoYm9hcmQlMkNVQ1NEJTIwTVNCQQ==" data-listing-date-sort="1796803200000" data-listing-file-modified-sort="1796851569660" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1872">
-<a href="./projects/ucsd-retail-bi-databricks/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/ucsd-retail-bi-databricks/weekly_revenue.svg" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Retail BI on Databricks: Growth &amp; Retention Dashboard
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('YnVzaW5lc3MtaW50ZWxsaWdlbmNl'); return false;">business-intelligence</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RGF0YWJyaWNrcw=='); return false;">Databricks</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('U1FM'); return false;">SQL</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('ZGF0YS1lbmdpbmVlcmluZw=='); return false;">data-engineering</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('ZGFzaGJvYXJk'); return false;">dashboard</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('VUNTRCUyME1TQkE='); return false;">UCSD MSBA</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>An end-to-end Databricks lakehouse on 2.6M grocery purchase lines: a medallion pipeline, rule-based cleaning with quarantine, version-aware incremental MERGE, EDA-driven…</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="1" data-categories="Y29uc3VsdGluZyUyQ3Byb3BlbnNpdHktbW9kZWxpbmclMkNYR0Jvb3N0JTJDU0hBUCUyQ3B5dGhvbiUyQ1VDU0QlMjBNU0JB" data-listing-date-sort="1781506800000" data-listing-file-modified-sort="1793858861839" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="371">
-<a href="./projects/ucsd-fan-crm-analytics/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<div class="listing-item-img-placeholder card-img-top" style="height: 150px;">&nbsp;</div>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Fan CRM Analytics: Predictive Models for Audience Prioritization
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Y29uc3VsdGluZw=='); return false;">consulting</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cHJvcGVuc2l0eS1tb2RlbGluZw=='); return false;">propensity-modeling</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('WEdCb29zdA=='); return false;">XGBoost</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('U0hBUA=='); return false;">SHAP</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">python</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('VUNTRCUyME1TQkE='); return false;">UCSD MSBA</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>MSBA consulting capstone for a professional sports organization: a predictive analytics workflow with time-aware validation and SHAP explanations that translates model…</p>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="2" data-categories="bWFjaGluZS1sZWFybmluZyUyQ05MUCUyQ3JlY29tbWVuZGF0aW9uJTJDcHl0aG9uJTJDVUNTRCUyME1TQkE=" data-listing-date-sort="1765785600000" data-listing-file-modified-sort="1790787666250" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="471">
-<a href="./projects/ucsd-fashion-fit/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/ucsd-fashion-fit/fit_label_distribution.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Reducing Rental Returns with Fit Prediction
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('bWFjaGluZS1sZWFybmluZw=='); return false;">machine-learning</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('TkxQ'); return false;">NLP</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cmVjb21tZW5kYXRpb24='); return false;">recommendation</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">python</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('VUNTRCUyME1TQkE='); return false;">UCSD MSBA</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>A hybrid fit-prediction model on 192K Rent the Runway reviews that ranks garments by how likely they are to fit each renter — test AUC 0.855 and Precision@1 of 0.979.</p>
-</div>
-</div>
-</div></a>
-</div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
 </div>
 </section>
 <section id="side-projects" class="level2">
 <h2 class="anchored" data-anchor-id="side-projects">Side Projects</h2>
-<div id="listing-side-listing" class="quarto-listing quarto-listing-container-grid">
-<div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="cHl0aG9uJTJDZmFudGFzeS1zcG9ydHMlMkNkYXRhLXBpcGVsaW5lJTJDYXV0b21hdGlvbg==" data-listing-date-sort="1796803200000" data-listing-file-modified-sort="1777076782843" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1366">
-<a href="./projects/codex-nba-fantasy-analytics/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./projects/codex-nba-fantasy-analytics/fantasy_simulation_plots.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Codex NBA Fantasy — Agentic Matchup Analytics
-</h5>
-<div class="listing-categories">
+<div id="listing-side-listing" class="quarto-listing quarto-listing-container-custom">
+<div class="pcard-grid">
 
-<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">python</div>
+  <a class="pcard" href="./projects/interactive-network-quest/index.html" data-index="0" data-categories="aW50ZXJhY3RpdmUlMkNnYW1lLWRlc2lnbiUyQ2RlY2lzaW9uLW1ha2luZyUyQ2phdmFzY3JpcHQ=" data-listing-date-sort="1795593600000" data-listing-file-modified-sort="1796852581787" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1085">
+    <div class="pcard-exp">
+      <span class="pcard-badge kind-ucsd-msba-project">UCSD MSBA Project</span>
+      <span class="pcard-org">2026</span>
+    </div>
+    
+    <div class="pcard-preview"><img src="./projects/interactive-network-quest/images/play.jpg" alt="" loading="lazy"></div>
+    
+    <h3 class="pcard-title anchored">Network Quest: A Career Strategy RPG</h3>
+    
+    <p class="pcard-desc">A playable browser game where real-world networking unlocks the story. Three levels, from landing an offer to leading a team, built on decision-making concepts.</p>
+    
+    <div class="pcard-skills"><span>Game design</span><span>JavaScript</span><span>Decision-making</span></div>
+    
+    <div class="pcard-foot">
+      <span class="pcard-format">Live Demo</span>
+      <span class="pcard-cta">Play the live demo →</span>
+    </div>
+  </a>
 
-<div class="listing-category" onclick="window.quartoListingCategory('ZmFudGFzeS1zcG9ydHM='); return false;">fantasy-sports</div>
+  <a class="pcard" href="./projects/codex-nba-fantasy-analytics/index.html" data-index="1" data-categories="cHl0aG9uJTJDZmFudGFzeS1zcG9ydHMlMkNkYXRhLXBpcGVsaW5lJTJDYXV0b21hdGlvbg==" data-listing-date-sort="1796803200000" data-listing-file-modified-sort="1796852581785" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1366">
+    <div class="pcard-exp">
+      <span class="pcard-badge kind-independent-project">Independent Project</span>
+      <span class="pcard-org">2026</span>
+    </div>
+    
+    <div class="pcard-preview"><img src="./projects/codex-nba-fantasy-analytics/fantasy_simulation_plots.png" alt="" loading="lazy"></div>
+    
+    <h3 class="pcard-title anchored">Codex NBA Fantasy — Agentic Matchup Analytics</h3>
+    
+    <p class="pcard-desc">An agentic Python pipeline that pulls live Yahoo NBA Fantasy data, projects end-of-week category outcomes against the scheduled opponent, surfaces high-leverage free agents, and ships everything as a polished Excel matchup board — runnable on demand or on a daily cron.</p>
+    
+    <div class="pcard-skills"><span>Python</span><span>Data pipelines</span><span>Automation</span><span>Simulation</span></div>
+    
+    <div class="pcard-foot">
+      <span class="pcard-format">Code Project</span>
+      <span class="pcard-cta">View project →</span>
+    </div>
+  </a>
 
-<div class="listing-category" onclick="window.quartoListingCategory('ZGF0YS1waXBlbGluZQ=='); return false;">data-pipeline</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('YXV0b21hdGlvbg=='); return false;">automation</div>
-
-</div>
-<div class="card-text listing-description delink">
-<p>An agentic Python pipeline that pulls live Yahoo NBA Fantasy data, projects end-of-week category outcomes against the scheduled opponent, surfaces high-leverage free agents…</p>
-</div>
-</div>
-</div></a>
-</div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
 </div>

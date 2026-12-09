@@ -1,0 +1,94 @@
+---
+title: "Cloud ML on AWS SageMaker: Training, Tuning & Deployment"
+description: "An end-to-end cloud ML workflow on 1.25M census records: data staged in S3, a managed XGBoost training job, automatic hyperparameter tuning, and real-time inference endpoints."
+author: "Ben Hsu"
+date: "2026-03-15"
+image: f1_by_class.svg
+categories: [machine-learning, AWS, SageMaker, XGBoost, cloud, python]
+kind: "UCSD MSBA Project"
+org_period: "2026"
+outcome: "Accuracy 0.64 → 0.73 after hyperparameter tuning"
+skills: [AWS SageMaker, XGBoost, Hyperparameter tuning, S3]
+view: "Case Study"
+cta: "View case study"
+---
+
+::: {.impact-grid}
+::: {.impact-card}
+[1.25M]{.num}
+[census person records, staged in S3 for managed training]{.label}
+:::
+::: {.impact-card}
+[0.64 → 0.73]{.num}
+[test accuracy after automatic hyperparameter tuning]{.label}
+:::
+::: {.impact-card}
+[Live endpoints]{.num}
+[real-time inference on 124,843 test records, then torn down to control cost]{.label}
+:::
+:::
+
+## Summary
+
+This project moves a machine learning workflow off the laptop and onto managed cloud infrastructure. I used AWS SageMaker to train, tune and deploy an XGBoost model that sorts people into three income tiers, and served predictions from live real-time endpoints.
+
+## Problem
+
+The task was to predict a person's income tier (low, medium or high) from census-style attributes: age, sex, hours worked per week, weeks worked, marital status, education, class of worker, commute time and job-search status. The data has **1.25M people**, and the tiers are imbalanced: 64% low, 28% medium and 8% high.
+
+## Data preparation
+
+- **Removed a leaky feature.** Personal earnings (`PERNP`) correlated 0.79 with the target. It is close to a restatement of income, so I dropped it to keep the model honest.
+- **Handled missing values** by dropping incomplete rows. That left 1,248,427 records and 10 features.
+- **Stratified 72 / 18 / 10 split** into train, validation and test sets, so the class mix is the same in each.
+- **Staged in S3.** The data was written as headerless CSV with the target in the first column (the format SageMaker's built-in XGBoost expects) and uploaded to S3 as training and validation channels.
+
+## Pipeline
+
+::: {.flow}
+::: {.flow-step}
+**S3**
+[train / validation / test channels]{.small}
+:::
+::: {.flow-step}
+**Training job**
+[built-in XGBoost on a managed ml.m5.xlarge]{.small}
+:::
+::: {.flow-step}
+**Endpoint**
+[real-time inference on the test set]{.small}
+:::
+::: {.flow-step .accent}
+**Tuning job**
+[random search, 4 jobs, 2 in parallel]{.small}
+:::
+::: {.flow-step}
+**Best model → endpoint**
+[redeployed, evaluated, then deleted]{.small}
+:::
+:::
+
+- **Baseline.** The baseline training job used very shallow trees (`max_depth = 1`) with early stopping on the validation set.
+- **Tuning.** SageMaker Automatic Model Tuning searched `max_depth` (2–10) and `min_child_weight` (1–10) to minimize validation error. It ran the training jobs in parallel on managed instances.
+- **Best job:** `max_depth = 8`, `min_child_weight = 2`.
+- **Cost control.** Every endpoint was deleted after inference, since an idle endpoint keeps billing.
+
+## Results
+
+![Per-class F1 on the 124,843-record test set, baseline vs tuned model.](f1_by_class.svg){fig-alt="Grouped bars of F1 by income tier. Low income: baseline 0.78, tuned 0.84. Medium income: baseline 0.00, tuned 0.56. High income: baseline 0.00, tuned 0.26. Baseline accuracy 0.64, tuned accuracy 0.73."}
+
+- **The baseline's 64% accuracy was hollow.** The depth-1 model predicted "low income" for every person, which is exactly the share of the majority class. Its F1 for the medium and high tiers was zero.
+- **Tuning made the model useful.** Accuracy rose to **0.73**, and the model now separates the medium tier (F1 0.56).
+- **The high tier is still hard.** High earners are only 8% of people, and recall for them is 0.17. A next step would be class weighting or a cost-sensitive threshold.
+
+## Lessons learned
+
+- **Read accuracy against the base rate.** An accuracy number means little until you compare it with "always predict the majority class".
+- **Check for leakage before modeling.** A feature that almost restates the target can make any model look good.
+- **Cloud ML is an operations problem too.** Data formats, channels, instance types and tearing down endpoints matter as much as the algorithm.
+
+## Tools
+
+AWS SageMaker (training jobs, Automatic Model Tuning, real-time endpoints) · Amazon S3 · XGBoost · Python (SageMaker SDK, boto3, pandas, scikit-learn)
+
+[UCSD MSBA · Scalable Analytics · Winter 2026 · Guided course assignment on U.S. Census person records.]{.note-muted}

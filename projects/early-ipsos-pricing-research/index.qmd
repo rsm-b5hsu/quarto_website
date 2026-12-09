@@ -3,7 +3,13 @@ title: "Ipsos: Pricing & Brand Research Methods"
 description: "Before LINE I designed pricing and brand research for enterprise clients at Ipsos. This demo uses a fictional product to show how price sensitivity, conjoint trade-offs, and experiments combine into one commercial recommendation."
 author: "Ben Hsu"
 order: 1
-categories: [pricing-research, conjoint, Van-Westendorp, experimentation, Ipsos]
+image: van_westendorp.svg
+categories: [pricing-research, conjoint, Van-Westendorp, experimentation]
+kind: "Professional Experience"
+org_period: "Ipsos · 2019–2021"
+skills: ["Van Westendorp", "Conjoint analysis", "Experimentation"]
+view: "Method Demo"
+cta: "See the method"
 ---
 
 ## Experience at a glance

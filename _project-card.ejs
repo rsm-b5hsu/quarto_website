@@ -1,0 +1,28 @@
+```{=html}
+<div class="pcard-grid">
+<% for (const item of items) {
+  const kindClass = (item.kind || "").toLowerCase().replace(/[^a-z]+/g, "-");
+  const skills = Array.isArray(item.skills) ? item.skills : [];
+%>
+  <a class="pcard" href="<%- item.path %>" <%= metadataAttrs(item) %>>
+    <div class="pcard-exp">
+      <% if (item.kind) { %><span class="pcard-badge kind-<%= kindClass %>"><%= item.kind %></span><% } %>
+      <% if (item.org_period) { %><span class="pcard-org"><%= item.org_period %></span><% } %>
+    </div>
+    <% if (item.image) { %>
+    <div class="pcard-preview"><img src="<%- item.image %>" alt="" loading="lazy"></div>
+    <% } %>
+    <h3 class="pcard-title"><%= item.title %></h3>
+    <% if (item.outcome) { %><p class="pcard-outcome"><%= item.outcome %></p><% } %>
+    <% if (item.description) { %><p class="pcard-desc"><%= item.description %></p><% } %>
+    <% if (skills.length) { %>
+    <div class="pcard-skills"><% for (const s of skills) { %><span><%= s %></span><% } %></div>
+    <% } %>
+    <div class="pcard-foot">
+      <% if (item.view) { %><span class="pcard-format"><%= item.view %></span><% } %>
+      <span class="pcard-cta"><%= item.cta || "View project" %> →</span>
+    </div>
+  </a>
+<% } %>
+</div>
+```

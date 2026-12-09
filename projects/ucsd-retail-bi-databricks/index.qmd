@@ -4,7 +4,13 @@ description: "An end-to-end Databricks lakehouse on 2.6M grocery purchase lines:
 author: "Ben Hsu"
 date: "2026-12-09"
 image: weekly_revenue.svg
-categories: [business-intelligence, Databricks, SQL, data-engineering, dashboard, UCSD MSBA]
+categories: [business-intelligence, Databricks, SQL, data-engineering, dashboard]
+kind: "UCSD MSBA Project"
+org_period: "2026"
+outcome: "Flagged households 1.9× more likely to decline, about 10 weeks ahead"
+skills: ["Databricks", "SQL", "Data pipelines", "AI/BI dashboards"]
+view: "Case Study"
+cta: "View case study"
 ---
 
 ::: {.impact-grid}
@@ -24,7 +30,7 @@ categories: [business-intelligence, Databricks, SQL, data-engineering, dashboard
 
 ## Overview
 
-In a two-person team for MGTA 457 (Business Intelligence Systems), we built a governed Databricks lakehouse and a live AI/BI dashboard on Dunnhumby's public *The Complete Journey* dataset. It is one grocery retailer's loyalty panel: 2.6M receipt lines in 276K baskets, 92K products, 30 campaigns, and demographics for 801 of the 2,500 households.
+In a two-person team for a Business Intelligence Systems course, we built a governed Databricks lakehouse and a live AI/BI dashboard on Dunnhumby's public *The Complete Journey* dataset. It is one grocery retailer's loyalty panel: 2.6M receipt lines in 276K baskets, 92K products, 30 campaigns, and demographics for 801 of the 2,500 households.
 
 The dashboard answers one business question: **is the business growing, where does the growth come from, and which households should we grow or win back?** Getting a trustworthy answer took four pieces of work, each covered below:
 
@@ -172,4 +178,4 @@ We also tried a difference-in-differences estimate of campaign impact. Campaigns
 
 Databricks (Unity Catalog, Delta Lake MERGE, notebooks, serverless SQL warehouse) · Databricks AI/BI dashboards · Genie · `ai_query` · SQL · Python · Vega-Lite
 
-[UCSD MSBA · MGTA 457 Business Intelligence Systems, two-person team project · Fall 2026 · Public Dunnhumby *The Complete Journey* dataset. Charts are drawn from a snapshot of the dashboard's Gold-layer queries.]{.note-muted}
+[UCSD MSBA · Business Intelligence Systems, two-person team project · Fall 2026 · Public Dunnhumby *The Complete Journey* dataset. Charts are drawn from a snapshot of the dashboard's Gold-layer queries.]{.note-muted}

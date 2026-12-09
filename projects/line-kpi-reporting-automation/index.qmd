@@ -3,7 +3,13 @@ title: "Automating KPI Reporting with SQL Pipelines & Tableau"
 description: "Found that teams were rebuilding the same reports by hand every week, and scoped an automated SQL + Tableau reporting layer with the engineering and BI teams. It saves ~20 team-hours a month and gives 20+ stakeholders a live view of KPIs."
 author: "Ben Hsu"
 order: 5
-categories: [BI, dashboards, SQL, Tableau, process-automation, LINE]
+categories: [BI, dashboards, SQL, Tableau, process-automation]
+kind: "Professional Experience"
+org_period: "LINE Plus · 2021–2025"
+outcome: "~20 team-hours saved a month; 20+ stakeholders on one live view"
+skills: ["SQL", "Tableau", "Reporting automation"]
+view: "Case Study"
+cta: "View case study"
 ---
 
 ::: {.impact-grid}

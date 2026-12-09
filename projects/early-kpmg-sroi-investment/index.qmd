@@ -3,7 +3,13 @@ title: "KPMG: SROI & Investment Decision Modeling"
 description: "Early-career work at KPMG using Social Return on Investment and P&L forecasting to link sustainability projects to business decisions. This demo uses fictional projects to show the method."
 author: "Ben Hsu"
 order: 2
-categories: [SROI, cost-benefit, financial-modeling, scenario-analysis, KPMG]
+image: sroi_components.svg
+categories: [SROI, cost-benefit, financial-modeling, scenario-analysis]
+kind: "Professional Experience"
+org_period: "KPMG · 2016–2018"
+skills: ["SROI", "Cost-benefit analysis", "Financial modeling", "Scenario analysis"]
+view: "Method Demo"
+cta: "See the method"
 ---
 
 ## Experience at a glance

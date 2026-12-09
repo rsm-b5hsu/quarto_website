@@ -3,7 +3,13 @@ title: "Fan CRM Analytics: Predictive Models for Audience Prioritization"
 description: "MSBA consulting capstone for a professional sports organization: a predictive analytics workflow with time-aware validation and SHAP explanations that translates model scores into CRM prioritization."
 author: "Ben Hsu"
 date: "2026-06-15"
-categories: [consulting, propensity-modeling, XGBoost, SHAP, python, UCSD MSBA]
+categories: [consulting, propensity-modeling, XGBoost, SHAP, python]
+kind: "UCSD Capstone"
+org_period: "UCSD MSBA · 2026"
+outcome: "Model scores translated into a CRM prioritization framework"
+skills: ["XGBoost", "SHAP", "Propensity modeling", "Python"]
+view: "Case Study"
+cta: "View case study"
 ---
 
 ::: {.impact-grid}

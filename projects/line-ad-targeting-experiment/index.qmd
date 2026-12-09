@@ -3,11 +3,17 @@ title: "ML Ad Targeting: Business Ownership & A/B Validation"
 description: "Business-side owner for a purchase-prediction ad-targeting model. I framed the problem, set requirements, designed the experiment, and judged commercial value against a control group."
 author: "Ben Hsu"
 order: 4
-categories: [experimentation, A/B-testing, machine-learning, ad-tech, LINE]
+categories: [experimentation, A/B-testing, machine-learning, ad-tech]
 format:
   html:
     mermaid:
       theme: neutral
+kind: "Professional Experience"
+org_period: "LINE Plus · 2021–2025"
+outcome: "A/B validated against a control group in pilot campaigns"
+skills: ["A/B testing", "ML product ownership", "Ad tech"]
+view: "Case Study"
+cta: "View case study"
 ---
 
 ::: {.impact-grid}

@@ -571,7 +571,7 @@
     "href": "projects/ucsd-fashion-fit/index.html#tools",
     "title": "Reducing Rental Returns with Fit Prediction",
     "section": "Tools",
-    "text": "Tools\nPython · pandas · scikit-learn (Pipeline, ColumnTransformer, TF-IDF, LogisticRegression) · matplotlib / seaborn\nUCSD MSBA · MGTA 461 Web Mining · Oct–Dec 2025"
+    "text": "Tools\nPython · pandas · scikit-learn (Pipeline, ColumnTransformer, TF-IDF, LogisticRegression) · matplotlib / seaborn\nUCSD MSBA · Web Mining · Oct–Dec 2025"
   },
   {
     "objectID": "projects/early-kpmg-sroi-investment/index.html",
@@ -597,9 +597,9 @@
   {
     "objectID": "projects.html",
     "href": "projects.html",
-    "title": "My Projects",
+    "title": "Selected Projects",
     "section": "",
-    "text": "Selected work across my career, from business cases and pricing research to product strategy and machine learning. Each project starts from a business question and ends with a decision or recommendation."
+    "text": "Turning business questions into data-driven decisions.\nSelected projects spanning revenue strategy, customer and product analytics, data engineering, and applied machine learning — combining professional experience with hands-on technical implementation."
   },
   {
     "objectID": "projects.html#professional-case-studies-line-plus-20212025",
@@ -625,9 +625,9 @@
   {
     "objectID": "projects.html#side-projects",
     "href": "projects.html#side-projects",
-    "title": "My Projects",
+    "title": "Selected Projects",
     "section": "Side Projects",
-    "text": "Side Projects\n\n\n\n\n\n\n\n\n\n\nCodex NBA Fantasy — Agentic Matchup Analytics\n\n\n\npython\n\nfantasy-sports\n\ndata-pipeline\n\nautomation\n\n\n\nAn agentic Python pipeline that pulls live Yahoo NBA Fantasy data, projects end-of-week category outcomes against the scheduled opponent, surfaces high-leverage free agents…\n\n\n\n\n\nNo matching items"
+    "text": "Side Projects\n\n\n\n  \n    \n      UCSD MSBA Project\n      2026\n    \n    \n    \n    \n    Network Quest: A Career Strategy RPG\n    \n    A playable browser game where real-world networking unlocks the story. Three levels, from landing an offer to leading a team, built on decision-making concepts.\n    \n    Game designJavaScriptDecision-making\n    \n    \n      Live Demo\n      Play the live demo →\n    \n  \n\n  \n    \n      Independent Project\n      2026\n    \n    \n    \n    \n    Codex NBA Fantasy — Agentic Matchup Analytics\n    \n    An agentic Python pipeline that pulls live Yahoo NBA Fantasy data, projects end-of-week category outcomes against the scheduled opponent, surfaces high-leverage free agents, and ships everything as a polished Excel matchup board — runnable on demand or on a daily cron.\n    \n    PythonData pipelinesAutomationSimulation\n    \n    \n      Code Project\n      View project →\n    \n  \n\n\nNo matching items"
   },
   {
     "objectID": "assignment.html",
@@ -704,7 +704,7 @@
     "href": "projects/interactive-network-quest/index.html#about-this-project",
     "title": "Network Quest: A Career Strategy RPG",
     "section": "About this project",
-    "text": "About this project\nThe story, characters, companies and offers are fictional. Evidence is never verified, the weekly email is a preview only, and your progress stays in your own browser.\nTools: HTML · CSS · JavaScript (ES modules) · no frameworks, backend or API calls\nUCSD MSBA · MGTA 459 Managerial Decision Making · Fall 2026"
+    "text": "About this project\nThe story, characters, companies and offers are fictional. Evidence is never verified, the weekly email is a preview only, and your progress stays in your own browser.\nTools: HTML · CSS · JavaScript (ES modules) · no frameworks, backend or API calls\nUCSD MSBA · Managerial Decision Making · Fall 2026"
   },
   {
     "objectID": "projects.html#interactive-projects",
@@ -774,14 +774,14 @@
     "href": "projects/ucsd-retail-bi-databricks/index.html#tools",
     "title": "Retail BI on Databricks: Growth & Retention Dashboard",
     "section": "Tools",
-    "text": "Tools\nDatabricks (Unity Catalog, Delta Lake MERGE, notebooks, serverless SQL warehouse) · Databricks AI/BI dashboards · Genie · ai_query · SQL · Python · Vega-Lite\nUCSD MSBA · MGTA 457 Business Intelligence Systems, two-person team project · Fall 2026 · Public Dunnhumby The Complete Journey dataset. Charts are drawn from a snapshot of the dashboard’s Gold-layer queries."
+    "text": "Tools\nDatabricks (Unity Catalog, Delta Lake MERGE, notebooks, serverless SQL warehouse) · Databricks AI/BI dashboards · Genie · ai_query · SQL · Python · Vega-Lite\nUCSD MSBA · Business Intelligence Systems, two-person team project · Fall 2026 · Public Dunnhumby The Complete Journey dataset. Charts are drawn from a snapshot of the dashboard’s Gold-layer queries."
   },
   {
     "objectID": "projects/ucsd-retail-bi-databricks/index.html#overview",
     "href": "projects/ucsd-retail-bi-databricks/index.html#overview",
     "title": "Retail BI on Databricks: Growth & Retention Dashboard",
     "section": "Overview",
-    "text": "Overview\nIn a two-person team for MGTA 457 (Business Intelligence Systems), we built a governed Databricks lakehouse and a live AI/BI dashboard on Dunnhumby’s public The Complete Journey dataset. It is one grocery retailer’s loyalty panel: 2.6M receipt lines in 276K baskets, 92K products, 30 campaigns, and demographics for 801 of the 2,500 households.\nThe dashboard answers one business question: is the business growing, where does the growth come from, and which households should we grow or win back? Getting a trustworthy answer took four pieces of work, each covered below:\n\nA pipeline that never loses track of a row.\nCleaning rules for a messy source.\nAn update design that handles late and corrected data.\nEDA that decided how the Gold layer should define “growth” in the first place."
+    "text": "Overview\nIn a two-person team for a Business Intelligence Systems course, we built a governed Databricks lakehouse and a live AI/BI dashboard on Dunnhumby’s public The Complete Journey dataset. It is one grocery retailer’s loyalty panel: 2.6M receipt lines in 276K baskets, 92K products, 30 campaigns, and demographics for 801 of the 2,500 households.\nThe dashboard answers one business question: is the business growing, where does the growth come from, and which households should we grow or win back? Getting a trustworthy answer took four pieces of work, each covered below:\n\nA pipeline that never loses track of a row.\nCleaning rules for a messy source.\nAn update design that handles late and corrected data.\nEDA that decided how the Gold layer should define “growth” in the first place."
   },
   {
     "objectID": "projects/ucsd-retail-bi-databricks/index.html#pipeline-design",
@@ -817,5 +817,82 @@
     "title": "Retail BI on Databricks: Growth & Retention Dashboard",
     "section": "5. Gold design: turning findings into one set of definitions",
     "text": "5. Gold design: turning findings into one set of definitions\nThe Gold layer is a star schema with 15 tables, built so the dashboard can’t contradict itself:\n\nFacts at three grains:\n\nfact_sales_line: basket × product, 2.6M rows\nfact_basket: one row per basket, 276K\nfact_household_week: 121K rows, the backbone for tiers and early warning\n\nDimensions and rule tables: dim_week, dim_product and dim_household, plus ref_* tables that hold the revenue and category rules.\nSeven rpt_* marts at the grain each chart needs. A weekly trend reads 102 rows, not 2.6M, so live queries stay fast on a serverless warehouse.\n\nThe main design decisions:\n\nDefinitions are computed once. Revenue, trip (a basket with at least one revenue line), spending tiers (G1 &lt; $10 … G5 ≥ $100 per week), UP/SAME/DOWN migration and the Y1/Y2 windows all live in Gold, so all three dashboard pages agree.\nStore only additive columns. Marts store sums such as revenue, trips and units. Ratios like basket value are computed after summing, never by averaging ratios, so they stay correct under any filter.\nThe early-warning rule is built in. A household is flagged when its trip rate in weeks 49–60 drops below 70% of its weeks 21–48 rate. It uses only data from before Y2 begins, so the flag could be acted on in time.\nReconciliation is part of the build. 22 structural checks (Gold vs Silver, internal consistency) stop the run if they fail. 21 more anchor checks pin the approved EDA numbers."
+  },
+  {
+    "objectID": "projects.html#pricing-revenue-strategy",
+    "href": "projects.html#pricing-revenue-strategy",
+    "title": "Selected Projects",
+    "section": "Pricing & Revenue Strategy",
+    "text": "Pricing & Revenue Strategy\n\n\n\n  \n    \n      Professional Experience\n      LINE Plus · 2021–2025\n    \n    \n    LINE Official Account: Lifecycle-Driven Pricing Strategy\n    Pricing options judged across the whole customer lifecycle, taken to product and commercial leadership\n    Applied lifecycle analytics, merchant segmentation, and scenario evaluation to a major subscription pricing initiative, and brought recommendations to product and commercial leadership.\n    \n    Pricing strategyLifecycle analyticsSegmentationScenario modeling\n    \n    \n      Case Study\n      View case study →\n    \n  \n\n  \n    \n      Professional Experience\n      LINE Plus · 2021–2025\n    \n    \n    Structured Pricing Framework for Customized Ad Packages\n    Quote turnaround cut from weeks to minutes\n    Built a structured framework for pricing discussions on customized ad packages, balancing customer value, competitiveness, and revenue objectives, and cut quote turnaround from weeks to minutes.\n    \n    PricingProcess designStakeholder management\n    \n    \n      Case Study\n      View case study →\n    \n  \n\n  \n    \n      Professional Experience\n      Ipsos · 2019–2021\n    \n    \n    \n    \n    Ipsos: Pricing & Brand Research Methods\n    \n    Before LINE I designed pricing and brand research for enterprise clients at Ipsos. This demo uses a fictional product to show how price sensitivity, conjoint trade-offs, and experiments combine into one commercial recommendation.\n    \n    Van WestendorpConjoint analysisExperimentation\n    \n    \n      Method Demo\n      See the method →\n    \n  \n\n  \n    \n      Professional Experience\n      KPMG · 2016–2018\n    \n    \n    \n    \n    KPMG: SROI & Investment Decision Modeling\n    \n    Early-career work at KPMG using Social Return on Investment and P&L forecasting to link sustainability projects to business decisions. This demo uses fictional projects to show the method.\n    \n    SROICost-benefit analysisFinancial modelingScenario analysis\n    \n    \n      Method Demo\n      See the method →\n    \n  \n\n  \n    \n      Professional Experience\n      LINE Plus · 2021–2025\n    \n    \n    Diagnosing a Promotional Ad Package with Segment & Timing Analysis\n    A self-initiated diagnostic turned into product and go-to-market recommendations\n    A self-initiated performance diagnostic that compared results across customer segments and promotional periods, then turned the findings into product and go-to-market recommendations.\n    \n    KPI diagnosticsSegmentationGo-to-market\n    \n    \n      Case Study\n      View case study →\n    \n  \n\n\nNo matching items\n\nLINE case studies describe illustrative frameworks, not LINE’s actual pricing rules, workflows, or results; confidential assumptions and metrics are excluded. Ipsos and KPMG pages pair an experience summary with a method demo built on synthetic data."
+  },
+  {
+    "objectID": "projects.html#customer-analytics-experimentation",
+    "href": "projects.html#customer-analytics-experimentation",
+    "title": "Selected Projects",
+    "section": "Customer Analytics & Experimentation",
+    "text": "Customer Analytics & Experimentation\n\n\n\n  \n    \n      Professional Experience\n      LINE Plus · 2021–2025\n    \n    \n    ML Ad Targeting: Business Ownership & A/B Validation\n    A/B validated against a control group in pilot campaigns\n    Business-side owner for a purchase-prediction ad-targeting model. I framed the problem, set requirements, designed the experiment, and judged commercial value against a control group.\n    \n    A/B testingML product ownershipAd tech\n    \n    \n      Case Study\n      View case study →\n    \n  \n\n  \n    \n      UCSD Capstone\n      UCSD MSBA · 2026\n    \n    \n    Fan CRM Analytics: Predictive Models for Audience Prioritization\n    Model scores translated into a CRM prioritization framework\n    MSBA consulting capstone for a professional sports organization: a predictive analytics workflow with time-aware validation and SHAP explanations that translates model scores into CRM prioritization.\n    \n    XGBoostSHAPPropensity modelingPython\n    \n    \n      Case Study\n      View case study →\n    \n  \n\n\nNo matching items"
+  },
+  {
+    "objectID": "projects.html#data-engineering-machine-learning",
+    "href": "projects.html#data-engineering-machine-learning",
+    "title": "Selected Projects",
+    "section": "Data Engineering & Machine Learning",
+    "text": "Data Engineering & Machine Learning\n\n\n\n  \n    \n      UCSD MSBA Project\n      2026\n    \n    \n    \n    \n    Retail BI on Databricks: Growth & Retention Dashboard\n    Flagged households 1.9× more likely to decline, about 10 weeks ahead\n    An end-to-end Databricks lakehouse on 2.6M grocery purchase lines: a medallion pipeline, rule-based cleaning with quarantine, version-aware incremental MERGE, EDA-driven Gold design, and a 3-page AI/BI dashboard on where growth comes from and which households to win back.\n    \n    DatabricksSQLData pipelinesAI/BI dashboards\n    \n    \n      Case Study\n      View case study →\n    \n  \n\n  \n    \n      UCSD MSBA Project\n      2026\n    \n    \n    \n    \n    Cloud ML on AWS SageMaker: Training, Tuning & Deployment\n    Accuracy 0.64 → 0.73 after hyperparameter tuning\n    An end-to-end cloud ML workflow on 1.25M census records: data staged in S3, a managed XGBoost training job, automatic hyperparameter tuning, and real-time inference endpoints.\n    \n    AWS SageMakerXGBoostHyperparameter tuningS3\n    \n    \n      Case Study\n      View case study →\n    \n  \n\n  \n    \n      UCSD MSBA Project\n      2025\n    \n    \n    \n    \n    Reducing Rental Returns with Fit Prediction\n    Test AUC 0.855 · Precision@1 0.979\n    A hybrid fit-prediction model on 192K Rent the Runway reviews that ranks garments by how likely they are to fit each renter — test AUC 0.855 and Precision@1 of 0.979.\n    \n    Machine learningNLPRecommendationPython\n    \n    \n      Case Study\n      View case study →\n    \n  \n\n  \n    \n      Professional Experience\n      LINE Plus · 2021–2025\n    \n    \n    Automating KPI Reporting with SQL Pipelines & Tableau\n    ~20 team-hours saved a month; 20+ stakeholders on one live view\n    Found that teams were rebuilding the same reports by hand every week, and scoped an automated SQL + Tableau reporting layer with the engineering and BI teams. It saves ~20 team-hours a month and gives 20+ stakeholders a live view of KPIs.\n    \n    SQLTableauReporting automation\n    \n    \n      Case Study\n      View case study →\n    \n  \n\n\nNo matching items"
+  },
+  {
+    "objectID": "projects/ucsd-sagemaker-ml-pipeline/index.html",
+    "href": "projects/ucsd-sagemaker-ml-pipeline/index.html",
+    "title": "Cloud ML on AWS SageMaker: Training, Tuning & Deployment",
+    "section": "",
+    "text": "1.25M census person records, staged in S3 for managed training\n\n\n0.64 → 0.73 test accuracy after automatic hyperparameter tuning\n\n\nLive endpoints real-time inference on 124,843 test records, then torn down to control cost"
+  },
+  {
+    "objectID": "projects/ucsd-sagemaker-ml-pipeline/index.html#summary",
+    "href": "projects/ucsd-sagemaker-ml-pipeline/index.html#summary",
+    "title": "Cloud ML on AWS SageMaker: Training, Tuning & Deployment",
+    "section": "Summary",
+    "text": "Summary\nThis project moves a machine learning workflow off the laptop and onto managed cloud infrastructure. I used AWS SageMaker to train, tune and deploy an XGBoost model that sorts people into three income tiers, and served predictions from live real-time endpoints."
+  },
+  {
+    "objectID": "projects/ucsd-sagemaker-ml-pipeline/index.html#problem",
+    "href": "projects/ucsd-sagemaker-ml-pipeline/index.html#problem",
+    "title": "Cloud ML on AWS SageMaker: Training, Tuning & Deployment",
+    "section": "Problem",
+    "text": "Problem\nThe task was to predict a person’s income tier (low, medium or high) from census-style attributes: age, sex, hours worked per week, weeks worked, marital status, education, class of worker, commute time and job-search status. The data has 1.25M people, and the tiers are imbalanced: 64% low, 28% medium and 8% high."
+  },
+  {
+    "objectID": "projects/ucsd-sagemaker-ml-pipeline/index.html#data-preparation",
+    "href": "projects/ucsd-sagemaker-ml-pipeline/index.html#data-preparation",
+    "title": "Cloud ML on AWS SageMaker: Training, Tuning & Deployment",
+    "section": "Data preparation",
+    "text": "Data preparation\n\nRemoved a leaky feature. Personal earnings (PERNP) correlated 0.79 with the target. It is close to a restatement of income, so I dropped it to keep the model honest.\nHandled missing values by dropping incomplete rows. That left 1,248,427 records and 10 features.\nStratified 72 / 18 / 10 split into train, validation and test sets, so the class mix is the same in each.\nStaged in S3. The data was written as headerless CSV with the target in the first column (the format SageMaker’s built-in XGBoost expects) and uploaded to S3 as training and validation channels."
+  },
+  {
+    "objectID": "projects/ucsd-sagemaker-ml-pipeline/index.html#pipeline",
+    "href": "projects/ucsd-sagemaker-ml-pipeline/index.html#pipeline",
+    "title": "Cloud ML on AWS SageMaker: Training, Tuning & Deployment",
+    "section": "Pipeline",
+    "text": "Pipeline\n\n\nS3 train / validation / test channels\n\n\nTraining job built-in XGBoost on a managed ml.m5.xlarge\n\n\nEndpoint real-time inference on the test set\n\n\nTuning job random search, 4 jobs, 2 in parallel\n\n\nBest model → endpoint redeployed, evaluated, then deleted\n\n\n\nBaseline. The baseline training job used very shallow trees (max_depth = 1) with early stopping on the validation set.\nTuning. SageMaker Automatic Model Tuning searched max_depth (2–10) and min_child_weight (1–10) to minimize validation error. It ran the training jobs in parallel on managed instances.\nBest job: max_depth = 8, min_child_weight = 2.\nCost control. Every endpoint was deleted after inference, since an idle endpoint keeps billing."
+  },
+  {
+    "objectID": "projects/ucsd-sagemaker-ml-pipeline/index.html#results",
+    "href": "projects/ucsd-sagemaker-ml-pipeline/index.html#results",
+    "title": "Cloud ML on AWS SageMaker: Training, Tuning & Deployment",
+    "section": "Results",
+    "text": "Results\n\n\n\nPer-class F1 on the 124,843-record test set, baseline vs tuned model.\n\n\n\nThe baseline’s 64% accuracy was hollow. The depth-1 model predicted “low income” for every person, which is exactly the share of the majority class. Its F1 for the medium and high tiers was zero.\nTuning made the model useful. Accuracy rose to 0.73, and the model now separates the medium tier (F1 0.56).\nThe high tier is still hard. High earners are only 8% of people, and recall for them is 0.17. A next step would be class weighting or a cost-sensitive threshold."
+  },
+  {
+    "objectID": "projects/ucsd-sagemaker-ml-pipeline/index.html#lessons-learned",
+    "href": "projects/ucsd-sagemaker-ml-pipeline/index.html#lessons-learned",
+    "title": "Cloud ML on AWS SageMaker: Training, Tuning & Deployment",
+    "section": "Lessons learned",
+    "text": "Lessons learned\n\nRead accuracy against the base rate. An accuracy number means little until you compare it with “always predict the majority class”.\nCheck for leakage before modeling. A feature that almost restates the target can make any model look good.\nCloud ML is an operations problem too. Data formats, channels, instance types and tearing down endpoints matter as much as the algorithm."
+  },
+  {
+    "objectID": "projects/ucsd-sagemaker-ml-pipeline/index.html#tools",
+    "href": "projects/ucsd-sagemaker-ml-pipeline/index.html#tools",
+    "title": "Cloud ML on AWS SageMaker: Training, Tuning & Deployment",
+    "section": "Tools",
+    "text": "Tools\nAWS SageMaker (training jobs, Automatic Model Tuning, real-time endpoints) · Amazon S3 · XGBoost · Python (SageMaker SDK, boto3, pandas, scikit-learn)\nUCSD MSBA · Scalable Analytics · Winter 2026 · Guided course assignment on U.S. Census person records."
   }
 ]

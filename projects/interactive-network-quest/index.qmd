@@ -5,8 +5,13 @@ author: "Ben Hsu"
 date: "2026-11-25"
 image: images/play.jpg
 image-alt: "Network Quest game screen showing this week's real-world missions beside a story dialogue"
-categories: [interactive, game-design, decision-making, javascript, UCSD MSBA]
+categories: [interactive, game-design, decision-making, javascript]
 toc: false
+kind: "UCSD MSBA Project"
+org_period: "2026"
+skills: ["Game design", "JavaScript", "Decision-making"]
+view: "Live Demo"
+cta: "Play the live demo"
 ---
 
 Knowing networking matters is not the same as doing it. Network Quest is a career strategy RPG where real-world networking unlocks the story. **The one rule:** game choices never count. Only real-world actions open the next chapter.
@@ -167,4 +172,4 @@ The story, characters, companies and offers are fictional. Evidence is never ver
 
 **Tools:** HTML · CSS · JavaScript (ES modules) · no frameworks, backend or API calls
 
-[UCSD MSBA · MGTA 459 Managerial Decision Making · Fall 2026]{.note-muted}
+[UCSD MSBA · Managerial Decision Making · Fall 2026]{.note-muted}

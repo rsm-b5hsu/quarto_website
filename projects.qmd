@@ -1,65 +1,56 @@
 ---
-title: "My Projects"
+title: "Selected Projects"
 listing:
-  - id: interactive-listing
-    contents: "projects/interactive-*/index.qmd"
-    type: grid
-    grid-columns: 2
-    sort: "date desc"
-    fields: [image, title, description, categories]
-  - id: line-listing
-    contents: "projects/line-*/index.qmd"
-    type: grid
-    grid-columns: 2
-    sort: "order"
-    fields: [title, description, categories]
-  - id: early-listing
-    contents: "projects/early-*/index.qmd"
-    type: grid
-    grid-columns: 2
-    sort: "order"
-    fields: [title, description, categories]
-  - id: ucsd-listing
-    contents: "projects/ucsd-*/index.qmd"
-    type: grid          # <-- my preferred layout type
-    sort: "date desc"
-    fields: [image, title, description, categories]
+  - id: pricing-listing
+    template: _project-card.ejs
+    sort: false
+    contents:
+      - projects/line-oa-lifecycle-pricing/index.qmd
+      - projects/line-custom-ad-pricing/index.qmd
+      - projects/early-ipsos-pricing-research/index.qmd
+      - projects/early-kpmg-sroi-investment/index.qmd
+      - projects/line-promo-package-redesign/index.qmd
+  - id: customer-listing
+    template: _project-card.ejs
+    sort: false
+    contents:
+      - projects/line-ad-targeting-experiment/index.qmd
+      - projects/ucsd-fan-crm-analytics/index.qmd
+  - id: data-ml-listing
+    template: _project-card.ejs
+    sort: false
+    contents:
+      - projects/ucsd-retail-bi-databricks/index.qmd
+      - projects/ucsd-sagemaker-ml-pipeline/index.qmd
+      - projects/ucsd-fashion-fit/index.qmd
+      - projects/line-kpi-reporting-automation/index.qmd
   - id: side-listing
-    contents: "projects/codex-nba-fantasy-analytics/index.qmd"
-    type: grid
-    fields: [image, title, description, categories]
+    template: _project-card.ejs
+    sort: false
+    contents:
+      - projects/interactive-network-quest/index.qmd
+      - projects/codex-nba-fantasy-analytics/index.qmd
 ---
 
-Selected work across my career, from business cases and pricing research to product strategy and machine learning. Each project starts from a business question and ends with a decision or recommendation.
+[**Turning business questions into data-driven decisions.**]{.page-lead}
 
-## Interactive Projects
+Selected projects spanning revenue strategy, customer and product analytics, data engineering, and applied machine learning — combining professional experience with hands-on technical implementation.
 
-[Playable in your browser. Nothing to install.]{.section-intro}
+## Pricing & Revenue Strategy
 
-::: {#interactive-listing}
+::: {#pricing-listing}
 :::
 
-## Professional Case Studies · LINE Plus (2021–2025)
+[LINE case studies describe illustrative frameworks, not LINE's actual pricing rules, workflows, or results; confidential assumptions and metrics are excluded. Ipsos and KPMG pages pair an experience summary with a method demo built on synthetic data.]{.note-muted}
 
-[Product strategy, monetization, pricing, and experimentation.]{.section-intro}
+## Customer Analytics & Experimentation
 
-::: {#line-listing}
+::: {#customer-listing}
 :::
 
-[Frameworks on LINE case studies are illustrative and do not describe LINE's actual pricing rules, workflows, or results. Confidential assumptions, customer metrics, and decision rules are excluded.]{.note-muted}
+## Data Engineering & Machine Learning
 
-## Earlier Experience · Ipsos & KPMG (2016–2021)
-
-[Customer and pricing research, and financial and investment-case analysis. Each page pairs a short experience summary with a method demo built on synthetic data.]{.section-intro}
-
-::: {#early-listing}
-:::
-
-## Technical Projects · UCSD MSBA (2025–2026)
-
-[Predictive modeling, machine learning, and customer analytics.]{.section-intro}
-
-::: {#ucsd-listing}
+::: {#data-ml-listing}
 :::
 
 ## Side Projects

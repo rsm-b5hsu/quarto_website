@@ -4,7 +4,13 @@ description: "A hybrid fit-prediction model on 192K Rent the Runway reviews that
 author: "Ben Hsu"
 date: "2025-12-15"
 image: fit_label_distribution.png
-categories: [machine-learning, NLP, recommendation, python, UCSD MSBA]
+categories: [machine-learning, NLP, recommendation, python]
+kind: "UCSD MSBA Project"
+org_period: "2025"
+outcome: "Test AUC 0.855 · Precision@1 0.979"
+skills: ["Machine learning", "NLP", "Recommendation", "Python"]
+view: "Case Study"
+cta: "View case study"
 ---
 
 ::: {.impact-grid}
@@ -99,4 +105,4 @@ The hybrid model beats both single-source models, so body measurements and item 
 
 Python · pandas · scikit-learn (Pipeline, ColumnTransformer, TF-IDF, LogisticRegression) · matplotlib / seaborn
 
-[UCSD MSBA · MGTA 461 Web Mining · Oct–Dec 2025]{.note-muted}
+[UCSD MSBA · Web Mining · Oct–Dec 2025]{.note-muted}

@@ -3,7 +3,13 @@ title: "Structured Pricing Framework for Customized Ad Packages"
 description: "Built a structured framework for pricing discussions on customized ad packages, balancing customer value, competitiveness, and revenue objectives, and cut quote turnaround from weeks to minutes."
 author: "Ben Hsu"
 order: 3
-categories: [pricing, process-design, stakeholder-management, LINE]
+categories: [pricing, process-design, stakeholder-management]
+kind: "Professional Experience"
+org_period: "LINE Plus · 2021–2025"
+outcome: "Quote turnaround cut from weeks to minutes"
+skills: ["Pricing", "Process design", "Stakeholder management"]
+view: "Case Study"
+cta: "View case study"
 ---
 
 ::: {.impact-grid}

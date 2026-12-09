@@ -249,3 +249,98 @@ img.game-shot { display: block; max-width: min(100%, 620px); margin: 0.5rem auto
 .play-card img { display: block; width: 100%; border-radius: 4px; }
 .play-card figcaption { display: none; }
 @media (max-width: 640px) { .play-card { grid-template-columns: 1fr; } }
+
+/* ---------- Selected Projects: project cards ---------- */
+.page-lead { display: block; font-size: 1.2rem; color: #212529; margin-bottom: 0.25rem; }
+
+.pcard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0.75rem 0 1.25rem;
+}
+@media (max-width: 767.98px) { .pcard-grid { grid-template-columns: 1fr; } }
+
+.pcard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1rem 1.1rem;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+.pcard:hover {
+  color: inherit;
+  border-color: #b6d4f5;
+  box-shadow: 0 6px 18px rgba(33, 37, 41, 0.08);
+  transform: translateY(-2px);
+}
+
+.pcard-exp { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.65rem; }
+.pcard-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+.kind-professional-experience { background: #2780e3; color: #fff; }
+.kind-ucsd-capstone { background: #d4e6fa; color: #14508f; }
+.kind-ucsd-msba-project { background: #eaf3fd; color: #1d63b0; }
+.kind-independent-project { background: #e9ecef; color: #495057; }
+.pcard-org { font-size: 0.8rem; color: #6c757d; }
+
+.pcard-preview {
+  height: 150px;
+  margin-bottom: 0.75rem;
+  border-radius: 6px;
+  background: #f8f9fa;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pcard-preview img { width: 100%; height: 100%; object-fit: contain; }
+
+.pcard-title { font-size: 1.12rem; font-weight: 700; line-height: 1.3; margin: 0 0 0.45rem; color: #212529; }
+.pcard:hover .pcard-title { color: #2780e3; }
+.pcard-outcome {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1d63b0;
+  border-left: 3px solid #2780e3;
+  padding-left: 0.55rem;
+  margin: 0 0 0.55rem;
+}
+.pcard-desc { font-size: 0.9rem; color: #495057; margin: 0 0 0.75rem; }
+
+.pcard-skills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.85rem; }
+.pcard-skills span {
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  background: #f1f3f5;
+  color: #495057;
+}
+
+.pcard-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.6rem;
+  border-top: 1px solid #f1f3f5;
+}
+.pcard-format {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #6c757d;
+  border: 1px solid #ced4da;
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+}
+.pcard-cta { font-size: 0.88rem; font-weight: 600; color: #2780e3; }

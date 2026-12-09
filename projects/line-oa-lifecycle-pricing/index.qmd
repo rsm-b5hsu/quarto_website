@@ -3,7 +3,13 @@ title: "LINE Official Account: Lifecycle-Driven Pricing Strategy"
 description: "Applied lifecycle analytics, merchant segmentation, and scenario evaluation to a major subscription pricing initiative, and brought recommendations to product and commercial leadership."
 author: "Ben Hsu"
 order: 1
-categories: [pricing, lifecycle-analytics, segmentation, scenario-modeling, LINE]
+categories: [pricing, lifecycle-analytics, segmentation, scenario-modeling]
+kind: "Professional Experience"
+org_period: "LINE Plus · 2021–2025"
+outcome: "Pricing options judged across the whole customer lifecycle, taken to product and commercial leadership"
+skills: ["Pricing strategy", "Lifecycle analytics", "Segmentation", "Scenario modeling"]
+view: "Case Study"
+cta: "View case study"
 ---
 
 ::: {.impact-grid}
