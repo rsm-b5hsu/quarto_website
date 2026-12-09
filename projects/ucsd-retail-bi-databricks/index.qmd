@@ -1,0 +1,114 @@
+---
+title: "Retail BI on Databricks: Growth & Retention Dashboard"
+description: "A governed Bronze → Silver → Gold lakehouse and a 3-page Databricks AI/BI dashboard on 2.6M grocery purchase lines. It shows that growth comes from bigger baskets, that household change is driven by visit frequency, and which households to win back."
+author: "Ben Hsu"
+date: "2026-12-09"
+image: weekly_revenue.svg
+categories: [business-intelligence, Databricks, SQL, data-engineering, dashboard, UCSD MSBA]
+---
+
+::: {.impact-grid}
+::: {.impact-card}
+[2.6M]{.num}
+[purchase lines from 2,500 households over 102 weeks, modeled into a star schema]{.label}
+:::
+::: {.impact-card}
+[43 / 43]{.num}
+[Gold reconciliation checks passing, tying every dashboard number back to Silver]{.label}
+:::
+::: {.impact-card}
+[1.9×]{.num}
+[more likely to decline: households flagged by the early-warning rule, about 10 weeks ahead of time]{.label}
+:::
+:::
+
+## Executive summary
+
+For MGTA 457 (Business Intelligence Systems), our team turned Dunnhumby's public *The Complete Journey* grocery dataset into a governed Databricks lakehouse and a live AI/BI dashboard. The dashboard answers one business question: **is the business growing, where does the growth come from, and which households should we grow or win back?**
+
+## Business challenge
+
+The raw data is one retailer's loyalty panel. It has 2.6M receipt lines in 276K baskets, 92K products, 30 campaigns, and demographics for only 801 of the 2,500 households. It is not ready to use as delivered:
+
+- There are no calendar dates, only relative day and week indexes.
+- Households were still joining in the first ~18 weeks, so a naive year-over-year comparison shows a **+26%** "growth" that is really panel ramp-up.
+- Fuel, gift cards and coupon lines are mixed in with grocery sales.
+
+A dashboard built directly on this data would give the wrong answers.
+
+## My role
+
+A teammate and I split the technical build with clear ownership. Each component was reviewed by the teammate who didn't build it.
+
+- **Gold layer.** Designed and built it: 15 tables (reference rules, dimensions, facts and dashboard marts) and the 43 reconciliation checks that gate every run.
+- **Business definitions.** Defined revenue, trips, spending tiers, UP/SAME/DOWN migration and season-matched Y1/Y2 windows. Each is computed once in Gold so every page agrees.
+- **Dashboard.** Built the 3-page Databricks AI/BI dashboard, plus a CSV extract as a demo-day fallback.
+- **Bonus AI features.** Built a **Genie** space for natural-language questions, and used `ai_query` to label commodities with shopping missions.
+- **Analysis and docs.** Did the exploratory analysis behind the business question, and wrote the technical documentation and slides.
+- **Teammate's work.** My teammate built Bronze ingestion, data profiling, Silver cleaning with quarantine, and the incremental MERGE tests. I reviewed them and added the coupon and causal sources, transaction categories and an idempotent batch helper.
+
+## Architecture
+
+::: {.flow}
+::: {.flow-step}
+**Raw CSVs**
+[8 source files, never edited]{.small}
+:::
+::: {.flow-step}
+**Landing volume**
+[Unity Catalog volume, batch folders]{.small}
+:::
+::: {.flow-step}
+**Bronze**
+[all STRING + source file, batch id, load time]{.small}
+:::
+::: {.flow-step}
+**Silver**
+[typed, deduped, MERGE on business key; rejects → quarantine]{.small}
+:::
+::: {.flow-step .accent}
+**Gold**
+[star schema + marts, 43 reconciliation checks]{.small}
+:::
+::: {.flow-step}
+**AI/BI dashboard + Genie**
+[live SQL warehouse connection]{.small}
+:::
+:::
+
+## Data quality and business logic
+
+- **Revenue = merchandise only.** A rule table classifies every line. Fuel, stored value and adjustment lines are excluded: 38,937 lines and $678K (8.4% of recorded sales). The totals tie back exactly: $7,379,437 + $678,026 = $8,057,463.
+- **Season-matched windows.** Y1 = weeks 19–48 and Y2 = weeks 71–100. Both are 30 weeks, 52 weeks apart, with all households on board, which removes the ramp-up artefact.
+- **No invented calendar.** Days are shown as "Day 1–7" of the cycle, never as weekday names.
+- **Missing demographics stay visible.** Every demographic chart keeps a "No demographics" group, so 1,699 households don't silently disappear.
+- **Idempotent pipeline.** Re-running a batch gives the same row counts with no duplicates. This was measured, not just assumed.
+
+## What the dashboard shows
+
+**1. Growth is real but modest, and it comes from bigger baskets.** Comparing like-for-like windows, weekly revenue rose about **+7%** (about $77K → $82K). Trips stayed flat, and basket value rose about +6.9%.
+
+![Weekly merchandise revenue. Weeks 1–18 are panel ramp-up; Y1 and Y2 are the season-matched comparison windows.](weekly_revenue.svg){fig-alt="Line chart of weekly merchandise revenue from week 1 to 102. Revenue climbs from about $5K to $75K during weeks 1–18 as households join, then holds around $75–90K. Y1 (weeks 19–48) and Y2 (weeks 71–100) are shaded."}
+
+**2. Flat totals hide big moves, and visit frequency drives them.** Two in five households changed spending tier: 660 moved UP and 542 moved DOWN. UP households nearly doubled their trips, while DOWN households halved them. Basket size moved much less.
+
+![Change from Y1 to Y2 in trips per household and in basket value, by migration group.](direction_drivers.svg){fig-alt="Grouped horizontal bars. UP households: trips +85%, basket value +20%. SAME: trips +1%, basket +3%. DOWN: trips −50%, basket −6%."}
+
+**3. Decliners can be spotted early.** A rule that uses only weeks 21–60 flags at-risk households about 10 weeks before Y2 starts. Flagged households moved DOWN **1.9× as often** as unflagged ones (47% vs 24%), and the gap holds within every starting tier from G2 to G5.
+
+![Share of households that moved down a spending tier in Y2, flagged vs not flagged, by Y1 tier.](early_warning.svg){fig-alt="Grouped horizontal bars of the share of households that moved down a tier. All eligible: 47% flagged vs 24% not flagged. G2: 39% vs 15%. G3: 64% vs 26%. G4: 60% vs 34%. G5: 48% vs 30%."}
+
+**Recommendation.** DOWN households cut every shopping mission by about half. They change *how often they come*, not *what they buy*. The lever is therefore **visit frequency**, not category promotions. We recommended sending flagged mid-tier households a frequency-based retention offer (e.g., "visit 3 times in 4 weeks") and testing it against a holdout group. We also tried a difference-in-differences estimate of campaign impact, but campaigns overlap heavily, which leaves no clean control group. We report exposure descriptively and make no causal claim.
+
+## Lessons learned
+
+- **Definitions belong in the data layer.** Computing revenue, tiers and windows once in Gold meant the three pages could never disagree.
+- **Reconciliation earns trust.** Automated checks that tie Gold back to Silver let us defend every number in the demo.
+- **The naive comparison is usually wrong.** Panel ramp-up turned +7% into +26%. Finding that early changed the whole story.
+- **Be honest about causality.** When the data can't support a causal claim, a clear descriptive finding is more useful than a fragile estimate.
+
+## Tools
+
+Databricks (SQL warehouse, Unity Catalog, Delta Lake MERGE, notebooks, Jobs / Asset Bundles) · Databricks AI/BI dashboards · Genie · `ai_query` · SQL · Python · Vega-Lite
+
+[UCSD MSBA · MGTA 457 Business Intelligence Systems, team project · Fall 2026 · Public Dunnhumby *The Complete Journey* dataset. Charts are drawn from a snapshot of the dashboard's Gold-layer queries.]{.note-muted}
