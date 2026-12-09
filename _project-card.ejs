@@ -45,28 +45,67 @@
   </article>
 <% } %>
 </div>
-<div class="pcard-stage" hidden></div>
 </div>
 <script>
 if (!window.__pcardPlay) {
   window.__pcardPlay = true;
-  document.addEventListener("click", function (e) {
-    var btn = e.target.closest(".pcard-play");
-    if (!btn) return;
-    var stage = btn.closest(".pcard-block").querySelector(".pcard-stage");
+  var openGame = function (btn) {
+    var lastFocus = btn;
+    var ov = document.createElement("div");
+    ov.className = "game-overlay";
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-modal", "true");
+    ov.setAttribute("aria-label", btn.dataset.title);
+    var bar = document.createElement("div");
+    bar.className = "game-overlay-bar";
+    var title = document.createElement("span");
+    title.className = "game-overlay-title";
+    title.textContent = btn.dataset.title;
+    var tools = document.createElement("span");
+    tools.className = "game-overlay-tools";
     var f = document.createElement("iframe");
     f.src = btn.dataset.embed;
     f.title = btn.dataset.title;
     f.setAttribute("allow", "fullscreen");
-    f.addEventListener("load", function () { try { f.focus(); } catch (err) {} });
-    var close = document.createElement("button");
-    close.type = "button";
-    close.className = "pcard-close";
-    close.textContent = "✕ Close";
-    close.addEventListener("click", function () { stage.replaceChildren(); stage.hidden = true; });
-    stage.replaceChildren(close, f);
-    stage.hidden = false;
-    stage.scrollIntoView({ behavior: "smooth", block: "start" });
+    var close = function () {
+      if (document.fullscreenElement) { document.exitFullscreen().catch(function () {}); }
+      document.removeEventListener("keydown", onKey);
+      document.documentElement.classList.remove("game-overlay-open");
+      ov.remove();
+      if (lastFocus) lastFocus.focus();
+    };
+    var onKey = function (e) { if (e.key === "Escape") close(); };
+    if (document.fullscreenEnabled) {
+      var fs = document.createElement("button");
+      fs.type = "button";
+      fs.textContent = "⛶ Full screen";
+      fs.addEventListener("click", function () {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else ov.requestFullscreen().catch(function () {});
+      });
+      tools.appendChild(fs);
+    }
+    var x = document.createElement("button");
+    x.type = "button";
+    x.textContent = "✕ Close";
+    x.title = "Close (Esc)";
+    x.addEventListener("click", close);
+    tools.appendChild(x);
+    bar.append(title, tools);
+    ov.append(bar, f);
+    document.body.appendChild(ov);
+    document.documentElement.classList.add("game-overlay-open");
+    document.addEventListener("keydown", onKey);
+    f.addEventListener("load", function () {
+      try {
+        f.contentWindow.addEventListener("keydown", onKey);
+        f.focus();
+      } catch (err) {}
+    });
+  };
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".pcard-play");
+    if (btn) openGame(btn);
   });
 }
 </script>

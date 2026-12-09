@@ -95,6 +95,23 @@ input[type=range]{accent-color:var(--acc);width:100%;height:28px}
 @media(max-width:1000px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
 @media(max-width:600px){.play{padding:10px}.how{grid-template-columns:minmax(0,1fr)}.hud .lt{width:100%}.stat b{font-size:20px}}
+/* Narrow screens: the wheel and pedals become a bar fixed to the bottom, so the lot and the controls are always on screen together */
+@media(max-width:900px){
+ body{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+ .panel{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-radius:0;border-width:1px 0 0;background:rgba(29,31,36,.97);backdrop-filter:blur(6px);box-shadow:0 -6px 18px rgba(0,0,0,.35)}
+ .panel .wbox{grid-template-columns:88px auto;gap:8px}
+ #sw{width:88px;height:88px}
+ .panel .read{gap:2px}
+ .panel .read div{font-size:12px}
+ .panel .read b{font-size:20px}
+ .panel .read small{display:none}
+ .panel>.read,.panel>.auto,.panel>.keys{display:none}
+ .drive{margin-top:0;gap:6px}
+ .drive button{min-height:48px;font-size:18px}
+ .drive .ctr{min-height:34px;font-size:14px}
+}
+@media(max-width:420px){.panel .wbox{grid-template-columns:80px}.panel .wbox .read{display:none}#sw{width:80px;height:80px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>

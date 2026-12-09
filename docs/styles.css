@@ -363,21 +363,41 @@ img.game-shot { display: block; max-width: min(100%, 620px); margin: 0.5rem auto
 .pcard-cta { font-size: 0.8rem; font-weight: 600; color: #495057; }
 .pcard-cta:hover { color: #2780e3; }
 
-.pcard-stage { position: relative; margin: 0 0 1.25rem; border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; background: #0e1a33; }
-.pcard-stage iframe { display: block; width: 100%; height: min(820px, 85vh); border: 0; }
-.pcard-close {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  z-index: 2;
+/* Full-window game overlay (opened from "Play here") */
+html.game-overlay-open, html.game-overlay-open body { overflow: hidden; }
+.game-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  background: #0b1220;
+}
+.game-overlay-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  background: #111827;
+  color: #e5e7eb;
+  font-size: 0.85rem;
+}
+.game-overlay-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.game-overlay-tools { display: flex; gap: 0.4rem; flex-shrink: 0; }
+.game-overlay-tools button {
   font-size: 0.8rem;
-  padding: 0.25rem 0.7rem;
-  border: 0;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid #374151;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
-  color: #212529;
+  background: #1f2937;
+  color: #f9fafb;
   cursor: pointer;
 }
+.game-overlay-tools button:hover { background: #374151; }
+.game-overlay iframe { flex: 1; width: 100%; border: 0; background: #0b1220; }
 
 /* Phones: one swipeable row per section */
 @media (max-width: 639.98px) {
