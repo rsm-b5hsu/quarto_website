@@ -1,9 +1,17 @@
 ```{=html}
 <div class="pcard-block">
-<div class="pcard-grid">
+<div class="pcard-bar">
+  <span class="pcard-count"><%= items.length %> project<%= items.length === 1 ? "" : "s" %></span>
+  <span class="pcard-nav">
+    <button type="button" class="pcard-arrow" data-dir="-1" aria-label="Previous projects">‹</button>
+    <button type="button" class="pcard-arrow" data-dir="1" aria-label="Next projects">›</button>
+    <button type="button" class="pcard-all" aria-expanded="false">View all <%= items.length %></button>
+  </span>
+</div>
+<div class="pcard-grid" tabindex="0" role="region" aria-label="Projects, scroll sideways">
 <% for (const item of items) {
   const kindClass = (item.kind || "").toLowerCase().replace(/[^a-z]+/g, "-");
-  const skills = Array.isArray(item.skills) ? item.skills : [];
+  const skills = Array.isArray(item.skills) ? item.skills.slice(0, 3) : [];
   const summary = item.card_summary || item.description;
 %>
   <article class="pcard" <%= metadataAttrs(item) %>>
@@ -47,6 +55,51 @@
 </div>
 </div>
 <script>
+if (!window.__pcardCarousel) {
+  window.__pcardCarousel = true;
+  var pcSync = function (block) {
+    var g = block.querySelector(".pcard-grid");
+    var expanded = block.classList.contains("is-expanded");
+    var overflow = g.scrollWidth > g.clientWidth + 4;
+    block.classList.toggle("no-overflow", !overflow && !expanded);
+    var arrows = block.querySelectorAll(".pcard-arrow");
+    arrows[0].disabled = g.scrollLeft < 4;
+    arrows[1].disabled = g.scrollLeft + g.clientWidth >= g.scrollWidth - 4;
+  };
+  var pcInit = function () {
+    document.querySelectorAll(".pcard-block").forEach(function (block) {
+      var g = block.querySelector(".pcard-grid");
+      if (!g || block.dataset.pcInit) return;
+      block.dataset.pcInit = "1";
+      g.addEventListener("scroll", function () { pcSync(block); }, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(function () { pcSync(block); }).observe(g);
+      pcSync(block);
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pcInit);
+  else pcInit();
+  window.addEventListener("load", pcInit);
+  document.addEventListener("click", function (e) {
+    var arrow = e.target.closest(".pcard-arrow");
+    var all = e.target.closest(".pcard-all");
+    if (!arrow && !all) return;
+    var block = (arrow || all).closest(".pcard-block");
+    var g = block.querySelector(".pcard-grid");
+    if (arrow) {
+      var card = g.querySelector(".pcard");
+      var step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(g).columnGap || 16) : g.clientWidth * 0.8;
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      g.scrollBy({ left: step * Number(arrow.dataset.dir), behavior: calm ? "auto" : "smooth" });
+    } else {
+      var open = block.classList.toggle("is-expanded");
+      all.setAttribute("aria-expanded", open ? "true" : "false");
+      all.textContent = open ? "Show less" : "View all " + g.querySelectorAll(".pcard").length;
+      g.scrollLeft = 0;
+      if (!open) block.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      pcSync(block);
+    }
+  });
+}
 if (!window.__pcardPlay) {
   window.__pcardPlay = true;
   var openGame = function (btn) {

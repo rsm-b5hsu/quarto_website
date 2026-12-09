@@ -279,29 +279,38 @@ window.Quarto = {
 <section class="hero">
   <img class="hero-photo" src="files/IMG_3749.JPG" alt="Portrait of Ben Hsu">
   <div class="hero-text">
-    <div class="hero-name" role="heading" aria-level="1">Ben Hsu</div>
-    <p class="hero-role">Product Strategy &amp; Analytics</p>
+    <div class="hero-head"><div class="hero-name" role="heading" aria-level="1">Ben Hsu</div><span class="hero-role">Product Strategy &amp; Analytics</span></div>
     <p class="hero-intro">Product strategy and analytics professional with 8+ years across <strong>LINE Plus</strong>, <strong>Ipsos</strong> and <strong>KPMG</strong>, working on pricing and monetization, customer research and experimentation, and the reporting and data systems behind them. Now completing an <strong>MS in Business Analytics at UC San Diego</strong> (Dec 2026), with a BBA from <strong>National Taiwan University</strong>. I turn business questions into decisions that can be tested and shipped.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="resume.html">Résumé</a>
-      <a class="btn btn-outline-secondary" href="https://www.linkedin.com/in/benresearcher/" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i> LinkedIn</a>
-      <a class="btn btn-outline-secondary" href="mailto:b5hsu@ucsd.edu"><i class="bi bi-envelope"></i> b5hsu@ucsd.edu</a>
+    <div class="hero-bar">
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-sm" href="resume.html">Résumé</a>
+        <a class="btn btn-outline-secondary btn-sm" href="https://www.linkedin.com/in/benresearcher/" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i> LinkedIn</a>
+        <a class="btn btn-outline-secondary btn-sm" href="mailto:b5hsu@ucsd.edu"><i class="bi bi-envelope"></i> b5hsu@ucsd.edu</a>
+      </div>
+      <nav class="quicknav" aria-label="Jump to a domain">
+        <span class="quicknav-label">Jump to:</span>
+        <a href="#pricing">Pricing &amp; Revenue <b>5</b></a>
+        <a href="#customer">Customer Analytics <b>2</b></a>
+        <a href="#data-ml">Data &amp; ML <b>4</b></a>
+        <a href="#lab">Interactive Lab <b>3</b></a>
+      </nav>
     </div>
   </div>
 </section>
-<nav class="quicknav" aria-label="Jump to a domain">
-  <span class="quicknav-label">Explore:</span>
-  <a href="#pricing">Pricing &amp; Revenue</a>
-  <a href="#customer">Customer Analytics</a>
-  <a href="#data-ml">Data &amp; ML</a>
-  <a href="#lab">Interactive Lab</a>
-</nav>
 <section id="pricing" class="level2">
 <h2 class="anchored" data-anchor-id="pricing">Pricing &amp; Revenue Strategy</h2>
-<p><span class="domain-intro">At LINE (2021–2025) I worked on pricing and monetization for advertising products: lifecycle-based subscription pricing, a structured framework for customized ad quotes, and promotion diagnostics. Before that, I designed pricing and brand research at Ipsos and built SROI and investment cases at KPMG.</span></p>
+<p><span class="domain-intro">Pricing and monetization for LINE’s ad products (2021–2025), plus pricing and brand research at Ipsos and SROI investment cases at KPMG.</span></p>
 <div id="listing-pricing-listing" class="quarto-listing quarto-listing-container-custom">
 <div class="pcard-block">
-<div class="pcard-grid">
+<div class="pcard-bar">
+  <span class="pcard-count">5 projects</span>
+  <span class="pcard-nav">
+    <button type="button" class="pcard-arrow" data-dir="-1" aria-label="Previous projects">‹</button>
+    <button type="button" class="pcard-arrow" data-dir="1" aria-label="Next projects">›</button>
+    <button type="button" class="pcard-all" aria-expanded="false">View all 5</button>
+  </span>
+</div>
+<div class="pcard-grid" tabindex="0" role="region" aria-label="Projects, scroll sideways">
 
   <article class="pcard" data-index="0" data-categories="cHJpY2luZyUyQ2xpZmVjeWNsZS1hbmFseXRpY3MlMkNzZWdtZW50YXRpb24lMkNzY2VuYXJpby1tb2RlbGluZw==" data-listing-file-modified-sort="1796853516934" data-listing-reading-time-sort="3" data-listing-word-count-sort="482">
     <div class="pcard-exp">
@@ -314,7 +323,7 @@ window.Quarto = {
     
     <p class="pcard-outcome">Pricing options judged across the whole customer lifecycle, taken to product and commercial leadership</p>
     
-    <div class="pcard-skills"><span>Pricing strategy</span><span>Lifecycle analytics</span><span>Segmentation</span><span>Scenario modeling</span></div>
+    <div class="pcard-skills"><span>Pricing strategy</span><span>Lifecycle analytics</span><span>Segmentation</span></div>
     
     
     <details class="pcard-more">
@@ -404,7 +413,7 @@ window.Quarto = {
     
     <p class="pcard-outcome">Pricing and program recommendations raised average SROI by about 10%</p>
     
-    <div class="pcard-skills"><span>SROI</span><span>Cost-benefit analysis</span><span>Financial modeling</span><span>Scenario analysis</span></div>
+    <div class="pcard-skills"><span>SROI</span><span>Cost-benefit analysis</span><span>Financial modeling</span></div>
     
     
     <details class="pcard-more">
@@ -456,6 +465,51 @@ window.Quarto = {
 </div>
 </div>
 <script>
+if (!window.__pcardCarousel) {
+  window.__pcardCarousel = true;
+  var pcSync = function (block) {
+    var g = block.querySelector(".pcard-grid");
+    var expanded = block.classList.contains("is-expanded");
+    var overflow = g.scrollWidth > g.clientWidth + 4;
+    block.classList.toggle("no-overflow", !overflow && !expanded);
+    var arrows = block.querySelectorAll(".pcard-arrow");
+    arrows[0].disabled = g.scrollLeft < 4;
+    arrows[1].disabled = g.scrollLeft + g.clientWidth >= g.scrollWidth - 4;
+  };
+  var pcInit = function () {
+    document.querySelectorAll(".pcard-block").forEach(function (block) {
+      var g = block.querySelector(".pcard-grid");
+      if (!g || block.dataset.pcInit) return;
+      block.dataset.pcInit = "1";
+      g.addEventListener("scroll", function () { pcSync(block); }, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(function () { pcSync(block); }).observe(g);
+      pcSync(block);
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pcInit);
+  else pcInit();
+  window.addEventListener("load", pcInit);
+  document.addEventListener("click", function (e) {
+    var arrow = e.target.closest(".pcard-arrow");
+    var all = e.target.closest(".pcard-all");
+    if (!arrow && !all) return;
+    var block = (arrow || all).closest(".pcard-block");
+    var g = block.querySelector(".pcard-grid");
+    if (arrow) {
+      var card = g.querySelector(".pcard");
+      var step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(g).columnGap || 16) : g.clientWidth * 0.8;
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      g.scrollBy({ left: step * Number(arrow.dataset.dir), behavior: calm ? "auto" : "smooth" });
+    } else {
+      var open = block.classList.toggle("is-expanded");
+      all.setAttribute("aria-expanded", open ? "true" : "false");
+      all.textContent = open ? "Show less" : "View all " + g.querySelectorAll(".pcard").length;
+      g.scrollLeft = 0;
+      if (!open) block.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      pcSync(block);
+    }
+  });
+}
 if (!window.__pcardPlay) {
   window.__pcardPlay = true;
   var openGame = function (btn) {
@@ -524,10 +578,18 @@ if (!window.__pcardPlay) {
 </section>
 <section id="customer" class="level2">
 <h2 class="anchored" data-anchor-id="customer">Customer Analytics &amp; Experimentation</h2>
-<p><span class="domain-intro">I turn customer behaviour into targeting decisions and test them before scaling. At LINE I was the business owner of an ML ad-targeting model validated with an A/B test. In my MSBA capstone I built explainable fan-prioritization models for a professional sports organization.</span></p>
+<p><span class="domain-intro">Turning customer behaviour into targeting decisions and testing them before scaling: an A/B-validated ML ad-targeting model at LINE and explainable fan-prioritization models in my MSBA capstone.</span></p>
 <div id="listing-customer-listing" class="quarto-listing quarto-listing-container-custom">
 <div class="pcard-block">
-<div class="pcard-grid">
+<div class="pcard-bar">
+  <span class="pcard-count">2 projects</span>
+  <span class="pcard-nav">
+    <button type="button" class="pcard-arrow" data-dir="-1" aria-label="Previous projects">‹</button>
+    <button type="button" class="pcard-arrow" data-dir="1" aria-label="Next projects">›</button>
+    <button type="button" class="pcard-all" aria-expanded="false">View all 2</button>
+  </span>
+</div>
+<div class="pcard-grid" tabindex="0" role="region" aria-label="Projects, scroll sideways">
 
   <article class="pcard" data-index="0" data-categories="ZXhwZXJpbWVudGF0aW9uJTJDQSUyRkItdGVzdGluZyUyQ21hY2hpbmUtbGVhcm5pbmclMkNhZC10ZWNo" data-listing-file-modified-sort="1796853510724" data-listing-reading-time-sort="3" data-listing-word-count-sort="448">
     <div class="pcard-exp">
@@ -570,7 +632,7 @@ if (!window.__pcardPlay) {
     
     <p class="pcard-outcome">Model scores translated into a CRM prioritization framework</p>
     
-    <div class="pcard-skills"><span>XGBoost</span><span>SHAP</span><span>Propensity modeling</span><span>Python</span></div>
+    <div class="pcard-skills"><span>XGBoost</span><span>SHAP</span><span>Propensity modeling</span></div>
     
     
     <details class="pcard-more">
@@ -592,6 +654,51 @@ if (!window.__pcardPlay) {
 </div>
 </div>
 <script>
+if (!window.__pcardCarousel) {
+  window.__pcardCarousel = true;
+  var pcSync = function (block) {
+    var g = block.querySelector(".pcard-grid");
+    var expanded = block.classList.contains("is-expanded");
+    var overflow = g.scrollWidth > g.clientWidth + 4;
+    block.classList.toggle("no-overflow", !overflow && !expanded);
+    var arrows = block.querySelectorAll(".pcard-arrow");
+    arrows[0].disabled = g.scrollLeft < 4;
+    arrows[1].disabled = g.scrollLeft + g.clientWidth >= g.scrollWidth - 4;
+  };
+  var pcInit = function () {
+    document.querySelectorAll(".pcard-block").forEach(function (block) {
+      var g = block.querySelector(".pcard-grid");
+      if (!g || block.dataset.pcInit) return;
+      block.dataset.pcInit = "1";
+      g.addEventListener("scroll", function () { pcSync(block); }, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(function () { pcSync(block); }).observe(g);
+      pcSync(block);
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pcInit);
+  else pcInit();
+  window.addEventListener("load", pcInit);
+  document.addEventListener("click", function (e) {
+    var arrow = e.target.closest(".pcard-arrow");
+    var all = e.target.closest(".pcard-all");
+    if (!arrow && !all) return;
+    var block = (arrow || all).closest(".pcard-block");
+    var g = block.querySelector(".pcard-grid");
+    if (arrow) {
+      var card = g.querySelector(".pcard");
+      var step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(g).columnGap || 16) : g.clientWidth * 0.8;
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      g.scrollBy({ left: step * Number(arrow.dataset.dir), behavior: calm ? "auto" : "smooth" });
+    } else {
+      var open = block.classList.toggle("is-expanded");
+      all.setAttribute("aria-expanded", open ? "true" : "false");
+      all.textContent = open ? "Show less" : "View all " + g.querySelectorAll(".pcard").length;
+      g.scrollLeft = 0;
+      if (!open) block.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      pcSync(block);
+    }
+  });
+}
 if (!window.__pcardPlay) {
   window.__pcardPlay = true;
   var openGame = function (btn) {
@@ -659,10 +766,18 @@ if (!window.__pcardPlay) {
 </section>
 <section id="data-ml" class="level2">
 <h2 class="anchored" data-anchor-id="data-ml">Data Engineering &amp; Machine Learning</h2>
-<p><span class="domain-intro">I build the data foundations behind decisions. At LINE I specified automated SQL and Tableau reporting with engineering and BI. In the MSBA I built a Databricks lakehouse, a cloud ML workflow on AWS SageMaker, and a fit-prediction model.</span></p>
+<p><span class="domain-intro">The data foundations behind decisions: automated SQL and Tableau reporting at LINE, and a Databricks lakehouse, AWS SageMaker workflow and fit-prediction model in the MSBA.</span></p>
 <div id="listing-data-ml-listing" class="quarto-listing quarto-listing-container-custom">
 <div class="pcard-block">
-<div class="pcard-grid">
+<div class="pcard-bar">
+  <span class="pcard-count">4 projects</span>
+  <span class="pcard-nav">
+    <button type="button" class="pcard-arrow" data-dir="-1" aria-label="Previous projects">‹</button>
+    <button type="button" class="pcard-arrow" data-dir="1" aria-label="Next projects">›</button>
+    <button type="button" class="pcard-all" aria-expanded="false">View all 4</button>
+  </span>
+</div>
+<div class="pcard-grid" tabindex="0" role="region" aria-label="Projects, scroll sideways">
 
   <article class="pcard" data-index="0" data-categories="YnVzaW5lc3MtaW50ZWxsaWdlbmNlJTJDRGF0YWJyaWNrcyUyQ1NRTCUyQ2RhdGEtZW5naW5lZXJpbmclMkNkYXNoYm9hcmQ=" data-listing-date-sort="1796803200000" data-listing-file-modified-sort="1796853524342" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1870">
     <div class="pcard-exp">
@@ -675,7 +790,7 @@ if (!window.__pcardPlay) {
     
     <p class="pcard-outcome">Flagged households 1.9× more likely to decline, about 10 weeks ahead</p>
     
-    <div class="pcard-skills"><span>Databricks</span><span>SQL</span><span>Data pipelines</span><span>AI/BI dashboards</span></div>
+    <div class="pcard-skills"><span>Databricks</span><span>SQL</span><span>Data pipelines</span></div>
     
     
     <details class="pcard-more">
@@ -694,67 +809,7 @@ if (!window.__pcardPlay) {
     </div>
   </article>
 
-  <article class="pcard" data-index="1" data-categories="bWFjaGluZS1sZWFybmluZyUyQ0FXUyUyQ1NhZ2VNYWtlciUyQ1hHQm9vc3QlMkNjbG91ZCUyQ3B5dGhvbg==" data-listing-date-sort="1773558000000" data-listing-file-modified-sort="1796853510721" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="550">
-    <div class="pcard-exp">
-      <span class="pcard-badge kind-ucsd-msba-project">UCSD MSBA Project</span>
-      <span class="pcard-org">2026</span>
-    </div>
-    <h3 class="pcard-title anchored"><a href="./projects/ucsd-sagemaker-ml-pipeline/index.html">Cloud ML on AWS SageMaker: Training, Tuning &amp; Deployment</a></h3>
-    
-    <a class="pcard-preview" href="./projects/ucsd-sagemaker-ml-pipeline/index.html" tabindex="-1" aria-hidden="true"><img src="./projects/ucsd-sagemaker-ml-pipeline/f1_by_class.svg" alt="" loading="lazy"></a>
-    
-    <p class="pcard-outcome">Accuracy 0.64 → 0.73 after hyperparameter tuning</p>
-    
-    <div class="pcard-skills"><span>AWS SageMaker</span><span>XGBoost</span><span>Hyperparameter tuning</span><span>S3</span></div>
-    
-    
-    <details class="pcard-more">
-      <summary><span class="more-label">More</span><span class="less-label">Less</span></summary>
-      <p class="pcard-desc">To take model training off the laptop, I built an AWS SageMaker workflow on 1.25M census records. I removed a leaky earnings feature, staged stratified splits in S3, trained XGBoost as a managed job, ran automatic tuning and served live endpoints. Tuning lifted accuracy from a majority-class 0.64 to 0.73.</p>
-    </details>
-    
-    <div class="pcard-foot">
-      <span class="pcard-format">Case Study</span>
-      <span class="pcard-links">
-        
-        <a class="pcard-cta" href="./projects/ucsd-sagemaker-ml-pipeline/index.html">View case study →</a>
-        
-        
-      </span>
-    </div>
-  </article>
-
-  <article class="pcard" data-index="2" data-categories="bWFjaGluZS1sZWFybmluZyUyQ05MUCUyQ3JlY29tbWVuZGF0aW9uJTJDcHl0aG9u" data-listing-date-sort="1765785600000" data-listing-file-modified-sort="1796853516939" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="469">
-    <div class="pcard-exp">
-      <span class="pcard-badge kind-ucsd-msba-project">UCSD MSBA Project</span>
-      <span class="pcard-org">2025</span>
-    </div>
-    <h3 class="pcard-title anchored"><a href="./projects/ucsd-fashion-fit/index.html">Reducing Rental Returns with Fit Prediction</a></h3>
-    
-    <a class="pcard-preview" href="./projects/ucsd-fashion-fit/index.html" tabindex="-1" aria-hidden="true"><img src="./projects/ucsd-fashion-fit/fit_label_distribution.png" alt="" loading="lazy"></a>
-    
-    <p class="pcard-outcome">Test AUC 0.855 · Precision@1 0.979</p>
-    
-    <div class="pcard-skills"><span>Machine learning</span><span>NLP</span><span>Recommendation</span><span>Python</span></div>
-    
-    
-    <details class="pcard-more">
-      <summary><span class="more-label">More</span><span class="less-label">Less</span></summary>
-      <p class="pcard-desc">Ill-fitting rentals mean costly returns. On 192K Rent the Runway reviews, I built a hybrid model combining body measurements, item metadata and review text, and split the data by user to prevent leakage. It reached a test AUC of 0.855, and its top-ranked pick fits 98% of the time.</p>
-    </details>
-    
-    <div class="pcard-foot">
-      <span class="pcard-format">Case Study</span>
-      <span class="pcard-links">
-        
-        <a class="pcard-cta" href="./projects/ucsd-fashion-fit/index.html">View case study →</a>
-        
-        
-      </span>
-    </div>
-  </article>
-
-  <article class="pcard" data-index="3" data-categories="QkklMkNkYXNoYm9hcmRzJTJDU1FMJTJDVGFibGVhdSUyQ3Byb2Nlc3MtYXV0b21hdGlvbg==" data-listing-file-modified-sort="1796853516941" data-listing-reading-time-sort="3" data-listing-word-count-sort="472">
+  <article class="pcard" data-index="1" data-categories="QkklMkNkYXNoYm9hcmRzJTJDU1FMJTJDVGFibGVhdSUyQ3Byb2Nlc3MtYXV0b21hdGlvbg==" data-listing-file-modified-sort="1796853516941" data-listing-reading-time-sort="3" data-listing-word-count-sort="472">
     <div class="pcard-exp">
       <span class="pcard-badge kind-professional-experience">Professional Experience</span>
       <span class="pcard-org">LINE Plus · 2021–2025</span>
@@ -784,9 +839,114 @@ if (!window.__pcardPlay) {
     </div>
   </article>
 
+  <article class="pcard" data-index="2" data-categories="bWFjaGluZS1sZWFybmluZyUyQ0FXUyUyQ1NhZ2VNYWtlciUyQ1hHQm9vc3QlMkNjbG91ZCUyQ3B5dGhvbg==" data-listing-date-sort="1773558000000" data-listing-file-modified-sort="1796853510721" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="550">
+    <div class="pcard-exp">
+      <span class="pcard-badge kind-ucsd-msba-project">UCSD MSBA Project</span>
+      <span class="pcard-org">2026</span>
+    </div>
+    <h3 class="pcard-title anchored"><a href="./projects/ucsd-sagemaker-ml-pipeline/index.html">Cloud ML on AWS SageMaker: Training, Tuning &amp; Deployment</a></h3>
+    
+    <a class="pcard-preview" href="./projects/ucsd-sagemaker-ml-pipeline/index.html" tabindex="-1" aria-hidden="true"><img src="./projects/ucsd-sagemaker-ml-pipeline/f1_by_class.svg" alt="" loading="lazy"></a>
+    
+    <p class="pcard-outcome">Accuracy 0.64 → 0.73 after hyperparameter tuning</p>
+    
+    <div class="pcard-skills"><span>AWS SageMaker</span><span>XGBoost</span><span>Hyperparameter tuning</span></div>
+    
+    
+    <details class="pcard-more">
+      <summary><span class="more-label">More</span><span class="less-label">Less</span></summary>
+      <p class="pcard-desc">To take model training off the laptop, I built an AWS SageMaker workflow on 1.25M census records. I removed a leaky earnings feature, staged stratified splits in S3, trained XGBoost as a managed job, ran automatic tuning and served live endpoints. Tuning lifted accuracy from a majority-class 0.64 to 0.73.</p>
+    </details>
+    
+    <div class="pcard-foot">
+      <span class="pcard-format">Case Study</span>
+      <span class="pcard-links">
+        
+        <a class="pcard-cta" href="./projects/ucsd-sagemaker-ml-pipeline/index.html">View case study →</a>
+        
+        
+      </span>
+    </div>
+  </article>
+
+  <article class="pcard" data-index="3" data-categories="bWFjaGluZS1sZWFybmluZyUyQ05MUCUyQ3JlY29tbWVuZGF0aW9uJTJDcHl0aG9u" data-listing-date-sort="1765785600000" data-listing-file-modified-sort="1796853516939" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="469">
+    <div class="pcard-exp">
+      <span class="pcard-badge kind-ucsd-msba-project">UCSD MSBA Project</span>
+      <span class="pcard-org">2025</span>
+    </div>
+    <h3 class="pcard-title anchored"><a href="./projects/ucsd-fashion-fit/index.html">Reducing Rental Returns with Fit Prediction</a></h3>
+    
+    <a class="pcard-preview" href="./projects/ucsd-fashion-fit/index.html" tabindex="-1" aria-hidden="true"><img src="./projects/ucsd-fashion-fit/fit_label_distribution.png" alt="" loading="lazy"></a>
+    
+    <p class="pcard-outcome">Test AUC 0.855 · Precision@1 0.979</p>
+    
+    <div class="pcard-skills"><span>Machine learning</span><span>NLP</span><span>Recommendation</span></div>
+    
+    
+    <details class="pcard-more">
+      <summary><span class="more-label">More</span><span class="less-label">Less</span></summary>
+      <p class="pcard-desc">Ill-fitting rentals mean costly returns. On 192K Rent the Runway reviews, I built a hybrid model combining body measurements, item metadata and review text, and split the data by user to prevent leakage. It reached a test AUC of 0.855, and its top-ranked pick fits 98% of the time.</p>
+    </details>
+    
+    <div class="pcard-foot">
+      <span class="pcard-format">Case Study</span>
+      <span class="pcard-links">
+        
+        <a class="pcard-cta" href="./projects/ucsd-fashion-fit/index.html">View case study →</a>
+        
+        
+      </span>
+    </div>
+  </article>
+
 </div>
 </div>
 <script>
+if (!window.__pcardCarousel) {
+  window.__pcardCarousel = true;
+  var pcSync = function (block) {
+    var g = block.querySelector(".pcard-grid");
+    var expanded = block.classList.contains("is-expanded");
+    var overflow = g.scrollWidth > g.clientWidth + 4;
+    block.classList.toggle("no-overflow", !overflow && !expanded);
+    var arrows = block.querySelectorAll(".pcard-arrow");
+    arrows[0].disabled = g.scrollLeft < 4;
+    arrows[1].disabled = g.scrollLeft + g.clientWidth >= g.scrollWidth - 4;
+  };
+  var pcInit = function () {
+    document.querySelectorAll(".pcard-block").forEach(function (block) {
+      var g = block.querySelector(".pcard-grid");
+      if (!g || block.dataset.pcInit) return;
+      block.dataset.pcInit = "1";
+      g.addEventListener("scroll", function () { pcSync(block); }, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(function () { pcSync(block); }).observe(g);
+      pcSync(block);
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pcInit);
+  else pcInit();
+  window.addEventListener("load", pcInit);
+  document.addEventListener("click", function (e) {
+    var arrow = e.target.closest(".pcard-arrow");
+    var all = e.target.closest(".pcard-all");
+    if (!arrow && !all) return;
+    var block = (arrow || all).closest(".pcard-block");
+    var g = block.querySelector(".pcard-grid");
+    if (arrow) {
+      var card = g.querySelector(".pcard");
+      var step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(g).columnGap || 16) : g.clientWidth * 0.8;
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      g.scrollBy({ left: step * Number(arrow.dataset.dir), behavior: calm ? "auto" : "smooth" });
+    } else {
+      var open = block.classList.toggle("is-expanded");
+      all.setAttribute("aria-expanded", open ? "true" : "false");
+      all.textContent = open ? "Show less" : "View all " + g.querySelectorAll(".pcard").length;
+      g.scrollLeft = 0;
+      if (!open) block.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      pcSync(block);
+    }
+  });
+}
 if (!window.__pcardPlay) {
   window.__pcardPlay = true;
   var openGame = function (btn) {
@@ -854,10 +1014,18 @@ if (!window.__pcardPlay) {
 </section>
 <section id="lab" class="level2">
 <h2 class="anchored" data-anchor-id="lab">Interactive Lab</h2>
-<p><span class="domain-intro">Things I built that you can use right here. Click a preview to load it on this page; nothing loads until you ask.</span></p>
+<p><span class="domain-intro">Things I built that you can try right here: games open full-window on this page and load only when you click Play.</span></p>
 <div id="listing-lab-listing" class="quarto-listing quarto-listing-container-custom">
 <div class="pcard-block">
-<div class="pcard-grid">
+<div class="pcard-bar">
+  <span class="pcard-count">3 projects</span>
+  <span class="pcard-nav">
+    <button type="button" class="pcard-arrow" data-dir="-1" aria-label="Previous projects">‹</button>
+    <button type="button" class="pcard-arrow" data-dir="1" aria-label="Next projects">›</button>
+    <button type="button" class="pcard-all" aria-expanded="false">View all 3</button>
+  </span>
+</div>
+<div class="pcard-grid" tabindex="0" role="region" aria-label="Projects, scroll sideways">
 
   <article class="pcard" data-index="0" data-categories="aW50ZXJhY3RpdmUlMkNnYW1lLWRlc2lnbiUyQ2RlY2lzaW9uLW1ha2luZyUyQ2phdmFzY3JpcHQ=" data-listing-date-sort="1795593600000" data-listing-file-modified-sort="1796858423710" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1085">
     <div class="pcard-exp">
@@ -906,7 +1074,7 @@ if (!window.__pcardPlay) {
     
     <p class="pcard-outcome">A hybrid A* planner coaches every move in a dead-end bay</p>
     
-    <div class="pcard-skills"><span>JavaScript</span><span>HTML Canvas</span><span>Path planning</span><span>Vehicle kinematics</span></div>
+    <div class="pcard-skills"><span>JavaScript</span><span>HTML Canvas</span><span>Path planning</span></div>
     
     
     <details class="pcard-more">
@@ -936,7 +1104,7 @@ if (!window.__pcardPlay) {
     
     <p class="pcard-outcome">An Excel matchup board, run on demand or daily via cron</p>
     
-    <div class="pcard-skills"><span>Python</span><span>Data pipelines</span><span>Automation</span><span>Simulation</span></div>
+    <div class="pcard-skills"><span>Python</span><span>Data pipelines</span><span>Automation</span></div>
     
     
     <details class="pcard-more">
@@ -958,6 +1126,51 @@ if (!window.__pcardPlay) {
 </div>
 </div>
 <script>
+if (!window.__pcardCarousel) {
+  window.__pcardCarousel = true;
+  var pcSync = function (block) {
+    var g = block.querySelector(".pcard-grid");
+    var expanded = block.classList.contains("is-expanded");
+    var overflow = g.scrollWidth > g.clientWidth + 4;
+    block.classList.toggle("no-overflow", !overflow && !expanded);
+    var arrows = block.querySelectorAll(".pcard-arrow");
+    arrows[0].disabled = g.scrollLeft < 4;
+    arrows[1].disabled = g.scrollLeft + g.clientWidth >= g.scrollWidth - 4;
+  };
+  var pcInit = function () {
+    document.querySelectorAll(".pcard-block").forEach(function (block) {
+      var g = block.querySelector(".pcard-grid");
+      if (!g || block.dataset.pcInit) return;
+      block.dataset.pcInit = "1";
+      g.addEventListener("scroll", function () { pcSync(block); }, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(function () { pcSync(block); }).observe(g);
+      pcSync(block);
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pcInit);
+  else pcInit();
+  window.addEventListener("load", pcInit);
+  document.addEventListener("click", function (e) {
+    var arrow = e.target.closest(".pcard-arrow");
+    var all = e.target.closest(".pcard-all");
+    if (!arrow && !all) return;
+    var block = (arrow || all).closest(".pcard-block");
+    var g = block.querySelector(".pcard-grid");
+    if (arrow) {
+      var card = g.querySelector(".pcard");
+      var step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(g).columnGap || 16) : g.clientWidth * 0.8;
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      g.scrollBy({ left: step * Number(arrow.dataset.dir), behavior: calm ? "auto" : "smooth" });
+    } else {
+      var open = block.classList.toggle("is-expanded");
+      all.setAttribute("aria-expanded", open ? "true" : "false");
+      all.textContent = open ? "Show less" : "View all " + g.querySelectorAll(".pcard").length;
+      g.scrollLeft = 0;
+      if (!open) block.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      pcSync(block);
+    }
+  });
+}
 if (!window.__pcardPlay) {
   window.__pcardPlay = true;
   var openGame = function (btn) {

@@ -27,9 +27,9 @@ listing:
     sort: false
     contents:
       - projects/ucsd-retail-bi-databricks/index.qmd
+      - projects/line-kpi-reporting-automation/index.qmd
       - projects/ucsd-sagemaker-ml-pipeline/index.qmd
       - projects/ucsd-fashion-fit/index.qmd
-      - projects/line-kpi-reporting-automation/index.qmd
   - id: lab-listing
     template: _project-card.ejs
     sort: false
@@ -44,28 +44,29 @@ listing:
 <section class="hero">
   <img class="hero-photo" src="files/IMG_3749.JPG" alt="Portrait of Ben Hsu">
   <div class="hero-text">
-    <div class="hero-name" role="heading" aria-level="1">Ben Hsu</div>
-    <p class="hero-role">Product Strategy &amp; Analytics</p>
+    <div class="hero-head"><div class="hero-name" role="heading" aria-level="1">Ben Hsu</div><span class="hero-role">Product Strategy &amp; Analytics</span></div>
     <p class="hero-intro">Product strategy and analytics professional with 8+ years across <strong>LINE Plus</strong>, <strong>Ipsos</strong> and <strong>KPMG</strong>, working on pricing and monetization, customer research and experimentation, and the reporting and data systems behind them. Now completing an <strong>MS in Business Analytics at UC San Diego</strong> (Dec 2026), with a BBA from <strong>National Taiwan University</strong>. I turn business questions into decisions that can be tested and shipped.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="resume.html">Résumé</a>
-      <a class="btn btn-outline-secondary" href="https://www.linkedin.com/in/benresearcher/" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i> LinkedIn</a>
-      <a class="btn btn-outline-secondary" href="mailto:b5hsu@ucsd.edu"><i class="bi bi-envelope"></i> b5hsu@ucsd.edu</a>
+    <div class="hero-bar">
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-sm" href="resume.html">Résumé</a>
+        <a class="btn btn-outline-secondary btn-sm" href="https://www.linkedin.com/in/benresearcher/" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i> LinkedIn</a>
+        <a class="btn btn-outline-secondary btn-sm" href="mailto:b5hsu@ucsd.edu"><i class="bi bi-envelope"></i> b5hsu@ucsd.edu</a>
+      </div>
+      <nav class="quicknav" aria-label="Jump to a domain">
+        <span class="quicknav-label">Jump to:</span>
+        <a href="#pricing">Pricing &amp; Revenue <b>5</b></a>
+        <a href="#customer">Customer Analytics <b>2</b></a>
+        <a href="#data-ml">Data &amp; ML <b>4</b></a>
+        <a href="#lab">Interactive Lab <b>3</b></a>
+      </nav>
     </div>
   </div>
 </section>
-<nav class="quicknav" aria-label="Jump to a domain">
-  <span class="quicknav-label">Explore:</span>
-  <a href="#pricing">Pricing &amp; Revenue</a>
-  <a href="#customer">Customer Analytics</a>
-  <a href="#data-ml">Data &amp; ML</a>
-  <a href="#lab">Interactive Lab</a>
-</nav>
 ```
 
 ## Pricing & Revenue Strategy {#pricing}
 
-[At LINE (2021–2025) I worked on pricing and monetization for advertising products: lifecycle-based subscription pricing, a structured framework for customized ad quotes, and promotion diagnostics. Before that, I designed pricing and brand research at Ipsos and built SROI and investment cases at KPMG.]{.domain-intro}
+[Pricing and monetization for LINE's ad products (2021–2025), plus pricing and brand research at Ipsos and SROI investment cases at KPMG.]{.domain-intro}
 
 ::: {#pricing-listing}
 :::
@@ -74,21 +75,21 @@ listing:
 
 ## Customer Analytics & Experimentation {#customer}
 
-[I turn customer behaviour into targeting decisions and test them before scaling. At LINE I was the business owner of an ML ad-targeting model validated with an A/B test. In my MSBA capstone I built explainable fan-prioritization models for a professional sports organization.]{.domain-intro}
+[Turning customer behaviour into targeting decisions and testing them before scaling: an A/B-validated ML ad-targeting model at LINE and explainable fan-prioritization models in my MSBA capstone.]{.domain-intro}
 
 ::: {#customer-listing}
 :::
 
 ## Data Engineering & Machine Learning {#data-ml}
 
-[I build the data foundations behind decisions. At LINE I specified automated SQL and Tableau reporting with engineering and BI. In the MSBA I built a Databricks lakehouse, a cloud ML workflow on AWS SageMaker, and a fit-prediction model.]{.domain-intro}
+[The data foundations behind decisions: automated SQL and Tableau reporting at LINE, and a Databricks lakehouse, AWS SageMaker workflow and fit-prediction model in the MSBA.]{.domain-intro}
 
 ::: {#data-ml-listing}
 :::
 
 ## Interactive Lab {#lab}
 
-[Things I built that you can use right here. Click a preview to load it on this page; nothing loads until you ask.]{.domain-intro}
+[Things I built that you can try right here: games open full-window on this page and load only when you click Play.]{.domain-intro}
 
 ::: {#lab-listing}
 :::
