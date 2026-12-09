@@ -1,6 +1,6 @@
 ---
 title: "Retail BI on Databricks: Growth & Retention Dashboard"
-description: "A governed Bronze → Silver → Gold lakehouse and a 3-page Databricks AI/BI dashboard on 2.6M grocery purchase lines. It shows that growth comes from bigger baskets, that household change is driven by visit frequency, and which households to win back."
+description: "An end-to-end Databricks lakehouse on 2.6M grocery purchase lines: a medallion pipeline, rule-based cleaning with quarantine, version-aware incremental MERGE, EDA-driven Gold design, and a 3-page AI/BI dashboard on where growth comes from and which households to win back."
 author: "Ben Hsu"
 date: "2026-12-09"
 image: weekly_revenue.svg
@@ -10,44 +10,32 @@ categories: [business-intelligence, Databricks, SQL, data-engineering, dashboard
 ::: {.impact-grid}
 ::: {.impact-card}
 [2.6M]{.num}
-[purchase lines from 2,500 households over 102 weeks, modeled into a star schema]{.label}
+[purchase lines from 2,500 households over 102 weeks, from raw CSV to star schema]{.label}
 :::
 ::: {.impact-card}
 [43 / 43]{.num}
-[Gold reconciliation checks passing, tying every dashboard number back to Silver]{.label}
+[Gold reconciliation checks passing: every dashboard number ties back to the source files]{.label}
 :::
 ::: {.impact-card}
 [1.9×]{.num}
-[more likely to decline: households flagged by the early-warning rule, about 10 weeks ahead of time]{.label}
+[more likely to decline: households flagged by our early-warning rule, about 10 weeks ahead]{.label}
 :::
 :::
 
-## Executive summary
+## Overview
 
-For MGTA 457 (Business Intelligence Systems), our team turned Dunnhumby's public *The Complete Journey* grocery dataset into a governed Databricks lakehouse and a live AI/BI dashboard. The dashboard answers one business question: **is the business growing, where does the growth come from, and which households should we grow or win back?**
+In a two-person team for MGTA 457 (Business Intelligence Systems), we built a governed Databricks lakehouse and a live AI/BI dashboard on Dunnhumby's public *The Complete Journey* dataset. It is one grocery retailer's loyalty panel: 2.6M receipt lines in 276K baskets, 92K products, 30 campaigns, and demographics for 801 of the 2,500 households.
 
-## Business challenge
+The dashboard answers one business question: **is the business growing, where does the growth come from, and which households should we grow or win back?** Getting a trustworthy answer took four pieces of work, each covered below:
 
-The raw data is one retailer's loyalty panel. It has 2.6M receipt lines in 276K baskets, 92K products, 30 campaigns, and demographics for only 801 of the 2,500 households. It is not ready to use as delivered:
+1. A pipeline that never loses track of a row.
+2. Cleaning rules for a messy source.
+3. An update design that handles late and corrected data.
+4. EDA that decided how the Gold layer should define "growth" in the first place.
 
-- There are no calendar dates, only relative day and week indexes.
-- Households were still joining in the first ~18 weeks, so a naive year-over-year comparison shows a **+26%** "growth" that is really panel ramp-up.
-- Fuel, gift cards and coupon lines are mixed in with grocery sales.
+## 1. Pipeline design
 
-A dashboard built directly on this data would give the wrong answers.
-
-## My role
-
-A teammate and I split the technical build with clear ownership. Each component was reviewed by the teammate who didn't build it.
-
-- **Gold layer.** Designed and built it: 15 tables (reference rules, dimensions, facts and dashboard marts) and the 43 reconciliation checks that gate every run.
-- **Business definitions.** Defined revenue, trips, spending tiers, UP/SAME/DOWN migration and season-matched Y1/Y2 windows. Each is computed once in Gold so every page agrees.
-- **Dashboard.** Built the 3-page Databricks AI/BI dashboard, plus a CSV extract as a demo-day fallback.
-- **Bonus AI features.** Built a **Genie** space for natural-language questions, and used `ai_query` to label commodities with shopping missions.
-- **Analysis and docs.** Did the exploratory analysis behind the business question, and wrote the technical documentation and slides.
-- **Teammate's work.** My teammate built Bronze ingestion, data profiling, Silver cleaning with quarantine, and the incremental MERGE tests. I reviewed them and added the coupon and causal sources, transaction categories and an idempotent batch helper.
-
-## Architecture
+We used a **medallion architecture** on Databricks with Unity Catalog. Each layer has its own schema (`bronze`, `silver`, `gold`, `qa`), and the notebooks run in a fixed order on serverless compute.
 
 ::: {.flow}
 ::: {.flow-step}
@@ -56,7 +44,7 @@ A teammate and I split the technical build with clear ownership. Each component 
 :::
 ::: {.flow-step}
 **Landing volume**
-[Unity Catalog volume, batch folders]{.small}
+[copies in a Unity Catalog volume]{.small}
 :::
 ::: {.flow-step}
 **Bronze**
@@ -64,11 +52,11 @@ A teammate and I split the technical build with clear ownership. Each component 
 :::
 ::: {.flow-step}
 **Silver**
-[typed, deduped, MERGE on business key; rejects → quarantine]{.small}
+[typed, cleaned, deduped; rejects → QA quarantine]{.small}
 :::
 ::: {.flow-step .accent}
 **Gold**
-[star schema + marts, 43 reconciliation checks]{.small}
+[star schema + dashboard marts]{.small}
 :::
 ::: {.flow-step}
 **AI/BI dashboard + Genie**
@@ -76,39 +64,112 @@ A teammate and I split the technical build with clear ownership. Each component 
 :::
 :::
 
-## Data quality and business logic
+Three principles shaped every layer:
 
-- **Revenue = merchandise only.** A rule table classifies every line. Fuel, stored value and adjustment lines are excluded: 38,937 lines and $678K (8.4% of recorded sales). The totals tie back exactly: $7,379,437 + $678,026 = $8,057,463.
-- **Season-matched windows.** Y1 = weeks 19–48 and Y2 = weeks 71–100. Both are 30 weeks, 52 weeks apart, with all households on board, which removes the ramp-up artefact.
-- **No invented calendar.** Days are shown as "Day 1–7" of the cycle, never as weekday names.
-- **Missing demographics stay visible.** Every demographic chart keeps a "No demographics" group, so 1,699 households don't silently disappear.
-- **Idempotent pipeline.** Re-running a batch gives the same row counts with no duplicates. This was measured, not just assumed.
+- **Bronze is never changed.** Data lands exactly as received, as all-STRING columns (schema inference off), with audit columns for source file, batch and load time. Every fix happens downstream, so any number can be traced back to the file it came from.
+- **Flag, don't delete.** Unusual but real rows stay in Silver with a flag, and each metric decides which flags to exclude. Rows that truly fail a rule go to a `qa.rejected_*` table with the rule and reason attached. Nothing disappears silently.
+- **Reconcile every layer.** Line counts and dollar totals must match from Bronze to Silver to Gold: 2,595,732 lines and $8,057,463.08 at every step. A structural failure stops the run before the dashboard can see bad data.
 
-## What the dashboard shows
+## 2. Data cleaning: what was wrong and how we handled it
 
-**1. Growth is real but modest, and it comes from bigger baskets.** Comparing like-for-like windows, weekly revenue rose about **+7%** (about $77K → $82K). Trips stayed flat, and basket value rose about +6.9%.
+Profiling the Bronze tables produced 18 data-quality findings. We turned these into **48 cleaning rules**, each registered in a QA table with an ID, an action and a business reason. Some of the most important ones:
+
+| Issue in the source | How we handled it | Why |
+|---|---|---|
+| Every column arrives as text | `TRY_CAST` to typed columns; a required value that fails to cast is quarantined | Bad types never reach Gold |
+| No calendar dates, only relative `DAY` and `WEEK_NO` | Validated `WEEK_NO = CEIL((DAY+2)/7)`; days shown as "Day 1–7", never weekday names | We don't invent a calendar the data doesn't have |
+| Fuel, gift cards and coupon lines mixed into sales | A rule table classifies every line. Revenue = merchandise only, which excludes 38,937 lines / $678K (8.4%) | Fuel quantities are gallons, not items, and would distort basket and price metrics |
+| Zero-quantity, zero-sales lines (14,428) | Flagged and excluded from purchase KPIs, but kept | They're not purchases, but dollar totals must still reconcile |
+| Positive "discounts" (10 lines) | Treated as 0 in Gold; raw value kept with a flag | A discount can't raise the price |
+| Only 801 of 2,500 households have demographics | `LEFT JOIN`, labelled "No demographics" in every chart | Dropping them would lose 68% of customers |
+| Missing product category (67 products) | Default `UNKNOWN` plus a flag | Keeps their sales in totals, labelled honestly |
+| Duplicate or conflicting business keys | `ROW_NUMBER` keeps one identical copy; conflicting versions go to quarantine | No double counting, and no guessing which version is right |
+
+## 3. Designing for incremental processing
+
+Real retail data doesn't arrive once. It comes in batches, sometimes late, and sometimes with corrections. The course data had only one delivery, so we **simulated the future**: we split the transactions into batches and tagged every row with a batch ID and a `record_version`. Each batch then ran through the same processing notebook.
+
+Silver is updated with a **version-aware MERGE** on the business key instead of being overwritten:
+
+```sql
+MERGE INTO silver.clean_transactions t
+USING (valid, deduplicated rows of the active batch) s
+  ON  t.basket_id = s.basket_id AND t.product_id = s.product_id
+WHEN MATCHED AND s.record_version > t.record_version THEN UPDATE SET *
+WHEN NOT MATCHED THEN INSERT *
+```
+
+Eight scenario tests prove the design works. All passed, and each result is stored as a row in a QA table:
+
+| Scenario | What it proves |
+|---|---|
+| Replay the same batch | **Idempotency**: 0 rows change, verified with Delta `DESCRIBE HISTORY` |
+| New days arrive | Inserts land without touching existing rows |
+| Corrected rows (version 2) | Updates apply only with a newer version |
+| A day arrives late, after later days and corrections | Late rows insert, and earlier updates survive |
+| Older versions are re-sent | **Stale-update protection**: nothing is overwritten |
+| Invalid rows, then fixed rows | Bad rows are quarantined; the fix loads, and the quarantine evidence is kept |
+
+A later batch is **not trusted blindly**: it can update a row only with a newer version or an explicit correction flag. Gold, by contrast, is rebuilt from Silver with `CREATE OR REPLACE`, so it is deterministic and also idempotent.
+
+## 4. EDA: finding out what "growth" really means
+
+Before designing Gold, we explored the clean Silver data to see what the dashboard could honestly say. Four findings changed the design:
+
+- **The naive year-over-year number is wrong.** Households were still joining the panel in the first ~18 weeks, so a simple first-year vs second-year comparison shows **+26%** growth that is really just ramp-up. We defined two **season-matched 30-week windows** instead: Y1 = weeks 19–48 and Y2 = weeks 71–100, 52 weeks apart, with all households on board.
+- **Growth comes from fuller baskets, not price.** In comparable windows, more items per trip drove most of the basket growth. Same-product shelf prices rose only about 2%.
+- **A flat total hides big moves between households.** Many households grew strongly while many others declined. Spend correlated more with **trip frequency** (r = 0.65) than with basket value (r = 0.44). That made frequency the lens for segmentation.
+- **Shopping follows a stable 7-day cycle.** Two day positions have 12–14% more trips and bigger baskets, and they were the busiest days in 84 of 100 large stores. This became the day × hour heat map.
+
+## 5. Gold design: turning findings into one set of definitions
+
+The Gold layer is a **star schema** with 15 tables, built so the dashboard can't contradict itself:
+
+- **Facts at three grains:**
+  - `fact_sales_line`: basket × product, 2.6M rows
+  - `fact_basket`: one row per basket, 276K
+  - `fact_household_week`: 121K rows, the backbone for tiers and early warning
+- **Dimensions and rule tables:** `dim_week`, `dim_product` and `dim_household`, plus `ref_*` tables that hold the revenue and category rules.
+- **Seven `rpt_*` marts at the grain each chart needs.** A weekly trend reads 102 rows, not 2.6M, so live queries stay fast on a serverless warehouse.
+
+The main design decisions:
+
+- **Definitions are computed once.** Revenue, trip (a basket with at least one revenue line), spending tiers (G1 < $10 … G5 ≥ $100 per week), UP/SAME/DOWN migration and the Y1/Y2 windows all live in Gold, so all three dashboard pages agree.
+- **Store only additive columns.** Marts store sums such as revenue, trips and units. Ratios like basket value are computed *after* summing, never by averaging ratios, so they stay correct under any filter.
+- **The early-warning rule is built in.** A household is flagged when its trip rate in weeks 49–60 drops below 70% of its weeks 21–48 rate. It uses only data from before Y2 begins, so the flag could be acted on in time.
+- **Reconciliation is part of the build.** 22 structural checks (Gold vs Silver, internal consistency) stop the run if they fail. 21 more anchor checks pin the approved EDA numbers.
+
+## 6. What the dashboard shows
+
+The three pages ask: *How is the business doing? How are we performing? How can we optimize?*
+
+**Growth is real but modest, and it comes from bigger baskets.** In the matched windows, weekly revenue rose about **+7%** (about $77K → $82K). Trips stayed flat, and basket value rose about +6.9%.
 
 ![Weekly merchandise revenue. Weeks 1–18 are panel ramp-up; Y1 and Y2 are the season-matched comparison windows.](weekly_revenue.svg){fig-alt="Line chart of weekly merchandise revenue from week 1 to 102. Revenue climbs from about $5K to $75K during weeks 1–18 as households join, then holds around $75–90K. Y1 (weeks 19–48) and Y2 (weeks 71–100) are shaded."}
 
-**2. Flat totals hide big moves, and visit frequency drives them.** Two in five households changed spending tier: 660 moved UP and 542 moved DOWN. UP households nearly doubled their trips, while DOWN households halved them. Basket size moved much less.
+**Flat totals hide big moves, and visit frequency drives them.** Two in five households changed spending tier: 660 moved UP and 542 moved DOWN. UP households nearly doubled their trips, while DOWN households halved them. Basket size moved much less.
 
 ![Change from Y1 to Y2 in trips per household and in basket value, by migration group.](direction_drivers.svg){fig-alt="Grouped horizontal bars. UP households: trips +85%, basket value +20%. SAME: trips +1%, basket +3%. DOWN: trips −50%, basket −6%."}
 
-**3. Decliners can be spotted early.** A rule that uses only weeks 21–60 flags at-risk households about 10 weeks before Y2 starts. Flagged households moved DOWN **1.9× as often** as unflagged ones (47% vs 24%), and the gap holds within every starting tier from G2 to G5.
+**Decliners can be spotted early.** Flagged households moved DOWN **1.9× as often** as unflagged ones (47% vs 24%), and the gap holds within every starting tier from G2 to G5.
 
 ![Share of households that moved down a spending tier in Y2, flagged vs not flagged, by Y1 tier.](early_warning.svg){fig-alt="Grouped horizontal bars of the share of households that moved down a tier. All eligible: 47% flagged vs 24% not flagged. G2: 39% vs 15%. G3: 64% vs 26%. G4: 60% vs 34%. G5: 48% vs 30%."}
 
-**Recommendation.** DOWN households cut every shopping mission by about half. They change *how often they come*, not *what they buy*. The lever is therefore **visit frequency**, not category promotions. We recommended sending flagged mid-tier households a frequency-based retention offer (e.g., "visit 3 times in 4 weeks") and testing it against a holdout group. We also tried a difference-in-differences estimate of campaign impact, but campaigns overlap heavily, which leaves no clean control group. We report exposure descriptively and make no causal claim.
+**Recommendation.** DOWN households cut every shopping mission by about half, so they change *how often they come*, not *what they buy*. The lever is **visit frequency**, not category promotions. We recommended sending flagged mid-tier households a frequency-based retention offer (e.g., "visit 3 times in 4 weeks") and testing it against a holdout group.
+
+We also tried a difference-in-differences estimate of campaign impact. Campaigns overlap so heavily that there is no clean control group, so we report exposure descriptively and make no causal claim.
+
+**AI bonus.** We added a **Genie** space so stakeholders can ask follow-up questions in plain language. We also used Databricks `ai_query` to label commodities with shopping missions (Fresh, Pantry, Household & health…), loaded with an idempotent MERGE.
 
 ## Lessons learned
 
 - **Definitions belong in the data layer.** Computing revenue, tiers and windows once in Gold meant the three pages could never disagree.
-- **Reconciliation earns trust.** Automated checks that tie Gold back to Silver let us defend every number in the demo.
-- **The naive comparison is usually wrong.** Panel ramp-up turned +7% into +26%. Finding that early changed the whole story.
+- **Design for the second delivery, not just the first.** Version-aware MERGE and scenario tests made late and corrected data a solved problem rather than a future surprise.
+- **EDA should come before the schema.** Panel ramp-up turned +7% into +26%. Finding that early changed both the Gold design and the story.
 - **Be honest about causality.** When the data can't support a causal claim, a clear descriptive finding is more useful than a fragile estimate.
 
 ## Tools
 
-Databricks (SQL warehouse, Unity Catalog, Delta Lake MERGE, notebooks, Jobs / Asset Bundles) · Databricks AI/BI dashboards · Genie · `ai_query` · SQL · Python · Vega-Lite
+Databricks (Unity Catalog, Delta Lake MERGE, notebooks, serverless SQL warehouse) · Databricks AI/BI dashboards · Genie · `ai_query` · SQL · Python · Vega-Lite
 
-[UCSD MSBA · MGTA 457 Business Intelligence Systems, team project · Fall 2026 · Public Dunnhumby *The Complete Journey* dataset. Charts are drawn from a snapshot of the dashboard's Gold-layer queries.]{.note-muted}
+[UCSD MSBA · MGTA 457 Business Intelligence Systems, two-person team project · Fall 2026 · Public Dunnhumby *The Complete Journey* dataset. Charts are drawn from a snapshot of the dashboard's Gold-layer queries.]{.note-muted}
