@@ -10,6 +10,8 @@ outcome: "Pricing options judged across the whole customer lifecycle, taken to p
 skills: ["Pricing strategy", "Lifecycle analytics", "Segmentation", "Scenario modeling"]
 view: "Case Study"
 cta: "View case study"
+card_summary: "A subscription ad product needed more customers moving from adoption to paid plans. I led the analysis end to end with Product, Sales and Finance: merchant segmentation, lifecycle funnel analysis and pricing scenarios. This helped frame leadership's pricing discussion around the full lifecycle; rollout dashboards supported Sales and Product."
+image: thumb.svg
 ---
 
 ::: {.impact-grid}

@@ -29,6 +29,7 @@ listing:
     sort: false
     contents:
       - projects/interactive-network-quest/index.qmd
+      - projects/reverse-parking-trainer/index.qmd
       - projects/codex-nba-fantasy-analytics/index.qmd
 ---
 

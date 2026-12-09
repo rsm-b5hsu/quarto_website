@@ -10,6 +10,8 @@ outcome: "~20 team-hours saved a month; 20+ stakeholders on one live view"
 skills: ["SQL", "Tableau", "Reporting automation"]
 view: "Case Study"
 cta: "View case study"
+card_summary: "Teams were rebuilding the same KPI reports by hand every week. I mapped the workflows, wrote the specification and partnered with engineering and BI to build automated SQL pipelines and Tableau dashboards, then drove adoption. It saves about 20 team-hours a month and gives 20+ stakeholders a live KPI view."
+image: thumb.svg
 ---
 
 ::: {.impact-grid}

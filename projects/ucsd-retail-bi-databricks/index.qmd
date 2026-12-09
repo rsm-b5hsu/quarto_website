@@ -11,6 +11,7 @@ outcome: "Flagged households 1.9× more likely to decline, about 10 weeks ahead"
 skills: ["Databricks", "SQL", "Data pipelines", "AI/BI dashboards"]
 view: "Case Study"
 cta: "View case study"
+card_summary: "To find where a grocer's growth comes from and whom to win back, we built a Databricks lakehouse on 2.6M purchase lines: a medallion pipeline, 48 cleaning rules, version-aware incremental MERGE, reconciled star schema. Its early-warning flag spots at-risk households 10 weeks ahead; flagged ones declined 1.9× as often."
 ---
 
 ::: {.impact-grid}

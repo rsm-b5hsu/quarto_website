@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="324pt" viewBox="0 0 576 324" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-09T13:57:42.252780</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 324 
+L 576 324 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 33.48 169.92 
+L 268.92 169.92 
+Q 277.92 169.92 277.92 160.92 
+L 277.92 98.28 
+Q 277.92 89.28 268.92 89.28 
+L 33.48 89.28 
+Q 24.48 89.28 24.48 98.28 
+L 24.48 160.92 
+Q 24.48 169.92 33.48 169.92 
+z
+" clip-path="url(#p2ef6ccac89)" style="fill: #eaf3fd; stroke: #ced4da; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 299.88 169.92 
+L 535.32 169.92 
+Q 544.32 169.92 544.32 160.92 
+L 544.32 98.28 
+Q 544.32 89.28 535.32 89.28 
+L 299.88 89.28 
+Q 290.88 89.28 290.88 98.28 
+L 290.88 160.92 
+Q 290.88 169.92 299.88 169.92 
+z
+" clip-path="url(#p2ef6ccac89)" style="fill: #eaf3fd; stroke: #ced4da; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 33.48 261.72 
+L 268.92 261.72 
+Q 277.92 261.72 277.92 252.72 
+L 277.92 190.08 
+Q 277.92 181.08 268.92 181.08 
+L 33.48 181.08 
+Q 24.48 181.08 24.48 190.08 
+L 24.48 252.72 
+Q 24.48 261.72 33.48 261.72 
+z
+" clip-path="url(#p2ef6ccac89)" style="fill: #eaf3fd; stroke: #ced4da; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 299.88 261.72 
+L 535.32 261.72 
+Q 544.32 261.72 544.32 252.72 
+L 544.32 190.08 
+Q 544.32 181.08 535.32 181.08 
+L 299.88 181.08 
+Q 290.88 181.08 290.88 190.08 
+L 290.88 252.72 
+Q 290.88 261.72 299.88 261.72 
+z
+" clip-path="url(#p2ef6ccac89)" style="fill: #eaf3fd; stroke: #ced4da; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #212529; font: 700 15px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="25.2" y="32.880469" transform="rotate(-0 25.2 32.880469)">Promotion diagnostic: four hypotheses to test</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #212529; font: 700 12px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="151.2" y="122.83125" transform="rotate(-0 151.2 122.83125)">Audience fit</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #6c757d; font: 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="151.2" y="147.203437" transform="rotate(-0 151.2 147.203437)">adoption by segment</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #212529; font: 700 12px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="417.6" y="122.784375" transform="rotate(-0 417.6 122.784375)">Offer design</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #6c757d; font: 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="417.6" y="147.203437" transform="rotate(-0 417.6 147.203437)">response by offer type</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #212529; font: 700 12px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="151.2" y="214.584375" transform="rotate(-0 151.2 214.584375)">Timing</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #6c757d; font: 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="151.2" y="239.003437" transform="rotate(-0 151.2 239.003437)">results by period</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #212529; font: 700 12px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="417.6" y="214.63125" transform="rotate(-0 417.6 214.63125)">Channel execution</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #6c757d; font: 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="417.6" y="239.003437" transform="rotate(-0 417.6 239.003437)">results by sales channel</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #6c757d; font: italic 8.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="550.8" y="310.145469" transform="rotate(-0 550.8 310.145469)">Illustrative framework · no confidential data</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2ef6ccac89">
+   <rect x="0" y="0" width="576" height="324"/>
+  </clipPath>
+ </defs>
+</svg>

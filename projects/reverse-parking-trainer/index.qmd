@@ -1,0 +1,47 @@
+---
+title: "Reverse Parking Trainer: A Physics-Based Driving Simulator"
+description: "A browser simulator that teaches reverse parking with real car geometry, live path previews, collision detection, and a path planner that coaches each move."
+author: "Ben Hsu"
+date: "2026-12-03"
+image: thumb.png
+categories: [interactive, javascript, simulation, path-planning]
+kind: "Independent Project"
+org_period: "2026"
+card_summary: "Reverse parking is hard to practise without risking a scrape. I built a bilingual browser trainer with real steering geometry for five car types, live rear-path and front-swing previews, and collision detection. Its three levels end in a dead-end bay, where a hybrid A* planner coaches every move."
+skills: [JavaScript, HTML Canvas, Path planning, Vehicle kinematics]
+view: "Live Demo"
+cta: "Try the live demo"
+---
+
+<div class="play-actions">
+  <a class="btn btn-primary" href="../../games/reverse-parking-trainer/index.html" target="_blank" rel="noopener">▶ Open the trainer</a>
+</div>
+
+![The trainer's first level: a sedan lines up to reverse into the target bay, with the rear path, front swing and guide car drawn on the lot.](screenshot.png){fig-alt="Dark-themed parking simulator showing a parking lot from above, a white sedan in the aisle with dashed path predictions, an orange target bay, a steering-wheel panel and a coach panel with step-by-step instructions."}
+
+## Why I built it
+
+Reverse parking is mostly geometry: the rear follows the wheel, and the front corner swings the other way. Most learners only find out where those lines go by scraping something. This trainer makes the invisible geometry visible, so you can practise the moves before trying them in a real car park.
+
+## How it works
+
+- **Real car geometry.** Each car uses its own length, width, wheelbase, steering lock and steering ratio. There are five presets (compact, sedan, SUV, minivan, pickup) plus a custom car. Turning the wheel moves the car along the arc a real car of that size would follow, so a longer wheelbase really does need a wider turn.
+- **Live previews.** As you steer, the trainer draws where the rear will go, where the front corner will swing, and which way the front wheels point. A "guide car" shows where to stop before the next move.
+- **Collision detection.** Every car and wall is a polygon, and a separating-axis test checks for contact on every frame. After a crash you can start over or pull away and correct.
+- **Three levels:**
+  1. A bay on the left-rear, with full lock until parallel.
+  2. A bay on the right, angled about 35° on the way in first.
+  3. A dead-end corner space with no single sweep in.
+- **A planner that coaches.** For the dead-end level, a hybrid A* search explores forward and reverse arcs, penalizing gear and wheel changes. It finds a back-and-forth sequence for the exact car you picked. The coach panel then gives one step at a time, and pressing **P** re-plans if you drift off the path.
+- **Scoring.** Up to three stars, based on hits and gear changes.
+- **Bilingual.** The interface switches between English and Traditional Chinese, and your settings are saved in the browser.
+
+## Controls
+
+Arrow keys steer and drive (Shift to creep). **C** centres the wheel and **R** resets. You can also drag the on-screen steering wheel or use the Forward and Reverse buttons.
+
+## Tools
+
+JavaScript · HTML Canvas · hybrid A* path planning · bicycle-model vehicle kinematics · separating-axis collision detection
+
+[Independent project · 2026 · Runs entirely in the browser; nothing to install.]{.note-muted}

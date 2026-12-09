@@ -10,6 +10,8 @@ outcome: "Quote turnaround cut from weeks to minutes"
 skills: ["Pricing", "Process design", "Stakeholder management"]
 view: "Case Study"
 cta: "View case study"
+card_summary: "Customized ad packages were priced case by case, which slowed deals. I assessed customer-value dimensions and commercial trade-offs, then built a structured pricing framework with sales, planning and product teams. Quote turnaround fell from weeks to minutes, and the framework became the team's standing reference."
+image: thumb.svg
 ---
 
 ::: {.impact-grid}

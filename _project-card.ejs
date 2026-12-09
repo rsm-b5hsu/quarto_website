@@ -9,12 +9,12 @@
       <% if (item.kind) { %><span class="pcard-badge kind-<%= kindClass %>"><%= item.kind %></span><% } %>
       <% if (item.org_period) { %><span class="pcard-org"><%= item.org_period %></span><% } %>
     </div>
+    <h3 class="pcard-title"><%= item.title %></h3>
     <% if (item.image) { %>
     <div class="pcard-preview"><img src="<%- item.image %>" alt="" loading="lazy"></div>
     <% } %>
-    <h3 class="pcard-title"><%= item.title %></h3>
     <% if (item.outcome) { %><p class="pcard-outcome"><%= item.outcome %></p><% } %>
-    <% if (item.description) { %><p class="pcard-desc"><%= item.description %></p><% } %>
+    <% const summary = item.card_summary || item.description; if (summary) { %><p class="pcard-desc"><%= summary %></p><% } %>
     <% if (skills.length) { %>
     <div class="pcard-skills"><% for (const s of skills) { %><span><%= s %></span><% } %></div>
     <% } %>

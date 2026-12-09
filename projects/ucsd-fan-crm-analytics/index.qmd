@@ -10,6 +10,8 @@ outcome: "Model scores translated into a CRM prioritization framework"
 skills: ["XGBoost", "SHAP", "Propensity modeling", "Python"]
 view: "Case Study"
 cta: "View case study"
+card_summary: "A professional sports organization wanted a more systematic way to prioritize fan outreach. In this consulting capstone, I engineered time-aligned features, trained XGBoost with rolling time-based validation and used SHAP to explain each score. The result was a CRM prioritization framework a marketing team could act on."
+image: thumb.svg
 ---
 
 ::: {.impact-grid}

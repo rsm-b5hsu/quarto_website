@@ -261,6 +261,7 @@ img.game-shot { display: block; max-width: min(100%, 620px); margin: 0.5rem auto
 }
 @media (max-width: 767.98px) { .pcard-grid { grid-template-columns: 1fr; } }
 
+.pcard, .pcard:hover, .pcard:focus, .pcard * { text-decoration: none !important; }
 .pcard {
   display: flex;
   flex-direction: column;
@@ -288,17 +289,18 @@ img.game-shot { display: block; max-width: min(100%, 620px); margin: 0.5rem auto
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
 }
-.kind-professional-experience { background: #2780e3; color: #fff; }
-.kind-ucsd-capstone { background: #d4e6fa; color: #14508f; }
+.kind-professional-experience { background: #d4e6fa; color: #14508f; }
+.kind-ucsd-capstone { background: #e3f0fc; color: #1d63b0; }
 .kind-ucsd-msba-project { background: #eaf3fd; color: #1d63b0; }
 .kind-independent-project { background: #e9ecef; color: #495057; }
 .pcard-org { font-size: 0.8rem; color: #6c757d; }
 
 .pcard-preview {
-  height: 150px;
-  margin-bottom: 0.75rem;
+  aspect-ratio: 16 / 9;
+  margin: 0.15rem 0 0.75rem;
   border-radius: 6px;
-  background: #f8f9fa;
+  border: 1px solid #eef0f2;
+  background: #fff;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -306,17 +308,16 @@ img.game-shot { display: block; max-width: min(100%, 620px); margin: 0.5rem auto
 }
 .pcard-preview img { width: 100%; height: 100%; object-fit: contain; }
 
-.pcard-title { font-size: 1.12rem; font-weight: 700; line-height: 1.3; margin: 0 0 0.45rem; color: #212529; }
-.pcard:hover .pcard-title { color: #2780e3; }
+.pcard-title { font-size: 1.12rem; font-weight: 700; line-height: 1.3; margin: 0 0 0.6rem; color: #212529; }
 .pcard-outcome {
   font-size: 0.92rem;
   font-weight: 600;
-  color: #1d63b0;
+  color: #212529;
   border-left: 3px solid #2780e3;
   padding-left: 0.55rem;
   margin: 0 0 0.55rem;
 }
-.pcard-desc { font-size: 0.9rem; color: #495057; margin: 0 0 0.75rem; }
+.pcard-desc { font-size: 0.92rem; line-height: 1.5; color: #212529; margin: 0 0 0.75rem; }
 
 .pcard-skills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.85rem; }
 .pcard-skills span {
@@ -343,4 +344,5 @@ img.game-shot { display: block; max-width: min(100%, 620px); margin: 0.5rem auto
   border-radius: 999px;
   padding: 0.1rem 0.5rem;
 }
-.pcard-cta { font-size: 0.88rem; font-weight: 600; color: #2780e3; }
+.pcard-cta { font-size: 0.88rem; font-weight: 600; color: #495057; transition: color 0.15s ease; }
+.pcard:hover .pcard-cta { color: #2780e3; }

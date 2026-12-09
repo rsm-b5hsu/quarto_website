@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reverse Parking Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm driving instructor: precise, encouraging, no clutter
+   IDEA: a parking lot at night seen from the camera on the light pole, with painted lines on asphalt
+   PICTURE: the live top-down lot, the learner's car and its predicted rear path and front swing
+   COLOUR and TYPE: asphalt charcoal, line-paint white, safety-orange accent, teal guide; Barlow Condensed (road signage) + Barlow
+   LAYOUT: car + level pickers, the large lot with an instrument panel (wheel, coach, pedals) beside it; stacks under 900px */
+:root{color-scheme:dark;--bg:#141518;--panel:#1d1f24;--line:#30333a;--ink:#eef0f3;--mut:#9aa1ad;--acc:#ff8a1f;--teal:#38d1c6;--red:#ff5147;--ok:#5fd38a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 48px}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+h1{font:700 clamp(32px,5vw,48px)/1.05 'Barlow Condensed',sans-serif;margin:0;letter-spacing:.01em}
+h1 b{display:inline-grid;place-items:center;width:1.05em;height:1.05em;margin-right:.25em;background:var(--acc);color:#141518;border-radius:.18em;font-size:.8em;vertical-align:.08em}
+.spec{color:var(--mut);margin:6px 0 0;font-size:15px}
+.lang{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 16px;min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:#141518;border-color:var(--ink)}
+.custom{display:none;flex-wrap:wrap;gap:10px 22px;margin-top:12px;padding:12px 16px;background:var(--panel);border-radius:12px;border:1px solid var(--line)}
+.custom.on{display:flex}
+.custom label{display:grid;gap:2px;font-size:14px;color:var(--mut);flex:1 1 180px}
+.custom output{color:var(--ink);font-weight:600}
+input[type=range]{accent-color:var(--acc);width:100%;height:28px}
+.tabs{display:flex;gap:8px;margin-top:16px;overflow-x:auto;padding-bottom:2px}
+.tab{flex:none;background:transparent;border:1px solid var(--line);border-radius:12px;padding:0 18px;min-height:48px;font:600 18px 'Barlow Condensed',sans-serif;color:var(--mut)}
+.tab span{color:var(--acc);margin-right:8px}
+.tab[aria-selected=true]{background:var(--panel);color:var(--ink);border-color:#4a4e57}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;margin-top:14px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.play{padding:14px}
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:0 4px 12px}
+.hud .lt{font:700 22px 'Barlow Condensed',sans-serif;margin-right:auto}
+.stat{display:flex;align-items:baseline;gap:6px;color:var(--mut);font-size:14px}
+.stat b{font:700 24px 'Barlow Condensed',sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.reset{background:transparent;border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 12px}
+.reset kbd{border:1px solid #555a64;border-radius:4px;padding:0 5px;margin-left:6px;font:12px ui-monospace,monospace}
+.stage{position:relative;border-radius:10px;overflow:hidden;background:#2a2c31;touch-action:none;aspect-ratio:34/19}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tog{display:flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);border-radius:999px;padding:0 12px;min-height:40px;font-size:14px;color:var(--mut)}
+.tog i{width:22px;height:0;border-top:3px dashed currentColor;color:var(--c)}
+.tog i.box{height:12px;border:2px dashed var(--acc);border-radius:2px;width:16px}
+.tog[aria-pressed=true]{color:var(--ink);border-color:#4a4e57}
+.tog[aria-pressed=false] i{opacity:.35}
+.res{position:absolute;inset:0;display:none;place-items:center;background:rgba(15,16,19,.72);backdrop-filter:blur(3px);padding:12px}
+.res.on{display:grid}
+.res .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 26px;text-align:center;max-width:360px}
+.res h2{font:700 36px/1.05 'Barlow Condensed',sans-serif;margin:0}
+.stars{font-size:34px;letter-spacing:6px;color:var(--acc);margin:6px 0}
+.stars .off{color:#3c3f47}
+.res p{margin:0 0 14px;color:var(--mut)}
+.btn{background:var(--acc);color:#141518;border:0;border-radius:10px;min-height:44px;padding:0 18px;font-weight:600}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.side{display:grid;gap:14px}
+.crash{position:absolute;inset:0;display:none;place-items:end center;background:radial-gradient(rgba(255,40,30,.05),rgba(255,40,30,.22));padding:10px;animation:pulse .5s ease-out}
+.crash.on{display:grid}.crash .box{background:rgba(29,31,36,.94);border:2px solid var(--red);border-radius:14px;padding:12px 18px;text-align:center;max-width:420px}
+.crash h2{font:700 28px/1.05 'Barlow Condensed',sans-serif;margin:0 0 6px;color:var(--red)}.crash p{margin:0 0 14px;color:var(--ink)}
+.cb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.cb kbd,.btn kbd{font:12px ui-monospace,monospace;opacity:.7}
+.auto{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:12px;font-size:14px;color:var(--mut);min-height:32px;cursor:pointer}.auto input{width:18px;height:18px;accent-color:var(--acc)}
+.read small.tgt{display:block;color:var(--teal);margin-top:2px}.read small.tgt.on{color:var(--ok)}
+@keyframes pulse{from{background-color:rgba(255,60,50,.6)}}
+.coach{padding:16px 18px;border-color:#4a3a28;background:linear-gradient(#231e19,#1d1f24)}
+.coach h3,.panel h3{margin:0 0 6px;font:600 14px Barlow,sans-serif;color:var(--mut)}
+.coach p{margin:0;font-size:17px;min-height:4.5em}
+.coach p.ok{color:var(--ok)}
+.panel{padding:16px 18px}
+.wbox{display:grid;grid-template-columns:136px minmax(0,1fr);gap:14px;align-items:center}
+#sw{width:136px;height:136px;touch-action:none;cursor:grab;user-select:none}
+.read{display:grid;gap:6px}
+.read div{color:var(--mut);font-size:14px;line-height:1.2}
+.read b{display:block;font:700 30px/1 'Barlow Condensed',sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.read b.acc{color:var(--acc)}.read b.good{color:var(--ok)}
+.read small{display:block;font-size:13px;color:var(--mut)}
+.drive{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.drive button{min-height:56px;border-radius:12px;border:1px solid var(--line);background:#26292f;font:700 20px 'Barlow Condensed',sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+.drive button.act{background:var(--acc);color:#141518;border-color:var(--acc)}
+.drive .ctr{grid-column:1/-1;min-height:44px;font:500 16px Barlow,sans-serif}
+.gear{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#26292f;font:700 18px 'Barlow Condensed',sans-serif;margin-left:4px}
+.gear.r{background:var(--red);color:#fff}.gear.d{background:var(--ok);color:#141518}
+.keys{font-size:14px;color:var(--mut);margin:12px 0 0}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.how div{padding:16px 18px}
+.how h4{margin:0 0 6px;font:700 20px/1.15 'Barlow Condensed',sans-serif}
+.how p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:1000px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
+@media(max-width:600px){.play{padding:10px}.how{grid-template-columns:minmax(0,1fr)}.hud .lt{width:100%}.stat b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div><h1><b>R</b><span data-t="title">Reverse Parking Trainer</span></h1><p class="spec" id="spec"></p></div>
+ <button class="lang" id="lang">中文</button>
+</header>
+<div class="row" id="cars" role="group" aria-label="Car"></div>
+<div class="custom" id="custom">
+ <label><span><span data-t="len">Length</span> <output id="oLen"></output> m</span><input type="range" id="cLen" min="3.6" max="5.8" step="0.05"></label>
+ <label><span><span data-t="wid">Width</span> <output id="oWid"></output> m</span><input type="range" id="cWid" min="1.6" max="2.1" step="0.01"></label>
+ <label><span><span data-t="wb">Wheelbase</span> <output id="oWb"></output> m</span><input type="range" id="cWb" min="2.3" max="3.6" step="0.01"></label>
+</div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="grid">
+ <section class="card play">
+  <div class="hud">
+   <span class="lt" id="lt"></span>
+   <span class="stat"><span data-t="time">Time</span><b id="hT">0:00.0</b></span>
+   <span class="stat"><span data-t="hits">Hits</span><b id="hH">0</b></span>
+   <span class="stat"><span data-t="gears">Gear changes</span><b id="hG">0</b></span>
+   <button class="reset" id="reset"><span data-t="reset">Reset</span><kbd>R</kbd></button>
+  </div>
+  <div class="stage" id="stage"><canvas id="cv"></canvas>
+   <div class="crash" id="crash"><div class="box"><h2 data-t="crashT">Crash!</h2><p id="crashP"></p>
+    <div id="crashBtns" class="cb"><button class="btn" id="crashR"><span data-t="crashR">Start over</span> <kbd>R</kbd></button><button class="btn sec" id="crashC"><span data-t="crashC">Pull away and correct</span> <kbd>Enter</kbd></button></div>
+    <label class="auto"><input type="checkbox" id="auto"> <span data-t="auto">Always start over after a crash</span></label></div></div>
+   <div class="res" id="res"><div class="box"><h2 data-t="done">Parked!</h2><div class="stars" id="stars"></div><p id="resTxt"></p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn sec" id="retry" data-t="retry">Try again</button><button class="btn" id="next" data-t="next">Next level</button></div></div></div>
+  </div>
+  <div class="legend" id="legend">
+   <button class="tog" data-k="rear" aria-pressed="true" style="--c:var(--teal)"><i></i><span data-t="legRear">Rear path</span></button>
+   <button class="tog" data-k="front" aria-pressed="true" style="--c:var(--acc)"><i></i><span data-t="legFront">Front swing</span></button>
+   <button class="tog" data-k="wheel" aria-pressed="true" style="--c:#ffb35c"><i style="border-top-style:solid"></i><span data-t="legWheel">Front-wheel direction</span></button>
+   <button class="tog" data-k="ghost" aria-pressed="true" style="--c:#e9ecf1"><i></i><span data-t="legGhost">Guide car</span></button>
+   <span class="tog" style="border:0"><i class="box"></i><span data-t="legTarget">Target space</span></span>
+  </div>
+ </section>
+ <aside class="side">
+  <div class="card coach"><h3 data-t="coach">Coach</h3><p id="coach"></p><button class="reset" id="rp" style="display:none;margin-top:10px"><span data-t="replan">Re-plan</span><kbd>P</kbd></button></div>
+  <div class="card panel">
+   <div class="wbox">
+    <svg id="sw" viewBox="-62 -62 124 124" aria-label="Steering wheel">
+     <path d="M0 -61 l-6 -0 l6 9 l6 -9z" fill="#9aa1ad"/>
+     <g id="swg">
+      <circle r="48" fill="none" stroke="#2b2e35" stroke-width="13"/>
+      <circle r="48" fill="none" stroke="#3d414a" stroke-width="13" stroke-dasharray="2 6"/>
+      <path d="M-46 6 L-14 10 L-10 22 L10 22 L14 10 L46 6 M0 22 L0 46" stroke="#33363e" stroke-width="11" fill="none" stroke-linejoin="round"/>
+      <circle r="16" fill="#262930" stroke="#3d414a" stroke-width="2"/>
+      <rect x="-7" y="-55" width="14" height="13" rx="3" fill="#ff8a1f"/>
+     </g>
+     <g id="swt"><path d="M0 -42 l-6 -12 h12z" fill="#38d1c6" stroke="#141518" stroke-width="1.5"/></g>
+    </svg>
+    <div class="read">
+     <div><span data-t="wheel">Steering wheel</span><b id="rW">0°</b><small id="rWs"></small><small id="rT" class="tgt"></small></div>
+     <div><span data-t="front">Front wheels</span><b class="acc" id="rF">0.0°</b></div>
+    </div>
+   </div>
+   <div class="read" style="grid-template-columns:1fr 1fr;margin-top:12px">
+    <div><span data-t="goal">Angle to target</span><b id="rA">0°</b></div>
+    <div><span data-t="gear">Gear</span><b><span class="gear r" id="rGear">R</span></b></div>
+   </div>
+   <div class="drive">
+    <button id="bF" data-t="fwd">Forward</button><button id="bR" data-t="rev">Reverse</button>
+    <button class="ctr" id="bC" data-t="ctr">Centre wheel</button>
+   </div>
+   <label class="auto"><input type="checkbox" id="auto2"> <span data-t="auto">Always start over after a crash</span></label>
+   <p class="keys" data-t="keys"></p>
+  </div>
+ </aside>
+</div>
+<section class="how">
+ <div class="card"><h4 data-t="h1"></h4><p data-t="t1"></p></div>
+ <div class="card"><h4 data-t="h2"></h4><p data-t="t2"></p></div>
+ <div class="card"><h4 data-t="h3"></h4><p data-t="t3"></p></div>
+ <div class="card"><h4 data-t="h4"></h4><p data-t="t4"></p></div>
+</section>
+</div>
+<script>
+{
+//CORE-START
+const D2R=Math.PI/180;
+const CARS={
+ compact:{len:4.0,w:1.75,wb:2.55,lock:36,ratio:14.5,color:'#4ea1ff'},
+ sedan:{len:4.7,w:1.82,wb:2.75,lock:35,ratio:15,color:'#f1f2f4'},
+ suv:{len:4.63,w:1.85,wb:2.67,lock:34,ratio:15.5,color:'#d9dde3'},
+ van:{len:5.1,w:1.95,wb:3.0,lock:34,ratio:16,color:'#8fd16a'},
+ pickup:{len:5.4,w:1.95,wb:3.3,lock:33,ratio:17,color:'#ff6a5c',bed:true}
+};
+const mkCar=b=>({...b,ro:b.ro??+((b.len-b.wb)*0.46).toFixed(2)});
+function arc(p,c,dDeg,d){const t=p.th;
+ if(Math.abs(dDeg)<1e-3)return{x:p.x+d*Math.cos(t),y:p.y+d*Math.sin(t),th:t};
+ const R=c.wb/Math.tan(dDeg*D2R),t2=t+d/R;
+ return{x:p.x+R*(Math.sin(t2)-Math.sin(t)),y:p.y-R*(Math.cos(t2)-Math.cos(t)),th:t2}}
+function corners(p,c){const co=Math.cos(p.th),si=Math.sin(p.th),f=c.len-c.ro,h=c.w/2;
+ return[[-c.ro,-h],[f,-h],[f,h],[-c.ro,h]].map(([a,b])=>({x:p.x+a*co-b*si,y:p.y+a*si+b*co}))}
+const rect=(x,y,w,h)=>[{x,y},{x:x+w,y},{x:x+w,y:y+h},{x,y:y+h}];
+function sat(A,B){for(const P of[A,B])for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],nx=b.y-a.y,ny=a.x-b.x;
+ let a1=1e9,a2=-1e9,b1=1e9,b2=-1e9;
+ for(const q of A){const v=q.x*nx+q.y*ny;if(v<a1)a1=v;if(v>a2)a2=v}
+ for(const q of B){const v=q.x*nx+q.y*ny;if(v<b1)b1=v;if(v>b2)b2=v}
+ if(a2<b1||b2<a1)return false}return true}
+const hits=(poly,W)=>W.obs.some(o=>sat(poly,o));
+const angErr=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)))/D2R;
+const PCOL=['#5b6170','#7a3b34','#2f4d6e','#8a8f99','#3d5a46','#6b5a3e','#2a2d33','#a3a7ae','#4b3f63'];
+function build(level,c){
+ const R=c.wb/Math.tan(c.lock*D2R),obs=[],parked=[],lines=[];let n=0;
+ const atC=(cx,cy,th,d)=>{const k=d.len/2-d.ro;return{x:cx-k*Math.cos(th),y:cy-k*Math.sin(th),th}};
+ const park=(cx,cy,th,len)=>{const d=mkCar({len,w:1.8,wb:+(len*0.59).toFixed(2)}),p=atC(cx,cy,th,d);parked.push({p,d,col:PCOL[n++%PCOL.length]});obs.push(corners(p,d))};
+ const tight=level===2,s=level===1?-1:1,bw=level===1?Math.max(2.4,c.w+0.55):tight?Math.max(2.45,c.w+0.6):Math.max(2.5,c.w+0.75),
+  depth=Math.max(5,c.len+0.6),y0=1.6,yA=y0+depth,W=34,bx=level===1?21:tight?11:13;
+ for(let k=-9;k<=9;k++){const cx=bx+k*bw;if(cx-bw/2<-0.1||cx+bw/2>W+0.1)continue;
+  lines.push([cx-bw/2,y0,cx-bw/2,yA],[cx+bw/2,y0,cx+bw/2,yA]);
+  if(k&&(Math.abs(k)<3||k%3)){const L=4.4+(k&1)*0.35;park(cx,y0+0.35+L/2,Math.PI/2,L)}}
+ obs.push(rect(-1,-1,W+2,y0+1));
+ const gF={x:bx,y:y0+0.4+c.ro,th:Math.PI/2},target={x:bx-bw/2,y:y0,w:bw,h:depth};
+ if(tight){
+  /* level 3: dead-end corner. Target is the 2nd space from the end wall, cars on both sides, a wall across a narrow lane.
+     No single sweep fits, so a planner finds the back-and-forth moves for this exact car. */
+  obs.length=0;parked.length=0;lines.length=0;n=0;
+  const W3=26,bw3=Math.max(2.45,c.w+0.6),x0=0.3,aisle=+(Math.max(5.2,c.len*0.95+1.1)).toFixed(2),yW=yA+aisle,H3=yW+1.2;
+  for(let i=0;x0+bw3*(i+1)<=W3;i++){const cx=x0+bw3*(i+0.5);lines.push([cx-bw3/2,y0,cx-bw3/2,yA],[cx+bw3/2,y0,cx+bw3/2,yA]);
+   if(i!==1){const L=4.4+(i&1)*0.35;park(cx,y0+0.35+L/2,Math.PI/2,L)}}
+  obs.push(rect(-1,-1,W3+2,y0+1),rect(-1,yW,W3+2,H3-yW+1),rect(-1,-1,1.2,H3+2),rect(W3,-1,1,H3+2));
+  const bx3=x0+bw3*1.5,ys=(yA+yW)/2;
+  return{kind:'plan',tight:true,wall:yW,W:W3,H:H3,oy:0,obs,parked,lines,s:-1,bx:bx3,y0,yA,yB:yW,R,goal:Math.PI/2,
+   target:{x:bx3-bw3/2,y:y0,w:bw3,h:depth},start:{x:W3-c.ro-1.2,y:ys,th:Math.PI},gF:{x:bx3,y:y0+0.4+c.ro,th:Math.PI/2}}}
+ const yB=yA+Math.max(7,c.len+2),H=yB+5.4;
+ for(let j=0;j*2.6+2.6<=W;j++){const cx=1.3+j*2.6;lines.push([cx-1.3,yB,cx-1.3,H],[cx+1.3,yB,cx+1.3,H]);
+  if(j%4!==2){const L=4.3+(j%3)*0.3;park(cx,H-0.35-L/2,-Math.PI/2,L)}}
+ obs.push(rect(-1,H,W+2,1),rect(-1,-1,1,H+2),rect(W,-1,1,H+2));
+ if(!level){const ys=yA+c.w/2+1.5;
+  return{kind:'bay',W,H,oy:0,obs,parked,lines,s,bx,y0,yA,yB,R,goal:Math.PI/2,target,
+   start:{x:bx+s*(R+3),y:ys,th:0},g0:{x:bx+s*R,y:ys,th:0},gF}}
+ /* level 2: drive forward steering away from the space to angle the car, then reverse with partial lock */
+ const al=35*D2R,d1=-0.55*c.lock,d2=0.6*c.lock,R1=c.wb/Math.tan(-d1*D2R),R2=c.wb/Math.tan(d2*D2R),ys=yA+c.w/2+0.9;
+ let E={x:bx,y:0,th:Math.PI/2},S2=arc(E,c,d2,(Math.PI/2-al)*R2),S1=arc(S2,c,d1,-al*R1);
+ const dy=ys-S1.y;E.y+=dy;S2.y+=dy;S1.y=ys;S1.th=Math.PI;
+ return{kind:'fwd',W,H,oy:0,obs,parked,lines,s,bx,y0,yA,yB,R,goal:Math.PI/2,target,al,d1,d2,
+  start:{x:S1.x+4,y:ys,th:Math.PI},S1,S2,E,gF};
+}
+/* hybrid A*: forward/reverse arcs at 5 steering settings, penalising gear and wheel changes */
+function plan(W,c,from,maxN=160000){
+ const L=c.lock,steers=[-L,0,L],SL=0.45,res=0.2,ab=72,m=0.1,ci={...c,w:c.w+2*m,len:c.len+2*m,ro:c.ro+m},tg=W.target,g=W.gF;
+ const oc=W.obs.map(o=>{const x=o.reduce((a,q)=>a+q.x,0)/4,y=o.reduce((a,q)=>a+q.y,0)/4;return{o,x,y,r:Math.max(...o.map(q=>Math.hypot(q.x-x,q.y-y)))}});
+ const cr=Math.hypot(Math.max(c.ro,c.len-c.ro),c.w/2)+m;
+ const free=p=>{const k=c.len/2-c.ro,cx=p.x+k*Math.cos(p.th),cy=p.y+k*Math.sin(p.th),cp=corners(p,ci);
+  for(const q of oc)if(Math.hypot(q.x-cx,q.y-cy)<q.r+cr+0.1&&sat(cp,q.o))return false;return true};
+ const key=p=>(Math.round(p.x/res)*4096+Math.round(p.y/res))*ab+(((Math.round(p.th/(2*Math.PI/ab)))%ab)+ab)%ab;
+ const goal=p=>angErr(p.th,W.goal)<4&&corners(p,c).every(q=>q.x>=tg.x+0.04&&q.x<=tg.x+tg.w-0.04&&q.y>=tg.y&&q.y<=tg.y+tg.h);
+ const hf=p=>Math.hypot(p.x-g.x,p.y-g.y)+angErr(p.th,g.th)*D2R*2;
+ const H=[],push=nd=>{H.push(nd);let i=H.length-1;while(i){const j=(i-1)>>1;if(H[j].f<=H[i].f)break;[H[i],H[j]]=[H[j],H[i]];i=j}},
+  pop=()=>{const top=H[0],last=H.pop();if(H.length){H[0]=last;let i=0;for(;;){const l=2*i+1,r=l+1;let b=i;if(l<H.length&&H[l].f<H[b].f)b=l;if(r<H.length&&H[r].f<H[b].f)b=r;if(b===i)break;[H[i],H[b]]=[H[b],H[i]];i=b}}return top};
+ const best=new Map;push({p:from,g:0,f:hf(from),dir:0,st:null,par:null});let N=0;
+ while(H.length&&N++<maxN){const nd=pop();
+  if(goal(nd.p)){const out=[];for(let q=nd;q.par;q=q.par)out.push({p:q.p,dir:q.dir,st:q.st});return out.reverse()}
+  const k=key(nd.p);if(best.has(k)&&best.get(k)<nd.g-1e-9)continue;
+  for(const dir of[1,-1])for(const st of steers){
+   const p1=arc(nd.p,c,st,dir*SL/2);if(!free(p1))continue;const p2=arc(p1,c,st,dir*SL/2);if(!free(p2))continue;
+   const ng=nd.g+SL+(nd.dir&&dir!==nd.dir?3.5:0)+(nd.st!==null&&st!==nd.st?1.2+Math.abs(st-nd.st)/L*0.4:0),k2=key(p2);
+   if(best.has(k2)&&best.get(k2)<=ng)continue;best.set(k2,ng);push({p:p2,g:ng,f:ng+hf(p2)*1.2,dir,st,par:nd})}}
+ return null}
+function steps(path){const out=[];for(const q of path){const l=out[out.length-1];if(l&&l.dir===q.dir&&l.st===q.st){l.end=q.p;l.len+=0.45}else out.push({dir:q.dir,st:q.st,end:q.p,len:0.45})}
+ for(let i=out.length-1;i>0;i--)if(out[i].len<0.5&&out[i].dir===out[i-1].dir){out[i-1].end=out[i].end;out[i-1].len+=out[i].len;out.splice(i,1)}return out}
+//CORE-END
+
+const T={en:{
+ title:'Reverse Parking Trainer',lang:'中文',lv:'Level',lv1:'Bay · target on left-rear',lv2:'Bay on the right · angle in first',lv3:'Corner space · dead end',
+ time:'Time',hits:'Hits',gears:'Gear changes',gear:'Gear',reset:'Reset',
+ compact:'Compact',sedan:'Sedan',suv:'SUV',van:'Minivan',pickup:'Pickup',custom:'Custom',len:'Length',wid:'Width',wb:'Wheelbase',
+ spec:'Length {l} m · Width {w} m · Wheelbase {b} m · Wheel lock {k}° ({n} turns of the wheel) · Turning circle ≈ {r} m',
+ legRear:'Rear path',legFront:'Front swing',legWheel:'Front-wheel direction',legGhost:'Guide car',legTarget:'Target space',
+ coach:'Coach',wheel:'Steering wheel',front:'Front wheels',goal:'Angle to target',straight:'centred',L:'left',R:'right',turn:'turn',
+ fwd:'Forward',rev:'Reverse',ctr:'Centre wheel',
+ keys:'Keys: ← → steer · ↑ forward · ↓ reverse · hold Shift to creep · C centre wheel · R reset. You can also drag the wheel.',
+ warn:'You will hit at this angle · press R to start over',stopHere:'Stop here',turnTo:'Turn to here',goalL:'Finish',turnHere:'Start turning here',
+ crashT:'Crash!',crashP:'The car stopped on impact. Start over from the beginning, or pull away the other way and correct.',crashR:'Start over',crashC:'Pull away and correct',
+ auto:'Always start over after a crash',autoS:'Starting over…',block:'Blocked. Pull away in the other direction first.',tgt:'Aim',
+ m1:'Not enough room to make it in one go. Stop, turn the wheel the other way, pull forward a little to straighten up, then reverse again with full lock. A few back-and-forths are normal here.',
+ q:'Move {i} of {n} · {act} with the wheel {wh}. Stop at the guide car.',fwdA:'Drive forward',revA:'Reverse',whL:'full left',whR:'full right',whC:'straight',
+ off:'You have left the planned route ({d} m off). Press P or Re-plan to get new moves from where you are.',replan:'Re-plan',noPlan:'No route from here. Pull into open space and press P again, or press R to start over.',
+ intro:'Dead-end corner: the space is 2nd from the end wall with cars on both sides. There is no one-sweep way in. Follow the moves one at a time.',
+ tightN:'Narrow lane: your front swings within about 35 cm of the wall, so stop exactly on the mark.',
+ f0:'Step 1 · Drive forward past the space ({d} m to the mark). Here you angle the car first, so reversing needs less steering.',
+ f0b:'Step 1 · You passed the mark. Reverse {d} m to line up with the guide car.',
+ f0s:'Step 2 · Turn the wheel LEFT about {n} turns (away from the space) and keep driving forward.',
+ f1:'Step 3 · Keep driving forward until the car is angled about {p}° (now {a}°), then stop. Your rear now points at the space.',
+ f2:'Step 4 · Turn the wheel RIGHT about {n} turns (not full lock) and reverse slowly. Follow the teal line into the space.',
+ hold:'Good. Hold still…',done:'Parked!',retry:'Try again',next:'Next level',again:'Play again',
+ res:'Time {t} · Hits {h} · Gear changes {g}',LEFT:'LEFT',RIGHT:'RIGHT',
+ b0r:'Step 1 · Reverse straight back until you line up with the guide car ({d} m to go), then stop.',
+ b0f:'Step 1 · You went too far. Drive forward {d} m to line up with the guide car.',
+ b0s:'Step 2 · You are on the mark. Turn the wheel full {dir} (about {n} turns), then reverse slowly.',
+ b1:'Step 3 · Keep the wheel full {dir} and keep reversing. The orange line is your front corner swinging out: keep it clear.',
+ b2:'Step 4 · Nearly straight ({a}° off). Centre the wheel and reverse straight in.',
+ b3:'Step 5 · Stop when your rear is about 0.5 m from the back line, then hold still.',
+ h1:'Reversing: the rear follows the wheel',t1:'When you reverse with the wheel turned left, the back of the car goes left. Look over the shoulder on the side you are turning toward.',
+ h2:'The nose swings the other way',t2:'As the rear tucks in, the front corner swings wide. The orange line shows that swing, and it is where most scrapes happen.',
+ h3:'Bigger car, bigger circle',t3:'A longer wheelbase means a wider turning circle, so you start the turn farther past the space. Switch cars and watch the guide car move.',
+ h4:'Find the angle',t4:'Level 1: full lock until parallel with the lines. Level 2: angle the car about 35° while driving forward, then a gentler reverse. Level 3: a dead-end corner with no one-sweep way in. Follow the planned moves one at a time, stop exactly on each guide car, and press P to re-plan if you drift.'
+},zh:{
+ title:'倒車入庫練習場',lang:'EN',lv:'第 {n} 關',lv1:'左後方倒車入庫',lv2:'右側車位 · 先斜放再倒',lv3:'角落第二格 · 死巷',
+ time:'時間',hits:'擦撞',gears:'換檔修正',gear:'檔位',reset:'重來',
+ compact:'小型車',sedan:'轎車',suv:'休旅車',van:'MPV',pickup:'皮卡',custom:'自訂',len:'車長',wid:'車寬',wb:'軸距',
+ spec:'車長 {l} m · 車寬 {w} m · 軸距 {b} m · 前輪最大 {k}°（方向盤約 {n} 圈）· 迴轉直徑 ≈ {r} m',
+ legRear:'車尾預測線',legFront:'車頭外甩線',legWheel:'前輪指向',legGhost:'參考位置',legTarget:'目標車位',
+ coach:'教練提示',wheel:'方向盤',front:'前輪角度',goal:'與車位夾角',straight:'正中',L:'左',R:'右',turn:'圈',
+ fwd:'前進',rev:'倒車',ctr:'方向盤回正',
+ keys:'按鍵：← → 轉方向盤 · ↑ 前進 · ↓ 倒車 · 按住 Shift 慢速 · C 回正 · R 重來。也可以直接拖動方向盤。',
+ warn:'照這樣倒會擦撞 · 按 R 從頭再來',stopHere:'停在這裡',turnTo:'倒到這個角度',goalL:'終點',turnHere:'從這裡開始打方向盤',
+ crashT:'撞到了！',crashP:'撞擊後車子停住了。可以從頭再來，或往反方向退開再修正。',crashR:'從頭再來',crashC:'退開修正',
+ auto:'撞到就自動從頭再來',autoS:'重新開始…',block:'被擋住了，請先往反方向開。',tgt:'目標',
+ m1:'空間不夠一次倒進去。先停下，方向盤反打，往前開一點把車頭拉正，再打到底繼續倒。這關來回修正幾次很正常。',
+ q:'第 {i}/{n} 步 · 方向盤{wh}，{act}到參考車的位置停下。',fwdA:'往前開',revA:'倒車',whL:'向左打到底',whR:'向右打到底',whC:'回正',
+ off:'已經偏離規劃路線（差 {d} m）。按 P 或「重新規劃」，從目前位置算出新的步驟。',replan:'重新規劃',noPlan:'從這裡找不到路線。先開到空曠處再按 P，或按 R 從頭再來。',
+ intro:'死巷角落：目標是離牆第二格，兩邊都有車，沒辦法一次倒進去。照著步驟一步一步來。',
+ tightN:'車道很窄：車頭外甩離牆只有約 35 cm，一定要停在標記上。',
+ f0:'步驟 1 · 往前開過車位（離標記 {d} m）。這關先往前把車身斜放，倒車時就不用打到底。',
+ f0b:'步驟 1 · 開過頭了，倒車 {d} m 與參考車對齊。',
+ f0s:'步驟 2 · 方向盤向左打約 {n} 圈（往車位的反方向），繼續往前開。',
+ f1:'步驟 3 · 繼續往前，直到車身斜約 {p}°（目前 {a}°）再停下。這時車尾已經對著車位。',
+ f2:'步驟 4 · 方向盤向右打約 {n} 圈（不用打到底），慢慢倒車，沿著藍綠色線倒進車位。',
+ hold:'很好，保持不動…',done:'停好了！',retry:'再試一次',next:'下一關',again:'再玩一次',
+ res:'時間 {t} · 擦撞 {h} · 換檔修正 {g}',LEFT:'左',RIGHT:'右',
+ b0r:'步驟 1 · 直線倒車，倒到與參考車對齊（還有 {d} m）後停下。',
+ b0f:'步驟 1 · 倒過頭了，往前開 {d} m 與參考車對齊。',
+ b0s:'步驟 2 · 已到定點。方向盤向{dir}打到底（約 {n} 圈），再慢慢倒車。',
+ b1:'步驟 3 · 方向盤保持向{dir}打到底繼續倒。橘色線是車頭外甩的軌跡，別讓它碰到車。',
+ b2:'步驟 4 · 快要擺正了（差 {a}°）。方向盤回正，直線倒入。',
+ b3:'步驟 5 · 車尾離後線約 0.5 m 時停下，保持不動。',
+ h1:'倒車時，車尾跟著方向盤走',t1:'倒車時方向盤往左打，車尾就往左走。眼睛要看你要倒進去的那一側。',
+ h2:'車頭會往外甩',t2:'車尾往內切的同時，車頭外角會往外甩。橘色線就是外甩的軌跡，也是最常擦撞的地方。',
+ h3:'車越大，迴轉圈越大',t3:'軸距越長，迴轉半徑越大，所以要開過車位更多才開始打方向盤。換一台車，看看參考位置怎麼移動。',
+ h4:'找對角度',t4:'第 1 關：方向盤打到底，直到與車位線平行再回正。第 2 關：往前開時先把車身斜約 35°，倒車只要打一點。第 3 關：死巷角落，沒辦法一次進去。照規劃的步驟一步步來，每一步都要停準，偏掉了就按 P 重新規劃。'
+}};
+const $=s=>document.querySelector(s),cv=$('#cv'),ctx=cv.getContext('2d'),stage=$('#stage');
+let st={};try{st=JSON.parse(localStorage.getItem('rpt')||'{}')}catch(e){}
+let lang=st.lang||'en',carKey=st.car||'sedan',level=st.level||0,cust=st.cust||{len:4.6,w:1.85,wb:2.7},autoR=!!st.autoR;
+const show={rear:true,front:true,wheel:true,ghost:true};
+let car,world,P,v,wheel,keys={},hold=0,gearDir,lastDir,time,hitN,gears,started,contact,flash,still,done,pPhase,centering,pred,lastCoach='',crash=null,stepI=0,noRoute=false,blockDir=0,shake=0,sparks=[],dents=[],jig={};
+const t=(k,o={})=>{let s=T[lang][k]??T.en[k]??k;for(const q in o)s=s.split('{'+q+'}').join(o[q]);return s};
+const save=()=>{try{localStorage.setItem('rpt',JSON.stringify({lang,car:carKey,level,cust,autoR}))}catch(e){}};
+const lockDeg=()=>car.lock*car.ratio,delta=()=>wheel/car.ratio;
+const fmt=s=>Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0');
+
+function texts(){
+ document.documentElement.lang=lang==='zh'?'zh-Hant':'en';document.title=t('title');
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ $('#lang').textContent=t('lang');
+ $('#cars').innerHTML=[...Object.keys(CARS),'custom'].map(k=>`<button class="chip" data-car="${k}" aria-pressed="${k===carKey}">${t(k)}</button>`).join('');
+ $('#tabs').innerHTML=[1,2,3].map(i=>`<button class="tab" role="tab" data-lv="${i-1}" aria-selected="${level===i-1}"><span>${i}</span>${t('lv'+i)}</button>`).join('');
+ $('#lt').textContent=(lang==='zh'?t('lv',{n:level+1}):t('lv')+' '+(level+1))+' · '+t('lv'+(level+1));
+ const tc=2*(car.wb/Math.sin(car.lock*D2R)+car.w/2-0.1);
+ $('#spec').textContent=t('spec',{l:car.len.toFixed(2),w:car.w.toFixed(2),b:car.wb.toFixed(2),k:car.lock,n:(lockDeg()/360).toFixed(1),r:tc.toFixed(1)});
+ $('#next').textContent=level<2?t('next'):t('again');lastCoach='';
+}
+function setup(){
+ car=mkCar(carKey==='custom'?{...cust,lock:35,ratio:15,color:'#ffd166'}:CARS[carKey]);
+ $('#custom').classList.toggle('on',carKey==='custom');
+ for(const[k,id]of[['len','Len'],['w','Wid'],['wb','Wb']]){$('#c'+id).value=cust[k];$('#o'+id).textContent=(+cust[k]).toFixed(2)}
+ world=build(level,car);stage.style.aspectRatio=world.W+'/'+world.H;
+ P={...world.start};v=0;wheel=0;gearDir=-1;lastDir=0;time=0;hitN=0;gears=0;started=false;contact=false;flash=0;still=0;done=false;pPhase=0;centering=false;crash=null;stepI=0;noRoute=false;blockDir=0;shake=0;if(world.kind==='plan')replan(world.start);gearDir=world.kind==='fwd'?1:world.kind==='plan'&&world.steps.length?world.steps[0].dir:-1;$('#rp').style.display=world.kind==='plan'?'':'none';sparks=[];dents=[];jig={};
+ $('#res').classList.remove('on');$('#crash').classList.remove('on');document.querySelectorAll('#auto,#auto2').forEach(c=>c.checked=autoR);texts();fit();save();
+}
+function fit(){const d=devicePixelRatio||1,w=stage.clientWidth;cv.width=Math.round(w*d);cv.height=Math.round(w*world.H/world.W*d)}
+
+function step(dt){
+ const L=lockDeg();
+ if(keys.l){wheel-=420*dt;centering=false}if(keys.r){wheel+=420*dt;centering=false}
+ if(centering){const m=720*dt;wheel=Math.abs(wheel)<=m?0:wheel-Math.sign(wheel)*m;if(!wheel)centering=false}
+ wheel=Math.max(-L,Math.min(L,wheel));
+ let dir=(done||crash)?0:(keys.u||hold===1)?1:(keys.d||hold===-1)?-1:0;
+ if(dir&&dir===blockDir)dir=0;
+ if(dir){if(lastDir&&dir!==lastDir)gears++;lastDir=dir;gearDir=dir;started=true}
+ const vt=dir*(keys.sh?0.4:1.15),acc=(vt===0||Math.sign(vt)!==Math.sign(v))?4:2.2;
+ v=Math.abs(vt-v)<=acc*dt?vt:v+Math.sign(vt-v)*acc*dt;
+ if(started&&!done)time+=dt;
+ if(Math.abs(v)>1e-4){const np=arc(P,car,delta(),v*dt),cp=corners(np,car),oi=world.obs.findIndex(o=>sat(cp,o));
+  if(oi>=0)impact(cp,oi,Math.sign(v));else{P=np;if(blockDir&&Math.sign(v)===-blockDir)blockDir=0}}
+ flash=Math.max(0,flash-dt);shake=Math.max(0,shake-dt);for(const k in jig)jig[k]=Math.max(0,jig[k]-dt);
+ sparks=sparks.filter(q=>(q.life-=dt)>0);for(const q of sparks){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=0.9;q.vy*=0.9}
+ if(crash){crash.t+=dt;if(autoR&&crash.t>1.1)setup()}
+ const tg=world.target,inside=corners(P,car).every(q=>q.x>=tg.x&&q.x<=tg.x+tg.w&&q.y>=tg.y&&q.y<=tg.y+tg.h);
+ const ok=inside&&angErr(P.th,world.goal)<5;
+ still=(!done&&ok&&Math.abs(v)<0.05&&!dir)?still+dt:0;
+ if(still>0.8)finish();
+ return ok;
+}
+const inPoly=(q,A)=>{let sg=0;for(let i=0;i<A.length;i++){const a=A[i],b=A[(i+1)%A.length],c=(b.x-a.x)*(q.y-a.y)-(b.y-a.y)*(q.x-a.x);if(c){if(sg&&Math.sign(c)!==sg)return false;sg=Math.sign(c)}}return true};
+function impact(cp,oi,sg){
+ const O=world.obs[oi],pts=[...cp.filter(q=>inPoly(q,O)),...O.filter(q=>inPoly(q,cp))];
+ let pt=pts.length?{x:pts.reduce((a,q)=>a+q.x,0)/pts.length,y:pts.reduce((a,q)=>a+q.y,0)/pts.length}:null;
+ if(!pt){const oc={x:O.reduce((a,q)=>a+q.x,0)/4,y:O.reduce((a,q)=>a+q.y,0)/4};pt=cp.reduce((b,q)=>Math.hypot(q.x-oc.x,q.y-oc.y)<Math.hypot(b.x-oc.x,b.y-oc.y)?q:b)}
+ const sp=Math.abs(v);v=0;hitN++;flash=0.8;shake=0.5;blockDir=sg;jig[oi]=0.45;dents.push(pt);
+ for(let i=0;i<22;i++){const a=Math.random()*6.28,m=2+Math.random()*5*(0.5+sp);sparks.push({x:pt.x,y:pt.y,vx:Math.cos(a)*m,vy:Math.sin(a)*m,life:0.3+Math.random()*0.5})}
+ const bp=arc(P,car,delta(),-sg*0.12);if(!hits(corners(bp,car),world))P=bp;
+ crash={t:0};keys.u=keys.d=false;hold=0;thud(sp);try{navigator.vibrate&&navigator.vibrate([90,40,60])}catch(e){}
+ $('#crashP').textContent=autoR?t('autoS'):t('crashP');$('#crashBtns').style.display=autoR?'none':'flex';$('#crash').classList.add('on');
+}
+function resume(){if(!crash)return;crash=null;$('#crash').classList.remove('on')}
+let ac=null;const unlock=()=>{if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{})};
+function thud(sp){if(!ac)return;try{const t0=ac.currentTime,g=ac.createGain(),o=ac.createOscillator();
+ o.type='triangle';o.frequency.setValueAtTime(120,t0);o.frequency.exponentialRampToValueAtTime(38,t0+0.3);
+ g.gain.setValueAtTime(0.7,t0);g.gain.exponentialRampToValueAtTime(0.001,t0+0.4);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+0.45);
+ const n=ac.sampleRate*0.25,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+ const ns=ac.createBufferSource(),ng=ac.createGain(),f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;ns.buffer=b;ng.gain.value=0.5;ns.connect(f).connect(ng).connect(ac.destination);ns.start(t0)}catch(e){}}
+function replan(from){const pth=plan(world,car,from||P);stepI=0;lastCoach='';
+ if(!pth){noRoute=true;world.steps=[];world.pts=[];return}noRoute=false;world.steps=steps(pth);world.pts=[from||P,...pth.map(q=>q.p)];
+ if(from)world.par=world.steps.filter((q,i)=>i&&q.dir!==world.steps[i-1].dir).length+1;$('#rp').style.display=''}
+function finish(){done=true;const par=world.par||1;
+ const s=hitN===0&&gears<=par?3:hitN<=1&&gears<=par+3?2:1;
+ $('#stars').innerHTML=[0,1,2].map(i=>`<span class="${i<s?'':'off'}">★</span>`).join('');
+ $('#resTxt').textContent=t('res',{t:fmt(time),h:hitN,g:gears});$('#res').classList.add('on')}
+
+function predict(){const d=delta(),o={rl:[],rr:[],fl:[],fr:[],hit:null,steps:0};let p=P;
+ for(let s=0;s<=46;s++){const c=corners(p,car);o.rl.push(c[0]);o.rr.push(c[3]);o.fl.push(c[1]);o.fr.push(c[2]);
+  if(s>0&&hits(c,world)){o.hit=p;o.steps=s;break}p=arc(p,car,d,gearDir*0.15)}return o}
+
+function phaseInfo(ok){
+ const W=world,e=angErr(P.th,W.goal),n=(lockDeg()/360).toFixed(1);
+ if(crash)return{txt:t(autoR?'autoS':'crashP'),g:W.gF,gl:'goalL',tw:null};
+ if(ok)return{txt:t('hold'),g:W.gF,gl:'goalL',good:true,tw:0};
+ if(blockDir&&(keys.u&&blockDir>0||keys.d&&blockDir<0||hold===blockDir))return{txt:t('block'),g:W.gF,gl:'goalL',tw:null};
+ if(W.kind==='fwd'){const dev=angErr(P.th,Math.PI),a1=W.al/D2R,n1=(Math.abs(W.d1)*car.ratio/360).toFixed(1),n2=(W.d2*car.ratio/360).toFixed(1),tw1=W.d1*car.ratio,tw2=W.d2*car.ratio;
+  if(pPhase===0&&dev>3)pPhase=1;if(pPhase===1&&dev>=a1-3)pPhase=2;if(pPhase<2&&dev<2)pPhase=0;
+  if(pPhase>=2&&P.y<W.yA+0.2&&e<6)return{txt:t('b3'),g:W.gF,gl:'goalL',tw:0};
+  if(pPhase>=2&&e<12)return{txt:t('b2',{a:e.toFixed(0)}),g:W.gF,gl:'goalL',tw:0};
+  if(pPhase===2)return{txt:t('f2',{n:n2}),g:W.gF,gl:'goalL',tw:tw2};
+  if(pPhase===1)return{txt:t('f1',{p:a1.toFixed(0),a:dev.toFixed(0)}),g:W.S2,gl:'stopHere',tw:tw1};
+  const g={...W.S1,y:P.y},dx=P.x-g.x;
+  if(Math.abs(dx)<0.3)return{txt:t('f0s',{n:n1}),g,gl:'turnHere',tw:tw1};
+  return{txt:t(dx>0?'f0':'f0b',{d:Math.abs(dx).toFixed(1)}),g,gl:'turnHere',tw:0}}
+ if(W.kind==='plan'){
+  if(noRoute)return{txt:t('noPlan'),g:W.gF,gl:'goalL',tw:null};
+  if(P.y<W.yA+0.2&&e<6)return{txt:t('b3'),g:W.gF,gl:'goalL',tw:0};
+  const S=W.steps;while(stepI<S.length-1&&Math.hypot(P.x-S[stepI].end.x,P.y-S[stepI].end.y)<0.35&&angErr(P.th,S[stepI].end.th)<6)stepI++;
+  let dmin=1e9;for(const q of W.pts)dmin=Math.min(dmin,Math.hypot(P.x-q.x,P.y-q.y));
+  const st=S[stepI],tw=st.st*car.ratio;
+  if(dmin>0.9)return{txt:t('off',{d:dmin.toFixed(1)}),g:st.end,gl:'stopHere',tw:null};
+  const wh=t(st.st<0?'whL':st.st>0?'whR':'whC'),q=t('q',{i:stepI+1,n:S.length,act:t(st.dir>0?'fwdA':'revA'),wh});
+  return{txt:(stepI===0&&!started?t('intro')+' ':'')+q,g:st.end,gl:'stopHere',tw}}
+ if(W.kind==='bay'){const dir=t(W.s>0?'LEFT':'RIGHT'),e0=angErr(P.th,W.start.th);
+  const tw=-W.s*lockDeg(),tn=W.tight?' '+t('tightN'):'';
+  if(pred&&pred.hit&&pred.steps<=12&&e>=6&&e0>5&&gearDir<0)return{txt:t('m1'),g:W.gF,gl:'goalL',tw:W.s*lockDeg()};
+  if(P.y<W.yA+0.2&&e<6)return{txt:t('b3'),g:W.gF,gl:'goalL',tw:0};
+  if(e<12)return{txt:t('b2',{a:e.toFixed(0)}),g:W.gF,gl:'goalL',tw:0};
+  if(e0>5)return{txt:t('b1',{dir}),g:W.gF,gl:'goalL',tw};
+  const g=W.tight?W.g0:{...W.g0,y:P.y},dx=(P.x-g.x)*W.s;
+  if(Math.abs(dx)<(W.tight?0.15:0.3))return{txt:t('b0s',{dir,n})+tn,g,gl:'stopHere',tw};
+  return{txt:t(dx>0?'b0r':'b0f',{d:Math.abs(dx).toFixed(1)})+tn,g,gl:'stopHere',tw:0}}
+}
+
+/* drawing */
+const noise=(()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.fillStyle='#2a2c31';x.fillRect(0,0,96,96);
+ for(let i=0;i<900;i++){const l=Math.random()*40+30|0;x.fillStyle=`rgba(${l},${l},${l+4},.5)`;x.fillRect(Math.random()*96,Math.random()*96,1.2,1.2)}return c})();
+let pat=null;
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function poly(pts){ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y))}
+function drawCar(p,d,col,player){
+ ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.th);
+ const f=d.len-d.ro,h=d.w/2,r=Math.min(0.4,d.w*0.2),b=-d.ro;
+ ctx.fillStyle='rgba(0,0,0,.4)';rr(b+0.1,-h+0.14,d.len,d.w,r);ctx.fill();
+ ctx.fillStyle=col;ctx.fillRect(f-1.6,-h-0.13,0.2,d.w+0.26);
+ rr(b,-h,d.len,d.w,r);ctx.fill();
+ const g=ctx.createLinearGradient(0,-h,0,h);g.addColorStop(0,'rgba(0,0,0,.28)');g.addColorStop(.5,'rgba(255,255,255,.1)');g.addColorStop(1,'rgba(0,0,0,.28)');ctx.fillStyle=g;ctx.fill();
+ const rs=d.bed?b+d.len*0.4:b+0.75;
+ ctx.fillStyle='#1a1f27';ctx.beginPath();ctx.moveTo(f-1.0,-h+0.16);ctx.lineTo(f-1.0,h-0.16);ctx.lineTo(f-1.6,h-0.24);ctx.lineTo(f-1.6,-h+0.24);ctx.fill();
+ if(d.bed){ctx.fillStyle='rgba(0,0,0,.32)';rr(b+0.18,-h+0.18,d.len*0.4-0.35,d.w-0.36,0.1);ctx.fill();ctx.fillStyle='#1a1f27';ctx.fillRect(rs,-h+0.24,0.25,d.w-0.48)}
+ else{ctx.beginPath();ctx.moveTo(b+0.32,-h+0.26);ctx.lineTo(b+0.32,h-0.26);ctx.lineTo(rs,h-0.22);ctx.lineTo(rs,-h+0.22);ctx.fill()}
+ ctx.fillStyle='rgba(255,255,255,.07)';ctx.fillRect(rs+(d.bed?0.25:0),-h+0.24,f-1.6-rs-(d.bed?0.25:0),d.w-0.48);
+ ctx.fillStyle='rgba(20,24,30,.8)';ctx.fillRect(rs,-h+0.1,f-1.6-rs,0.12);ctx.fillRect(rs,h-0.22,f-1.6-rs,0.12);
+ ctx.fillStyle='#fff3c4';rr(f-0.13,-h+0.12,0.11,0.42,0.04);ctx.fill();rr(f-0.13,h-0.54,0.11,0.42,0.04);ctx.fill();
+ ctx.fillStyle='#ff3b30';ctx.fillRect(b+0.02,-h+0.12,0.1,0.36);ctx.fillRect(b+0.02,h-0.48,0.1,0.36);
+ if(player){const st=delta()*D2R;
+  for(const[ax,a]of[[0,0],[d.wb,st]])for(const sy of[-1,1]){ctx.save();ctx.translate(ax,sy*(h-0.2));ctx.rotate(a);
+   ctx.fillStyle='rgba(20,20,22,.85)';ctx.strokeStyle='#ff8a1f';ctx.lineWidth=0.06;rr(-0.33,-0.12,0.66,0.24,0.06);ctx.fill();ctx.stroke();
+   if(ax&&show.wheel){const L=1.5*gearDir;ctx.strokeStyle='#ffb35c';ctx.lineWidth=0.09;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(L,0);ctx.stroke();
+    ctx.fillStyle='#ffb35c';ctx.beginPath();ctx.moveTo(L+0.3*gearDir,0);ctx.lineTo(L,-0.18);ctx.lineTo(L,0.18);ctx.fill()}
+   ctx.restore()}
+  if(flash>0){ctx.fillStyle=`rgba(255,60,50,${flash*0.8})`;rr(b,-h,d.len,d.w,r);ctx.fill()}}
+ ctx.restore();
+}
+function path(pts,col,w){if(pts.length<2)return;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.setLineDash([0.45,0.3]);poly(pts);ctx.stroke();ctx.setLineDash([])}
+function labelOver(txt,pts,bg,fg){const W=world,xs=pts.map(q=>W.W-q.x),ys=pts.map(q=>W.H-q.y);label(txt,(Math.min(...xs)+Math.max(...xs))/2,Math.min(...ys)-0.7,bg,fg)}
+function label(txt,x,y,bg,fg){const k=cv.width/world.W,d=devicePixelRatio||1;ctx.save();ctx.setTransform(1,0,0,1,0,0);
+ ctx.font=`600 ${13*d}px Barlow,sans-serif`;const w=ctx.measureText(txt).width+16*d,hh=24*d;
+ let sx=Math.max(4*d,Math.min(cv.width-w-4*d,x*k-w/2)),sy=Math.max(4*d,Math.min(cv.height-hh-4*d,y*k-hh/2));
+ ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect(sx,sy,w,hh,6*d);ctx.fill();ctx.fillStyle=fg;ctx.textBaseline='middle';ctx.fillText(txt,sx+8*d,sy+hh/2+d);ctx.restore()}
+function draw(ok){
+ const W=world,k=cv.width/W.W,am=shake>0?shake*0.5:0;ctx.setTransform(k,0,0,k,0,0);
+ ctx.translate((Math.random()-0.5)*am,(Math.random()-0.5)*am);ctx.translate(W.W,W.H);ctx.rotate(Math.PI);const yT=0,yE=W.H;
+ if(!pat)pat=ctx.createPattern(noise,'repeat');pat.setTransform(new DOMMatrix().scale(1/k));
+ ctx.fillStyle=pat;ctx.fillRect(-1,yT-1,W.W+2,W.H+2);
+ ctx.strokeStyle='rgba(238,240,243,.85)';ctx.lineWidth=0.12;
+ ctx.fillStyle='#3a3d44';ctx.fillRect(0,0,W.W,W.y0);ctx.fillStyle='#4a4e56';ctx.fillRect(0,W.y0-0.2,W.W,0.2);
+ ctx.beginPath();for(const[a,b,c,e]of W.lines){ctx.moveTo(a,b);ctx.lineTo(c,e)}ctx.moveTo(0,W.y0+0.06);ctx.lineTo(W.W,W.y0+0.06);ctx.stroke();
+ if(W.tight){ctx.fillStyle='#55585f';ctx.fillRect(-1,W.wall,W.W+2,yE-W.wall+1);ctx.fillStyle='#6a6e76';ctx.fillRect(0,W.wall,W.W,0.22);
+  ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=0.05;ctx.beginPath();for(let x=0;x<W.W;x+=1.2){ctx.moveTo(x,W.wall+0.22);ctx.lineTo(x,yE)}ctx.stroke();
+  ctx.strokeStyle='rgba(255,209,102,.9)';ctx.lineWidth=0.14;ctx.setLineDash([0.5,0.5]);ctx.beginPath();ctx.moveTo(0,W.wall+0.11);ctx.lineTo(W.W,W.wall+0.11);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#55585f';ctx.fillRect(-1,0,1.2,yE);ctx.strokeStyle='rgba(255,209,102,.9)';ctx.lineWidth=0.14;ctx.setLineDash([0.5,0.5]);ctx.beginPath();ctx.moveTo(0.13,W.y0);ctx.lineTo(0.13,W.wall);ctx.stroke();ctx.setLineDash([])}
+ else{ctx.strokeStyle='rgba(232,185,49,.45)';ctx.lineWidth=0.12;ctx.setLineDash([1.2,1]);ctx.beginPath();ctx.moveTo(0,(W.yA+W.yB)/2);ctx.lineTo(W.W,(W.yA+W.yB)/2);ctx.stroke();ctx.setLineDash([])}
+ const tg=W.target;ctx.fillStyle=ok?'rgba(95,211,138,.2)':'rgba(255,138,31,.13)';ctx.fillRect(tg.x,tg.y,tg.w,tg.h);
+ ctx.strokeStyle=ok?'#5fd38a':'#ff8a1f';ctx.lineWidth=0.12;ctx.setLineDash([0.5,0.3]);ctx.strokeRect(tg.x+0.1,tg.y+0.1,tg.w-0.2,tg.h-0.2);ctx.setLineDash([]);
+ W.parked.forEach((q,i)=>{const j=jig[i]?Math.sin(performance.now()/22)*0.06*jig[i]/0.45:0;drawCar({...q.p,x:q.p.x+j,y:q.p.y+j*0.5},q.d,q.col,false)});
+ pred=predict();
+ const ph=phaseInfo(ok);
+ if(W.kind==='plan'&&W.pts.length&&show.ghost&&!done){ctx.strokeStyle='rgba(233,236,241,.28)';ctx.lineWidth=0.07;ctx.setLineDash([0.12,0.22]);poly(W.pts);ctx.stroke();ctx.setLineDash([]);
+  W.steps.forEach((q,i)=>{if(i<stepI)return;ctx.fillStyle=i===stepI?'#e9ecf1':'rgba(233,236,241,.35)';ctx.beginPath();ctx.arc(q.end.x,q.end.y,0.12,0,7);ctx.fill()})}
+ if(show.ghost&&!done&&!crash){ctx.strokeStyle='rgba(233,236,241,.75)';ctx.fillStyle='rgba(233,236,241,.08)';ctx.lineWidth=0.08;ctx.setLineDash([0.35,0.25]);poly(corners(ph.g,car));ctx.closePath();ctx.fill();ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='rgba(233,236,241,.9)';ctx.beginPath();ctx.arc(ph.g.x,ph.g.y,0.16,0,7);ctx.fill()}
+ if(!done){if(show.rear){path(pred.rl,'#38d1c6',0.1);path(pred.rr,'#38d1c6',0.1)}
+  if(show.front){const d=delta();if(d>=-0.5)path(pred.fl,'#ff8a1f',0.1);if(d<=0.5)path(pred.fr,'#ff8a1f',0.1)}
+  if(pred.hit){ctx.strokeStyle='rgba(255,81,71,.9)';ctx.fillStyle='rgba(255,81,71,.15)';ctx.lineWidth=0.08;poly(corners(pred.hit,car));ctx.closePath();ctx.fill();ctx.stroke()}}
+ drawCar(P,car,car.color,true);
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(P.x,P.y,0.1,0,7);ctx.fill();
+ for(const d of dents){ctx.strokeStyle='#ff5147';ctx.lineWidth=0.09;ctx.beginPath();for(let i=0;i<4;i++){const a=i*0.785+0.3;ctx.moveTo(d.x-Math.cos(a)*0.32,d.y-Math.sin(a)*0.32);ctx.lineTo(d.x+Math.cos(a)*0.32,d.y+Math.sin(a)*0.32)}ctx.stroke()}
+ for(const q of sparks){ctx.strokeStyle=`rgba(255,${180+Math.random()*60|0},80,${Math.min(1,q.life*2)})`;ctx.lineWidth=0.07;ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(q.x-q.vx*0.04,q.y-q.vy*0.04);ctx.stroke()}
+ if(show.ghost&&!done&&!crash)labelOver(t(ph.gl),corners(ph.g,car),'rgba(20,21,24,.82)','#e9ecf1');
+ const nearEnd=angErr(P.th,W.goal)<6&&P.y<W.yA;
+ if(!done&&!crash&&pred.hit&&pred.steps<=12&&!nearEnd&&!ok)labelOver(t('warn'),corners(P,car),'rgba(255,81,71,.92)','#fff');
+ return ph;
+}
+
+/* HUD */
+function hud(ph){
+ $('#hT').textContent=fmt(time);$('#hH').textContent=hitN;$('#hG').textContent=gears;
+ $('#swg').setAttribute('transform',`rotate(${wheel.toFixed(1)})`);
+ const tw=ph.tw,sw2=$('#swt'),rT=$('#rT');if(tw==null){sw2.style.display='none';rT.textContent=''}else{sw2.style.display='';sw2.setAttribute('transform',`rotate(${tw.toFixed(1)})`);
+  const on=Math.abs(wheel-tw)<25;rT.textContent=t('tgt')+': '+(Math.abs(tw)<1?t('straight'):`${t(tw<0?'L':'R')} ${(Math.abs(tw)/360).toFixed(2)} ${t('turn')}`)+(on?' ✓':'');rT.className=on?'on':''}
+ const aw=Math.abs(wheel);$('#rW').textContent=aw.toFixed(0)+'°';
+ $('#rWs').textContent=aw<1?t('straight'):`${t(wheel<0?'L':'R')} · ${(aw/360).toFixed(2)} ${t('turn')}`;
+ $('#rF').textContent=Math.abs(delta()).toFixed(1)+'° '+(aw<1?'':t(wheel<0?'L':'R'));
+ const e=angErr(P.th,world.goal),rA=$('#rA');rA.textContent=e.toFixed(0)+'°';rA.className=e<5?'good':'';
+ const g=$('#rGear');g.textContent=gearDir>0?'D':'R';g.className='gear '+(gearDir>0?'d':'r');
+ if(ph.txt!==lastCoach){lastCoach=ph.txt;const c=$('#coach');c.textContent=ph.txt;c.className=ph.good?'ok':''}
+ $('#bF').classList.toggle('act',keys.u||hold===1);$('#bR').classList.toggle('act',keys.d||hold===-1);
+}
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const ok=step(dt);hud(draw(ok));requestAnimationFrame(loop)}
+
+/* input */
+const KM={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'u',w:'u',W:'u',ArrowDown:'d',s:'d',S:'d',Shift:'sh'};
+addEventListener('keydown',e=>{if(e.target.type==='range'||e.metaKey||e.ctrlKey)return;
+ if(KM[e.key]){keys[KM[e.key]]=true;e.preventDefault()}
+ else if(e.key===' '){keys.u=keys.d=false;hold=0;e.preventDefault()}
+ else if(e.key==='c'||e.key==='C')centering=true;
+ else if(e.key==='r'||e.key==='R')setup();
+ else if(e.key==='Enter'&&crash){resume();e.preventDefault()}
+ else if((e.key==='p'||e.key==='P')&&world.kind==='plan'&&!crash&&!done)replan()});
+addEventListener('keydown',unlock);addEventListener('pointerdown',unlock);
+addEventListener('keyup',e=>{if(KM[e.key])keys[KM[e.key]]=false;if(e.key==='Shift')keys.sh=false});
+addEventListener('blur',()=>{keys={};hold=0});
+for(const[id,dv]of[['#bF',1],['#bR',-1]]){const b=$(id);
+ b.addEventListener('pointerdown',e=>{hold=dv;b.setPointerCapture(e.pointerId);e.preventDefault()});
+ for(const ev of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>{if(hold===dv)hold=0})}
+$('#bC').onclick=()=>centering=true;
+const sw=$('#sw');let la=null;
+const ang=e=>{const r=sw.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)/D2R};
+sw.addEventListener('pointerdown',e=>{la=ang(e);sw.setPointerCapture(e.pointerId);centering=false;e.preventDefault()});
+sw.addEventListener('pointermove',e=>{if(la===null)return;const a=ang(e);let d=a-la;d=((d+540)%360)-180;la=a;const L=lockDeg();wheel=Math.max(-L,Math.min(L,wheel+d))});
+for(const ev of['pointerup','pointercancel'])sw.addEventListener(ev,()=>la=null);
+sw.addEventListener('dblclick',()=>centering=true);
+$('#cars').addEventListener('click',e=>{const b=e.target.closest('[data-car]');if(b){carKey=b.dataset.car;setup()}});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b){level=+b.dataset.lv;setup()}});
+for(const[k,id]of[['len','Len'],['w','Wid'],['wb','Wb']])$('#c'+id).addEventListener('input',e=>{cust[k]=+e.target.value;if(cust.wb>cust.len-1)cust.wb=+(cust.len-1).toFixed(2);setup()});
+$('#legend').addEventListener('click',e=>{const b=e.target.closest('.tog[data-k]');if(!b)return;show[b.dataset.k]=!show[b.dataset.k];b.setAttribute('aria-pressed',show[b.dataset.k])});
+$('#lang').onclick=()=>{lang=lang==='en'?'zh':'en';texts();save()};
+$('#reset').onclick=setup;$('#rp').onclick=()=>{if(!crash&&!done)replan()};$('#crashR').onclick=setup;$('#crashC').onclick=resume;
+for(const id of['#auto','#auto2'])$(id).onchange=e=>{autoR=e.target.checked;document.querySelectorAll('#auto,#auto2').forEach(c=>c.checked=autoR);save()};$('#retry').onclick=setup;
+$('#next').onclick=()=>{level=level<2?level+1:0;setup()};
+const ro=new ResizeObserver(fit);ro.observe(stage);
+setup();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

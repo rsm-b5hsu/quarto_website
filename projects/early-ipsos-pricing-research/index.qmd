@@ -10,6 +10,7 @@ org_period: "Ipsos · 2019–2021"
 skills: ["Van Westendorp", "Conjoint analysis", "Experimentation"]
 view: "Method Demo"
 cta: "See the method"
+card_summary: "Enterprise clients needed evidence for pricing, positioning and brand investment. Supervising a team of three, I designed studies combining Van Westendorp, conjoint, regression and experiments; for one global food & beverage client, the insights helped drive 120% YoY growth in its investment. The page demos the method on synthetic data."
 ---
 
 ## Experience at a glance

@@ -10,6 +10,8 @@ outcome: "A self-initiated diagnostic turned into product and go-to-market recom
 skills: ["KPI diagnostics", "Segmentation", "Go-to-market"]
 view: "Case Study"
 cta: "View case study"
+card_summary: "Routine KPI tracking surfaced an opportunity in an advertising promotion. Without a formal mandate, I tested competing explanations (audience fit, offer design, timing, channel) across segments and periods in Excel and Tableau. I then built product and go-to-market recommendations with stakeholders, which improved promotional execution."
+image: thumb.svg
 ---
 
 ::: {.impact-grid}

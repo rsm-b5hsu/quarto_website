@@ -14,6 +14,8 @@ outcome: "A/B validated against a control group in pilot campaigns"
 skills: ["A/B testing", "ML product ownership", "Ad tech"]
 view: "Case Study"
 cta: "View case study"
+card_summary: "Advertisers needed proof that a purchase-prediction model would improve campaign results, not just offline scores. As business owner, I turned campaign goals into model requirements, prioritized pilots and designed a randomized A/B test against existing targeting, while data science built the model. Pilot results informed investment in model-based targeting."
+image: thumb.svg
 ---
 
 ::: {.impact-grid}

@@ -13,6 +13,7 @@ org_period: "2026"
 skills: ["Python", "Data pipelines", "Automation", "Simulation"]
 view: "Code Project"
 cta: "View project"
+card_summary: "Weekly fantasy-basketball lineup calls were mostly gut feel. I built a Python pipeline that pulls live Yahoo league data over OAuth, projects this week's head-to-head category outcomes, and ranks free agents by the categories I'm losing. It writes an Excel matchup board and runs on demand or daily via cron."
 ---
 
 ![](fantasy_simulation_plots.png)

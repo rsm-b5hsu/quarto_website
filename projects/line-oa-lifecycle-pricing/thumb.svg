@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="324pt" viewBox="0 0 576 324" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-09T13:57:42.203377</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 324 
+L 576 324 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 33.48 159.12 
+L 136.17 159.12 
+Q 145.17 159.12 145.17 150.12 
+L 145.17 98.28 
+Q 145.17 89.28 136.17 89.28 
+L 33.48 89.28 
+Q 24.48 89.28 24.48 98.28 
+L 24.48 150.12 
+Q 24.48 159.12 33.48 159.12 
+z
+" clip-path="url(#p46ac49dc7a)" style="fill: #eaf3fd; stroke: #ced4da; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 147.528369 124.2 
+Q 152.548165 124.2 156.114517 124.2 
+" clip-path="url(#p46ac49dc7a)" style="fill: none; stroke: #6c757d; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 150.514517 121.4 
+L 156.114517 124.2 
+L 150.514517 127 
+z
+" clip-path="url(#p46ac49dc7a)" style="fill: #6c757d; stroke: #6c757d; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 168.93 159.12 
+L 271.62 159.12 
+Q 280.62 159.12 280.62 150.12 
+L 280.62 98.28 
+Q 280.62 89.28 271.62 89.28 
+L 168.93 89.28 
+Q 159.93 89.28 159.93 98.28 
+L 159.93 150.12 
+Q 159.93 159.12 168.93 159.12 
+z
+" clip-path="url(#p46ac49dc7a)" style="fill: #eaf3fd; stroke: #ced4da; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 282.978369 124.2 
+Q 287.998165 124.2 291.564517 124.2 
+" clip-path="url(#p46ac49dc7a)" style="fill: none; stroke: #6c757d; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 285.964517 121.4 
+L 291.564517 124.2 
+L 285.964517 127 
+z
+" clip-path="url(#p46ac49dc7a)" style="fill: #6c757d; stroke: #6c757d; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 304.38 159.12 
+L 407.07 159.12 
+Q 416.07 159.12 416.07 150.12 
+L 416.07 98.28 
+Q 416.07 89.28 407.07 89.28 
+L 304.38 89.28 
+Q 295.38 89.28 295.38 98.28 
+L 295.38 150.12 
+Q 295.38 159.12 304.38 159.12 
+z
+" clip-path="url(#p46ac49dc7a)" style="fill: #eaf3fd; stroke: #ced4da; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 418.428369 124.2 
+Q 423.448165 124.2 427.014517 124.2 
+" clip-path="url(#p46ac49dc7a)" style="fill: none; stroke: #6c757d; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 421.414517 121.4 
+L 427.014517 124.2 
+L 421.414517 127 
+z
+" clip-path="url(#p46ac49dc7a)" style="fill: #6c757d; stroke: #6c757d; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 439.83 159.12 
+L 542.52 159.12 
+Q 551.52 159.12 551.52 150.12 
+L 551.52 98.28 
+Q 551.52 89.28 542.52 89.28 
+L 439.83 89.28 
+Q 430.83 89.28 430.83 98.28 
+L 430.83 150.12 
+Q 430.83 159.12 439.83 159.12 
+z
+" clip-path="url(#p46ac49dc7a)" style="fill: #eaf3fd; stroke: #ced4da; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 33.48 274.32 
+L 186.12 274.32 
+Q 195.12 274.32 195.12 265.32 
+L 195.12 235.08 
+Q 195.12 226.08 186.12 226.08 
+L 33.48 226.08 
+Q 24.48 226.08 24.48 235.08 
+L 24.48 265.32 
+Q 24.48 274.32 33.48 274.32 
+z
+" clip-path="url(#p46ac49dc7a)" style="fill: #eaf3fd; stroke: #ced4da; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 211.68 274.32 
+L 364.32 274.32 
+Q 373.32 274.32 373.32 265.32 
+L 373.32 235.08 
+Q 373.32 226.08 364.32 226.08 
+L 211.68 226.08 
+Q 202.68 226.08 202.68 235.08 
+L 202.68 265.32 
+Q 202.68 274.32 211.68 274.32 
+z
+" clip-path="url(#p46ac49dc7a)" style="fill: #eaf3fd; stroke: #ced4da; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 389.88 274.32 
+L 542.52 274.32 
+Q 551.52 274.32 551.52 265.32 
+L 551.52 235.08 
+Q 551.52 226.08 542.52 226.08 
+L 389.88 226.08 
+Q 380.88 226.08 380.88 235.08 
+L 380.88 265.32 
+Q 380.88 274.32 389.88 274.32 
+z
+" clip-path="url(#p46ac49dc7a)" style="fill: #eaf3fd; stroke: #ced4da; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #212529; font: 700 15px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="25.2" y="32.880469" transform="rotate(-0 25.2 32.880469)">Judging pricing across the customer lifecycle</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #212529; font: 700 12px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="84.825" y="117.43125" transform="rotate(-0 84.825 117.43125)">Adoption</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #6c757d; font: 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="84.825" y="141.803438" transform="rotate(-0 84.825 141.803438)">who is joining?</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #212529; font: 700 12px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="220.275" y="117.43125" transform="rotate(-0 220.275 117.43125)">Activation</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #6c757d; font: 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="220.275" y="141.803438" transform="rotate(-0 220.275 141.803438)">early value</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #212529; font: 700 12px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="355.725" y="117.43125" transform="rotate(-0 355.725 117.43125)">Paid conversion</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #6c757d; font: 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="355.725" y="141.803438" transform="rotate(-0 355.725 141.803438)">worth paying?</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #212529; font: 700 12px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="491.175" y="117.43125" transform="rotate(-0 491.175 117.43125)">Expansion</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #6c757d; font: 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="491.175" y="141.803438" transform="rotate(-0 491.175 141.803438)">growth over time</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #212529; font: 700 10.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="109.8" y="253.056328" transform="rotate(-0 109.8 253.056328)">A · Simple price change</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #212529; font: 700 10.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="288" y="253.056328" transform="rotate(-0 288 253.056328)">B · Segment-targeted offer</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #212529; font: 700 10.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="466.2" y="253.056328" transform="rotate(-0 466.2 253.056328)">C · Packaging redesign</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #6c757d; font: 10px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="25.2" y="207" transform="rotate(-0 25.2 207)">Pricing scenarios compared on conversion, revenue and complexity</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #6c757d; font: italic 8.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="550.8" y="310.145469" transform="rotate(-0 550.8 310.145469)">Illustrative framework · no confidential data</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p46ac49dc7a">
+   <rect x="0" y="0" width="576" height="324"/>
+  </clipPath>
+ </defs>
+</svg>
