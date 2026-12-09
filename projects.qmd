@@ -1,60 +1,10 @@
 ---
 title: "Selected Projects"
-listing:
-  - id: pricing-listing
-    template: _project-card.ejs
-    sort: false
-    contents:
-      - projects/line-oa-lifecycle-pricing/index.qmd
-      - projects/line-custom-ad-pricing/index.qmd
-      - projects/early-ipsos-pricing-research/index.qmd
-      - projects/early-kpmg-sroi-investment/index.qmd
-      - projects/line-promo-package-redesign/index.qmd
-  - id: customer-listing
-    template: _project-card.ejs
-    sort: false
-    contents:
-      - projects/line-ad-targeting-experiment/index.qmd
-      - projects/ucsd-fan-crm-analytics/index.qmd
-  - id: data-ml-listing
-    template: _project-card.ejs
-    sort: false
-    contents:
-      - projects/ucsd-retail-bi-databricks/index.qmd
-      - projects/ucsd-sagemaker-ml-pipeline/index.qmd
-      - projects/ucsd-fashion-fit/index.qmd
-      - projects/line-kpi-reporting-automation/index.qmd
-  - id: side-listing
-    template: _project-card.ejs
-    sort: false
-    contents:
-      - projects/interactive-network-quest/index.qmd
-      - projects/reverse-parking-trainer/index.qmd
-      - projects/codex-nba-fantasy-analytics/index.qmd
+toc: false
+include-in-header:
+  text: |
+    <meta http-equiv="refresh" content="0; url=index.html#pricing">
+    <script>location.replace("index.html#pricing");</script>
 ---
 
-[**Turning business questions into data-driven decisions.**]{.page-lead}
-
-Selected projects spanning revenue strategy, customer and product analytics, data engineering, and applied machine learning — combining professional experience with hands-on technical implementation.
-
-## Pricing & Revenue Strategy
-
-::: {#pricing-listing}
-:::
-
-[LINE case studies describe illustrative frameworks, not LINE's actual pricing rules, workflows, or results; confidential assumptions and metrics are excluded. Ipsos and KPMG pages pair an experience summary with a method demo built on synthetic data.]{.note-muted}
-
-## Customer Analytics & Experimentation
-
-::: {#customer-listing}
-:::
-
-## Data Engineering & Machine Learning
-
-::: {#data-ml-listing}
-:::
-
-## Side Projects
-
-::: {#side-listing}
-:::
+The project portfolio now lives on the [homepage](index.html#pricing).

@@ -13,7 +13,7 @@ website:
         text: About me
       - href: resume.qmd
         text: Resume
-      - href: projects.qmd
+      - href: index.qmd#pricing
         text: Projects
       - href: assignment.qmd
         text: Assignments

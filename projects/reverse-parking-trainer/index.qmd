@@ -11,6 +11,7 @@ card_summary: "Reverse parking is hard to practise without risking a scrape. I b
 skills: [JavaScript, HTML Canvas, Path planning, Vehicle kinematics]
 view: "Live Demo"
 cta: "Try the live demo"
+embed: "games/reverse-parking-trainer/index.html"
 ---
 
 <div class="play-actions">

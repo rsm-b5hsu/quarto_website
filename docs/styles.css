@@ -346,3 +346,109 @@ img.game-shot { display: block; max-width: min(100%, 620px); margin: 0.5rem auto
 }
 .pcard-cta { font-size: 0.88rem; font-weight: 600; color: #495057; transition: color 0.15s ease; }
 .pcard:hover .pcard-cta { color: #2780e3; }
+
+/* ---------- Homepage: hero, quick nav, domain intros ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 1.75rem;
+  align-items: center;
+  margin: 1.5rem 0 1.25rem;
+}
+.hero-photo { width: 170px; height: 170px; object-fit: cover; border-radius: 50%; border: 1px solid #dee2e6; }
+.hero-name { font-size: 2.1rem; font-weight: 700; line-height: 1.2; margin: 0; color: #212529; }
+.hero-role { font-size: 1.05rem; color: #6c757d; margin: 0.15rem 0 0.75rem; }
+.hero-intro { font-size: 1rem; line-height: 1.6; color: #212529; margin: 0 0 1rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.hero-actions .btn { text-decoration: none; }
+@media (max-width: 767.98px) {
+  .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .hero-photo { width: 130px; height: 130px; }
+  .hero-actions { justify-content: center; }
+}
+
+.quicknav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  margin-bottom: 0.5rem;
+  border-top: 1px solid #e9ecef;
+  border-bottom: 1px solid #e9ecef;
+}
+.quicknav-label { font-size: 0.85rem; color: #6c757d; margin-right: 0.25rem; }
+.quicknav a {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #212529;
+  text-decoration: none;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #dee2e6;
+  border-radius: 999px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.quicknav a:hover { color: #2780e3; border-color: #2780e3; }
+
+.domain-intro { display: block; font-size: 0.98rem; line-height: 1.6; color: #343a40; margin: 0.25rem 0 0.5rem; }
+h2[id] { scroll-margin-top: 4.5rem; }
+
+/* ---------- Homepage: Interactive Lab ---------- */
+.lab-list { display: flex; flex-direction: column; gap: 1.25rem; margin: 0.75rem 0 1.5rem; }
+.lab-card { border: 1px solid #dee2e6; border-radius: 8px; background: #fff; padding: 1rem 1.1rem; }
+.lab-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.25rem; align-items: start; }
+@media (max-width: 767.98px) { .lab-row { grid-template-columns: 1fr; } }
+
+.lab-poster, .lab-still {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 1px solid #eef0f2;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0e1a33;
+  cursor: pointer;
+}
+.lab-still { background: #fff; }
+.lab-poster img, .lab-still img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lab-still img { object-fit: contain; }
+.lab-poster img { opacity: 0.75; transition: opacity 0.2s ease; }
+.lab-poster:hover img, .lab-poster:focus-visible img { opacity: 0.95; }
+.lab-poster span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  background: #2780e3;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.lab-card.playing .lab-poster span { background: #495057; }
+
+.lab-body .pcard-exp { margin-bottom: 0.5rem; }
+.lab-body .pcard-title a { color: #212529; font-weight: 700; text-decoration: none; }
+.lab-body .pcard-title a:hover { color: #2780e3; }
+.lab-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+.lab-links a { font-size: 0.88rem; font-weight: 600; color: #495057; text-decoration: none; }
+.lab-links a:hover { color: #2780e3; }
+
+.lab-stage { position: relative; margin-top: 1rem; border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; background: #0e1a33; }
+.lab-stage iframe { display: block; width: 100%; height: min(820px, 85vh); border: 0; }
+.lab-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #212529;
+  cursor: pointer;
+}

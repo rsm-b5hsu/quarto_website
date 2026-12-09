@@ -1,71 +1,92 @@
 ---
-title: "Ben Hsu"
-image: "files/IMG_3749.JPG"
-about:
-  template: trestles
-  links:
-    - icon: envelope
-      href: mailto:b5hsu@ucsd.edu
-    - icon: linkedin
-      href: https://www.linkedin.com/in/benresearcher/
-    - icon: line
-      href: https://www.linkedin.com/in/benresearcher/
+pagetitle: "Ben Hsu · Product Strategy & Analytics"
+description: "Product strategy and analytics portfolio: pricing, customer analytics, data engineering and machine learning."
+toc: false
+title-block-style: none
+resources:
+  - files/IMG_3749.JPG
+listing:
+  - id: pricing-listing
+    template: _project-card.ejs
+    sort: false
+    contents:
+      - projects/line-oa-lifecycle-pricing/index.qmd
+      - projects/line-custom-ad-pricing/index.qmd
+      - projects/early-ipsos-pricing-research/index.qmd
+      - projects/early-kpmg-sroi-investment/index.qmd
+      - projects/line-promo-package-redesign/index.qmd
+  - id: customer-listing
+    template: _project-card.ejs
+    sort: false
+    contents:
+      - projects/line-ad-targeting-experiment/index.qmd
+      - projects/ucsd-fan-crm-analytics/index.qmd
+  - id: data-ml-listing
+    template: _project-card.ejs
+    sort: false
+    contents:
+      - projects/ucsd-retail-bi-databricks/index.qmd
+      - projects/ucsd-sagemaker-ml-pipeline/index.qmd
+      - projects/ucsd-fashion-fit/index.qmd
+      - projects/line-kpi-reporting-automation/index.qmd
+  - id: lab-listing
+    template: _lab-card.ejs
+    sort: false
+    contents:
+      - projects/interactive-network-quest/index.qmd
+      - projects/reverse-parking-trainer/index.qmd
+      - projects/codex-nba-fantasy-analytics/index.qmd
 ---
 
-### What I work on
+```{=html}
+<section class="hero">
+  <img class="hero-photo" src="files/IMG_3749.JPG" alt="Portrait of Ben Hsu">
+  <div class="hero-text">
+    <div class="hero-name" role="heading" aria-level="1">Ben Hsu</div>
+    <p class="hero-role">Product Strategy &amp; Analytics</p>
+    <p class="hero-intro">Product strategy and analytics professional with 8+ years across <strong>LINE Plus</strong>, <strong>Ipsos</strong> and <strong>KPMG</strong>, working on pricing and monetization, customer research and experimentation, and the reporting and data systems behind them. Now completing an <strong>MS in Business Analytics at UC San Diego</strong> (Dec 2026), with a BBA from <strong>National Taiwan University</strong>. I turn business questions into decisions that can be tested and shipped.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="resume.html">Résumé</a>
+      <a class="btn btn-outline-secondary" href="https://www.linkedin.com/in/benresearcher/" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i> LinkedIn</a>
+      <a class="btn btn-outline-secondary" href="mailto:b5hsu@ucsd.edu"><i class="bi bi-envelope"></i> b5hsu@ucsd.edu</a>
+    </div>
+  </div>
+</section>
+<nav class="quicknav" aria-label="Jump to a domain">
+  <span class="quicknav-label">Explore:</span>
+  <a href="#pricing">Pricing &amp; Revenue</a>
+  <a href="#customer">Customer Analytics</a>
+  <a href="#data-ml">Data &amp; ML</a>
+  <a href="#lab">Interactive Lab</a>
+</nav>
+```
 
-I work at the intersection of data science and business decision-making. My focus areas include pricing analytics, demand forecasting, experimentation, customer segmentation, and text-based modeling. I care about building models that are interpretable, testable, and deployable under real-world constraints.
+## Pricing & Revenue Strategy {#pricing}
 
-### Try it: Network Quest
+[At LINE (2021–2025) I worked on pricing and monetization for advertising products: lifecycle-based subscription pricing, a structured framework for customized ad quotes, and promotion diagnostics. Before that, I designed pricing and brand research at Ipsos and built SROI and investment cases at KPMG.]{.domain-intro}
 
-::: {.play-card}
-[![Network Quest game screen](projects/interactive-network-quest/images/play.jpg){fig-alt="Network Quest game screen"}](projects/interactive-network-quest/index.qmd)
-
-A career strategy RPG I designed, where real-world networking unlocks the story. Land an offer, build support across teams, then lead one. [Play it and see how it works →](projects/interactive-network-quest/index.qmd)
+::: {#pricing-listing}
 :::
 
-## Education
+[LINE case studies describe illustrative frameworks, not LINE's actual pricing rules, workflows, or results; confidential assumptions and metrics are excluded. Ipsos and KPMG pages pair an experience summary with a method demo built on synthetic data.]{.note-muted}
 
-University of California, San Diego | San Diego, CA |
-MS Business Analytics | Jul 2025 - Dec 2026
+## Customer Analytics & Experimentation {#customer}
 
-National Taiwan University | Taipei, Taiwan |
-B.A in Business Administration | Sep 2012 - June 2016
+[I turn customer behaviour into targeting decisions and test them before scaling. At LINE I was the business owner of an ML ad-targeting model validated with an A/B test. In my MSBA capstone I built explainable fan-prioritization models for a professional sports organization.]{.domain-intro}
 
-## Experience
-
-LINE Plus Corporation | Product Strategy Analyst | Oct 2021 - May 2025\
-*Product strategy, monetization, pricing & experimentation*
-
-Ipsos | Senior Research Executive | Sep 2019 - Sep 2021\
-- [Pricing & brand research, customer decision-making, experimentation →](projects/early-ipsos-pricing-research/index.qmd)
-
-KPMG – Climate Change & Sustainability | Researcher | Jul 2016 - Apr 2018\
-- [Cost-benefit, SROI & investment-case analysis →](projects/early-kpmg-sroi-investment/index.qmd)
-
-### Selected work at LINE
-
-::: {.impact-grid}
-::: {.impact-card}
-[Weeks → minutes]{.num}
-[quote turnaround, through a structured pricing framework. [Case study →](projects/line-custom-ad-pricing/index.qmd)]{.label}
-:::
-::: {.impact-card}
-[~20 hrs / month]{.num}
-[of team reporting time saved through automated KPI reporting. [Case study →](projects/line-kpi-reporting-automation/index.qmd)]{.label}
-:::
-::: {.impact-card}
-[Lifecycle pricing]{.num}
-[customer analytics and scenario evaluation for a major subscription pricing initiative. [Case study →](projects/line-oa-lifecycle-pricing/index.qmd)]{.label}
-:::
-::: {.impact-card}
-[Promotion diagnostic]{.num}
-[a self-initiated review that turned measurement into go-to-market recommendations. [Case study →](projects/line-promo-package-redesign/index.qmd)]{.label}
-:::
-::: {.impact-card}
-[A/B validation]{.num}
-[business ownership and experiment design for ML ad targeting. [Case study →](projects/line-ad-targeting-experiment/index.qmd)]{.label}
-:::
+::: {#customer-listing}
 :::
 
-See all case studies and technical projects on the [Projects](projects.qmd) page.
+## Data Engineering & Machine Learning {#data-ml}
+
+[I build the data foundations behind decisions. At LINE I specified automated SQL and Tableau reporting with engineering and BI. In the MSBA I built a Databricks lakehouse, a cloud ML workflow on AWS SageMaker, and a fit-prediction model.]{.domain-intro}
+
+::: {#data-ml-listing}
+:::
+
+## Interactive Lab {#lab}
+
+[Things I built that you can use right here. Click a preview to load it on this page; nothing loads until you ask.]{.domain-intro}
+
+::: {#lab-listing}
+:::
